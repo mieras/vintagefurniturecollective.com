@@ -1,0 +1,71 @@
+---
+import { PortableText as PortableTextInternal } from "astro-portabletext";
+
+// import { formatDate } from "./utils";
+import type { Company } from "../utils/sanity";
+import { urlFor } from "../utils/image";
+import Image from "astro/components/Image.astro";
+
+interface Props {
+  post: Company;
+}
+
+const { post } = Astro.props;
+---
+
+<div class="card p-12 flex flex-col gap-8">
+  {
+    post.image ? (
+      <Image
+        class="card__cover"
+        src={urlFor(post.image).width(1600).height(1600).url()}
+        widths={[240, 540, 720, post.image.width as number]}
+        sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${post.image.width}px`}
+        inferSize
+        alt={`${post.name} of ${post.title}`}
+      />
+    ) : (
+      <div class="card__cover--none" />
+    )
+  }
+  <div class="card__content flex flex-grow flex-col gap-4">
+    <div class="title__container flex flex-col items-start gap-4">
+      <h2 class="title text-4xl order-2 leading-none">{post.title}</h2>
+      <p class="name order-1 leading-none">{post.name}</p>
+    </div>
+    <div class="content"><PortableTextInternal value={post.info} /></div>
+    <div class="card__footer flex flex-col gap-2 justify-end flex-grow">
+      {
+        post.instagram && (
+          <a href={post.instagram} class="btn">
+            Instagram
+          </a>
+        )
+      }
+      {
+        post.mail && (
+          <a href={`mailto:${post.mail}`} class="btn">
+            Email
+          </a>
+        )
+      }
+    </div>
+  </div>
+
+  <style>
+    * {
+      /* border: 1px solid red; */
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+
+      padding: 1rem;
+    }
+
+    .btn {
+      padding: 1rem;
+      background: #f4f4f4;
+    }
+  </style>
+</div>

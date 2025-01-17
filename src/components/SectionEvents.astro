@@ -1,0 +1,31 @@
+---
+import { getEvents } from "../utils/sanity";
+
+import CardEvent from "./CardEvent.astro";
+
+const events = await getEvents();
+---
+
+<section>
+  <h1>Events</h1>
+  <div class="grid md:grid-cols-2 events__wrapper">
+    {
+      events.length ? (
+        events.map((event) => <CardEvent event={event} />)
+      ) : (
+        <p>No events found</p>
+      )
+    }
+  </div>
+</section>
+
+<style is:global>
+  .events__wrapper {
+    border-top: 1px solid black;
+    border-left: 1px solid black;
+  }
+  .events__wrapper > div {
+    border-bottom: 1px solid black;
+    border-right: 1px solid black;
+  }
+</style>

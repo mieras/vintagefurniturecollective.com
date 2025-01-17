@@ -1,0 +1,31 @@
+---
+import { PortableText as PortableTextInternal } from "astro-portabletext";
+import type { Event } from "../utils/sanity";
+
+interface Props {
+  event: Event;
+}
+
+const { event } = Astro.props;
+---
+
+<div class="event-card p-12 flex flex-col gap-8">
+  <h2 class="title text-4xl leading-none">{event.name}</h2>
+  <p class="date">
+    {new Date(event.dateStart).toLocaleDateString()} - {
+      new Date(event.dateEnd).toLocaleDateString()
+    }
+  </p>
+  <p class="address">{event.address}</p>
+  <a href={event.routeLink} class="route-link">Get Directions</a>
+  <div class="description">
+    {event.description && <PortableTextInternal value={event.description} />}
+  </div>
+  {
+    event.cta && (
+      <a href={event.cta.link} class="btn">
+        {event.cta.label}
+      </a>
+    )
+  }
+</div>

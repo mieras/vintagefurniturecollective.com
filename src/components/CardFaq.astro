@@ -1,0 +1,16 @@
+---
+import { PortableText as PortableTextInternal } from "astro-portabletext";
+import type { FAQ } from "../utils/sanity";
+
+interface Props {
+  faq: FAQ;
+}
+
+const { faq } = Astro.props;
+---
+
+<div class="faq-card p-12 flex flex-col gap-8">
+  <h2 class="question text-2xl leading-none">{faq.question}</h2>
+  <div class="answer"><PortableTextInternal value={faq.answer} /></div>
+  <p class="category">{faq.category}</p>
+</div>

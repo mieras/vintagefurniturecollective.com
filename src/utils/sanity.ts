@@ -1,0 +1,116 @@
+import { sanityClient } from "sanity:client";
+import type { PortableTextBlock } from "@portabletext/types";
+import type { ImageAsset, Slug } from "@sanity/types";
+import groq from "groq";
+// Post interface
+export interface Post {
+  _type: "post";
+  _createdAt: string;
+  title?: string;
+  slug: Slug;
+  excerpt?: string;
+  mainImage?: ImageAsset;
+  body: PortableTextBlock[];
+}
+
+// Fetch all posts
+export async function getPosts(): Promise<Post[]> {
+  return await sanityClient.fetch(
+    groq`*[_type == "post" && defined(slug.current)] | order(_createdAt desc)`
+  );
+}
+
+// Fetch a single post by slug
+export async function getPost(slug: string): Promise<Post> {
+  return await sanityClient.fetch(
+    groq`*[_type == "post" && slug.current == $slug][0]`,
+    { slug }
+  );
+}
+
+// Person interface
+export interface Company {
+  _type: "person";
+  _createdAt: string;
+  title: string;
+  slug: Slug;
+  image?: ImageAsset;
+  name: string;
+  info: PortableTextBlock[];
+  instagram?: string;
+  mail?: string;
+}
+
+// Fetch all persons
+export async function getCompanies(): Promise<Company[]> {
+  return await sanityClient.fetch(
+    groq`*[_type == "person" && defined(slug.current)] | order(_createdAt desc)`
+  );
+}
+
+// Fetch a single person by slug
+export async function getCompany(slug: string): Promise<Company> {
+  return await sanityClient.fetch(
+    groq`*[_type == "person" && slug.current == $slug][0]`,
+    { slug }
+  );
+}
+
+// FAQ interface
+export interface FAQ {
+  _type: "faq";
+  question: string;
+  answer: PortableTextBlock[];
+  category?: string;
+}
+
+// Fetch all FAQs
+export async function getFAQs(): Promise<FAQ[]> {
+  return await sanityClient.fetch(
+    groq`*[_type == "faq"] | order(_createdAt desc)`
+  );
+}
+
+// Fetch a single FAQ by ID
+export async function getFAQ(id: string): Promise<FAQ> {
+  return await sanityClient.fetch(
+    groq`*[_type == "faq" && _id == $id][0]`,
+    { id }
+  );
+}
+
+// Home interface
+export interface Homepage {
+  _type: "page";
+  _id: string;
+  _createdAt: string;
+  title: string;
+  hero: {
+    title: string;
+    subtitle: string;
+    image: ImageAsset;
+  };
+  body: PortableTextBlock[];
+}
+
+// Event interface
+export interface Event {
+  _type: "event";
+  name: string;
+  dateStart: string;
+  dateEnd: string;
+  description?: PortableTextBlock[];
+  address?: string;
+  routeLink?: string;
+  cta?: {
+    label: string;
+    link: string;
+  };
+}
+
+// Fetch all current and upcoming events
+export async function getEvents(): Promise<Event[]> {
+  return await sanityClient.fetch(
+    groq`*[_type == "event" && dateStart >= now()] | order(dateStart asc)`
+  );
+}

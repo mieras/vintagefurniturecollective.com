@@ -1,0 +1,30 @@
+---
+import { getFAQs } from "../utils/sanity";
+import FaqCard from "./CardFaq.astro";
+
+const faqs = await getFAQs();
+---
+
+<section>
+  <h1>FAQs</h1>
+  <div class="grid md:grid-cols-2 faq__wrapper">
+    {
+      faqs.length ? (
+        faqs.map((faq) => <FaqCard faq={faq} />)
+      ) : (
+        <p>No FAQs found</p>
+      )
+    }
+  </div>
+</section>
+
+<style is:global>
+  .faq__wrapper {
+    border-top: 1px solid black;
+    border-left: 1px solid black;
+  }
+  .faq__wrapper > div {
+    border-bottom: 1px solid black;
+    border-right: 1px solid black;
+  }
+</style>

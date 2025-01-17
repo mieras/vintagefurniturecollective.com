@@ -1,0 +1,29 @@
+---
+import { sanityClient } from "sanity:client";
+import { getCompanies } from "../utils/sanity";
+import CardCompany from "../components/CardCompany.astro";
+
+const companies = await getCompanies();
+---
+
+<h1>Companies</h1>
+<div class="grid md:grid-cols-2 companies__wrapper">
+  {
+    companies.length ? (
+      companies.map((post) => <CardCompany post={post} />)
+    ) : (
+      <p>No companies found</p>
+    )
+  }
+</div>
+
+<style is:global>
+  .companies__wrapper {
+    border-top: 1px solid black;
+    border-left: 1px solid black;
+  }
+  .companies__wrapper > div {
+    border-bottom: 1px solid black;
+    border-right: 1px solid black;
+  }
+</style>
