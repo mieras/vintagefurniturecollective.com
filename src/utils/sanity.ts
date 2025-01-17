@@ -2,6 +2,47 @@ import { sanityClient } from "sanity:client";
 import type { PortableTextBlock } from "@portabletext/types";
 import type { ImageAsset, Slug } from "@sanity/types";
 import groq from "groq";
+
+// Homepage interface
+export interface Homepage {
+  _type: "page";
+  _id: string;
+  _createdAt: string;
+  title: string;
+  hero: {
+    intro: PortableTextBlock[];
+    media: {
+      image?: ImageAsset;
+      video?: string;
+    };
+  };
+}
+
+// Fetch the homepage
+export async function getHomepage(): Promise<Homepage> {
+  return await sanityClient.fetch(
+    groq`*[_type == "page" && pageType == "homepage"][0]`
+  );
+}
+
+// Page interface
+export interface Page {
+  _type: "page";
+  _id: string;
+  _createdAt: string;
+  title: string;
+  slug: Slug;
+  richContent: PortableTextBlock[];
+}
+
+// Fetch a single page by slug
+export async function getPage(slug: string): Promise<Page> {
+  return await sanityClient.fetch(
+    groq`*[_type == "page" && slug.current == $slug][0]`,
+    { slug }
+  );
+}
+
 // Post interface
 export interface Post {
   _type: "post";
@@ -28,7 +69,7 @@ export async function getPost(slug: string): Promise<Post> {
   );
 }
 
-// Person interface
+// Company interface
 export interface Company {
   _type: "person";
   _createdAt: string;
@@ -41,7 +82,7 @@ export interface Company {
   mail?: string;
 }
 
-// Fetch all persons
+// Fetch all companies
 export async function getCompanies(): Promise<Company[]> {
   return await sanityClient.fetch(
     groq`*[_type == "person" && defined(slug.current)] | order(_createdAt desc)`
@@ -77,20 +118,6 @@ export async function getFAQ(id: string): Promise<FAQ> {
     groq`*[_type == "faq" && _id == $id][0]`,
     { id }
   );
-}
-
-// Home interface
-export interface Homepage {
-  _type: "page";
-  _id: string;
-  _createdAt: string;
-  title: string;
-  hero: {
-    title: string;
-    subtitle: string;
-    image: ImageAsset;
-  };
-  body: PortableTextBlock[];
 }
 
 // Event interface

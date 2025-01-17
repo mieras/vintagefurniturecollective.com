@@ -1,5 +1,28 @@
 ---
+import { PortableText as PortableTextInternal } from "astro-portabletext";
+import type { Homepage } from "../utils/sanity";
 
+interface Props {
+  hero: Homepage["hero"];
+}
+
+const { hero } = Astro.props;
 ---
 
-<section class="hero"></section>
+<section class="hero">
+  {
+    hero && (
+      <>
+        <div class="intro">
+          <div class="description">
+            {hero.intro && <PortableTextInternal value={hero.intro} />}
+          </div>
+        </div>
+        {hero.media.image && (
+          <img src={hero.media.image.url} alt={hero.media.image.alt} />
+        )}
+        {hero.media.video && <video src={hero.media.video} controls />}
+      </>
+    )
+  }
+</section>
