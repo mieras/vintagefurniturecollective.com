@@ -4,11 +4,15 @@ import Hero from "../components/Hero.astro";
 import SectionCompanies from "../components/SectionCompanies.astro";
 import SectionEvents from "../components/SectionEvents.astro";
 import SectionFaq from "../components/SectionFaq.astro";
+import { getHomepage } from "../utils/sanity";
+
+const homepage = await getHomepage();
 ---
 
 <DefaultLayout title="Home">
-  <Hero />
-  <section class="container mx-auto p-12">
+  {homepage && <Hero hero={homepage.hero} />}
+
+  <section class="container stretch p-12">
     <SectionCompanies />
     <SectionEvents />
     <SectionFaq />
