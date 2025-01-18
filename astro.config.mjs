@@ -41,5 +41,5 @@ export default defineConfig({
   },
 });
 
-const visualEditingEnabled = PUBLIC_SANITY_VISUAL_EDITING_ENABLED === 'true';
-const perspective = visualEditingEnabled ? 'previewDrafts' : 'published';
+// const visualEditingEnabled = PUBLIC_SANITY_VISUAL_EDITING_ENABLED === 'true';
+// const perspective = visualEditingEnabled ? 'previewDrafts' : 'published';
