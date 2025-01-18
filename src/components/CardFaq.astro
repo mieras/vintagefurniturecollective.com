@@ -9,7 +9,7 @@ interface Props {
 const { faq } = Astro.props;
 ---
 
-<div class="faq-card p-12 flex flex-col gap-8">
+<div class="faq-card p-4 flex flex-col gap-8">
   <h2 class="question text-2xl leading-none">{faq.question}</h2>
   <div class="answer"><PortableTextInternal value={faq.answer} /></div>
   <p class="category">{faq.category}</p>

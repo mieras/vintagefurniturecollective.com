@@ -1,6 +1,8 @@
 ---
 import { PortableText as PortableTextInternal } from "astro-portabletext";
 import type { Homepage } from "../utils/sanity";
+import { Image } from "astro:assets";
+import { urlFor } from "../utils/image";
 
 interface Props {
   hero: Homepage["hero"];
@@ -19,7 +21,21 @@ const { hero } = Astro.props;
           </div>
         </div>
         {hero.media.image && (
-          <img src={hero.media.image.url} alt={hero.media.image.alt} />
+          <>
+            {console.log(hero.media.image)}
+            <Image
+              src={urlFor(hero.media.image).url()}
+              inferSize
+              widths={[480, 960, 1440, 1920, 2560]}
+              sizes="(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1080px) 720px, 1080px"
+              alt={
+                typeof hero.media.image.alt === "string"
+                  ? hero.media.image.alt
+                  : ""
+              }
+              class="feature__image"
+            />
+          </>
         )}
         {hero.media.video && <video src={hero.media.video} controls />}
       </>

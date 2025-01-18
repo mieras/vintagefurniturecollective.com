@@ -9,18 +9,30 @@ interface Props {
 const { event } = Astro.props;
 ---
 
-<div class="event-card p-12 flex flex-col gap-8">
+<div class="event-card p-4 flex flex-col gap-8">
   <h2 class="title text-4xl leading-none">{event.name}</h2>
   <p class="date">
-    {new Date(event.dateStart).toLocaleDateString()} - {
-      new Date(event.dateEnd).toLocaleDateString()
+    {
+      new Date(event.dateStart).toLocaleDateString("nl-NL", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "2-digit",
+      })
+    }
+    {
+      event.dateEnd &&
+        ` - ${new Date(event.dateEnd).toLocaleDateString("nl-NL", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "2-digit",
+        })}`
     }
   </p>
-  <p class="address">{event.address}</p>
-  <a href={event.routeLink} class="route-link">Get Directions</a>
   <div class="description">
     {event.description && <PortableTextInternal value={event.description} />}
   </div>
+  <p class="address">{event.address}</p>
+  <a href={event.routeLink} class="route-link">Get Directions</a>
   {
     event.cta && (
       <a href={event.cta.link} class="btn">

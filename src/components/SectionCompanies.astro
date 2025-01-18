@@ -6,7 +6,7 @@ import CardCompany from "../components/CardCompany.astro";
 const companies = await getCompanies();
 ---
 
-<h1>Companies</h1>
+<h2 class="mt-4">Companies</h2>
 <div class="grid md:grid-cols-2 companies__wrapper">
   {
     companies.length ? (
