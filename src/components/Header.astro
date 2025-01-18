@@ -1,5 +1,15 @@
 ---
+import HeaderTicker from "./HeaderTicker.astro";
+import { getSiteSettings } from "../utils/sanity"; // Adjust the path as needed
 
+const siteSettings = await getSiteSettings();
 ---
 
-Header
+<header>
+  <HeaderTicker />
+
+  <div class="site-info">
+    <h1>{siteSettings.title}</h1>
+    <p>{siteSettings.address}</p>
+  </div>
+</header>

@@ -1,0 +1,28 @@
+---
+import { getSiteSettings } from "../utils/sanity";
+const siteSettings = await getSiteSettings();
+const schemaInput = siteSettings.schemaMarkup[0];
+const address = schemaInput.address || {};
+
+const schemaMarkup = {
+  "@context": "https://schema.org/",
+  "@type": schemaInput.type || "LocalBusiness", // Set default type to "Person"
+  name: schemaInput.name,
+  url: schemaInput.url,
+  jobTitle: schemaInput.jobTitle,
+
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: address.streetAddress || "",
+    addressLocality: address.addressLocality || "",
+    postalCode: address.postalCode || "",
+    addressCountry: address.addressCountry || "",
+  },
+};
+---
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(schemaMarkup)}
+/>

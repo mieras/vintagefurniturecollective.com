@@ -1,0 +1,66 @@
+---
+import { getEvents } from "../utils/sanity";
+import { Icon } from "astro-icon/components";
+
+const events = await getEvents();
+const lastEvent = events.length ? events[0] : null;
+---
+
+<div class="flex flex-row items-center space-x-4 p-4">
+  {
+    lastEvent && (
+      <div class="event">
+        <Icon name="feather:calendar" />
+        <div class="event-details">
+          <h3>{lastEvent.name}:</h3>
+          <p>
+            {new Date(lastEvent.dateStart).toLocaleDateString("en-US", {
+              weekday: "long",
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
+          </p>
+        </div>
+      </div>
+    )
+  }
+
+  <div class="info-item">
+    <Icon name="feather:truck" />
+    <p>Delivery region Amsterdam</p>
+  </div>
+  <div class="info-item">
+    <Icon name="feather:alert-circle" />
+    <p>Showroom visits only on appointment</p>
+  </div>
+</div>
+
+<style>
+  .header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .event,
+  .info-item,
+  .event-details {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .event-details {
+    gap: 0.25rem;
+  }
+
+  .event img,
+  .info-item img {
+    margin-right: 0.5rem;
+  }
+  h3,
+  p {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+</style>

@@ -3,6 +3,39 @@ import type { PortableTextBlock } from "@portabletext/types";
 import type { ImageAsset, Slug } from "@sanity/types";
 import groq from "groq";
 
+// SiteSettings interface
+export interface SiteSettings {
+  title: string;
+  tagline: string;
+  description: string;
+  favicon: string;
+  language: string;
+  timezone: string;
+  metaTags: Array<{ name: string; content: string }>;
+  googleAnalytics: string;
+  googleTagManager: string;
+  facebookPixel: string;
+  shareImage: string;
+  defaultPageTitle: string;
+  defaultPageDescription: string;
+  schemaMarkup: string;
+  socialAccounts: Array<{ name: string; url: string }>;
+  phone: string;
+  email: string;
+  kvk: string;
+  btw: string;
+  address: string;
+  termsAndConditions: string;
+  privacyPolicy: string;
+}
+
+export async function getSiteSettings(): Promise<SiteSettings> {
+  const query = `*[_type == "siteSettings"][0]`;
+  const siteSettings = await sanityClient.fetch(query);
+  return siteSettings;
+}
+
+
 // Homepage interface
 export interface Homepage {
   _type: "page";
@@ -43,31 +76,6 @@ export async function getPage(slug: string): Promise<Page> {
   );
 }
 
-// Post interface
-export interface Post {
-  _type: "post";
-  _createdAt: string;
-  title?: string;
-  slug: Slug;
-  excerpt?: string;
-  mainImage?: ImageAsset;
-  body: PortableTextBlock[];
-}
-
-// Fetch all posts
-export async function getPosts(): Promise<Post[]> {
-  return await sanityClient.fetch(
-    groq`*[_type == "post" && defined(slug.current)] | order(_createdAt desc)`
-  );
-}
-
-// Fetch a single post by slug
-export async function getPost(slug: string): Promise<Post> {
-  return await sanityClient.fetch(
-    groq`*[_type == "post" && slug.current == $slug][0]`,
-    { slug }
-  );
-}
 
 // Company interface
 export interface Company {
@@ -139,5 +147,32 @@ export interface Event {
 export async function getEvents(): Promise<Event[]> {
   return await sanityClient.fetch(
     groq`*[_type == "event" && dateStart >= now()] | order(dateStart asc)`
+  );
+}
+
+
+// Post interface
+export interface Post {
+  _type: "post";
+  _createdAt: string;
+  title?: string;
+  slug: Slug;
+  excerpt?: string;
+  mainImage?: ImageAsset;
+  body: PortableTextBlock[];
+}
+
+// Fetch all posts
+export async function getPosts(): Promise<Post[]> {
+  return await sanityClient.fetch(
+    groq`*[_type == "post" && defined(slug.current)] | order(_createdAt desc)`
+  );
+}
+
+// Fetch a single post by slug
+export async function getPost(slug: string): Promise<Post> {
+  return await sanityClient.fetch(
+    groq`*[_type == "post" && slug.current == $slug][0]`,
+    { slug }
   );
 }
