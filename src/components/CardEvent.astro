@@ -9,9 +9,8 @@ interface Props {
 const { event } = Astro.props;
 ---
 
-<div class="event-card p-4 flex flex-col gap-8">
-  <h2 class="title text-4xl leading-none">{event.name}</h2>
-  <p class="date">
+<div class="event-card p-6 flex flex-col gap-2 bg-slate-100">
+  <p class="date font-semibold">
     {
       new Date(event.dateStart).toLocaleDateString("nl-NL", {
         day: "2-digit",
@@ -21,21 +20,29 @@ const { event } = Astro.props;
     }
     {
       event.dateEnd &&
-        ` - ${new Date(event.dateEnd).toLocaleDateString("nl-NL", {
+        ` — ${new Date(event.dateEnd).toLocaleDateString("nl-NL", {
           day: "2-digit",
           month: "2-digit",
           year: "2-digit",
         })}`
     }
   </p>
-  <div class="description">
+  <h2 class="title text-3xl mt-2 leading-none">{event.name}</h2>
+
+  <div class="description text-sm">
     {event.description && <PortableTextInternal value={event.description} />}
   </div>
   <p class="address">{event.address}</p>
-  <a href={event.routeLink} class="route-link">Get Directions</a>
+  {
+    event.routeLink && (
+      <a href={event.routeLink} target="_blank" class="route-link">
+        Get Directions
+      </a>
+    )
+  }
   {
     event.cta && (
-      <a href={event.cta.link} class="btn">
+      <a href={event.cta.link} target="_blank" class="btn">
         {event.cta.label}
       </a>
     )
