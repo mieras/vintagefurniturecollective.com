@@ -8,6 +8,7 @@ export interface SiteSettings {
   title: string;
   tagline: string;
   description: string;
+  websiteUrl: string;
   favicon: string;
   language: string;
   timezone: string;
