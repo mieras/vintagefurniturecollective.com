@@ -11,33 +11,40 @@ interface Props {
 const { hero } = Astro.props;
 ---
 
-<section class="hero">
+<section class="hero grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
   {
     hero && (
       <>
-        <div class="intro">
-          <div class="description">
+        <div class="intro flex flex-col justify-center relative z-10">
+          <h1 class="title text-4xl md:text-6xl lg:text-8xl leading-none">
+            Amsterdam Design Center
+          </h1>
+          <div class="description mt-4">
             {hero.intro && <PortableTextInternal value={hero.intro} />}
           </div>
         </div>
-        {hero.media.image && (
-          <>
-            {console.log(hero.media.image)}
-            <Image
-              src={urlFor(hero.media.image).url()}
-              inferSize
-              widths={[480, 960, 1440, 1920, 2560]}
-              sizes="(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1080px) 720px, 1080px"
-              alt={
-                typeof hero.media.image.alt === "string"
-                  ? hero.media.image.alt
-                  : ""
-              }
-              class="feature__image"
-            />
-          </>
-        )}
-        {hero.media.video && <video src={hero.media.video} controls />}
+        <div class="media">
+          {hero.media.image && (
+            <>
+              {console.log(hero.media.image)}
+              <Image
+                src={urlFor(hero.media.image).url()}
+                inferSize
+                widths={[480, 960, 1440, 1920, 2560]}
+                sizes="(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1080px) 720px, 1080px"
+                alt={
+                  typeof hero.media.image.alt === "string"
+                    ? hero.media.image.alt
+                    : ""
+                }
+                class="feature__image w-full h-auto aspect-square"
+              />
+            </>
+          )}
+          {hero.media.video && (
+            <video src={hero.media.video} controls class="w-full h-auto" />
+          )}
+        </div>
       </>
     )
   }

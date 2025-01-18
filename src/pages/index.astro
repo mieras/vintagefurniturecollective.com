@@ -6,6 +6,10 @@ import SectionEvents from "../components/SectionEvents.astro";
 import SectionFaq from "../components/SectionFaq.astro";
 import { getHomepage } from "../utils/sanity";
 
+import { getSiteSettings } from "../utils/sanity"; // Adjust the path as needed
+
+const siteSettings = await getSiteSettings();
+
 const homepage = await getHomepage();
 ---
 
