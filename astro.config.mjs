@@ -15,29 +15,13 @@ const {
   
 } = loadEnv(import.meta.env.MODE, process.cwd(), "");
 
+
 export default defineConfig({
-  integrations: [sanity({
+  integrations: [
+    sanity({
     projectId: PUBLIC_SANITY_PROJECT_ID,
     dataset: PUBLIC_SANITY_DATASET,
-    apiVersion: "2025-01-16",
-    // studioBasePath: "/admin",
-    // stega: {
-    //   studioUrl: "/admin"
-    // },
-    // useCdn: PUBLIC_SANITY_USE_CDN === "true",
-  }), react(), tailwind(), icon()],
-  output: 'server',
-  adapter: netlify({
-    imageCDN: true,
-  }),
-  // image: {
-  //   domains: ['sanity.io'],
-  //   remotePatterns: [{
-  //     protocol: 'https',
-  //     hostname: '**.sanity.io',
-  //   }],
-  // },
+      apiVersion: "2023-02-08",
+      useCdn: false,
+    }), react(), tailwind(), icon()],
 });
-
-// const visualEditingEnabled = PUBLIC_SANITY_VISUAL_EDITING_ENABLED === 'true';
-// const perspective = visualEditingEnabled ? 'previewDrafts' : 'published';
