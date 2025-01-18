@@ -8,8 +8,16 @@ const siteSettings = await getSiteSettings();
 <header>
   <HeaderTicker />
 
-  <div class="site-info">
-    <h1>{siteSettings.title}</h1>
-    <p>{siteSettings.address}</p>
+  <div class="site-info p-4 flex items-baseline justify-between">
+    <h1 class="title">{siteSettings.title}</h1>
+    <p class="address">{siteSettings.address}</p>
   </div>
 </header>
+
+<style>
+  .title,
+  .address {
+    font-size: 1rem;
+    line-height: 1;
+  }
+</style>
