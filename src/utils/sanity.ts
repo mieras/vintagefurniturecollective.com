@@ -18,7 +18,7 @@ export interface SiteSettings {
   shareImage: string;
   defaultPageTitle: string;
   defaultPageDescription: string;
-  schemaMarkup: string;
+  schemaMarkup: Array<{ type: string; name: string; url: string; jobTitle: string; address: { streetAddress: string; addressLocality: string; postalCode: string; addressCountry: string } }>;
   socialAccounts: Array<{ name: string; url: string }>;
   phone: string;
   email: string;

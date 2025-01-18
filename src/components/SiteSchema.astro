@@ -4,19 +4,15 @@ const siteSettings = await getSiteSettings();
 const schemaInput = siteSettings.schemaMarkup[0];
 const address = schemaInput.address || {};
 
+console.log("schemaInput", schemaInput);
+
 const schemaMarkup = {
   "@context": "https://schema.org/",
-  "@type": schemaInput.type || "LocalBusiness", // Set default type to "Person"
-  name: schemaInput.name,
-  url: schemaInput.url,
-  jobTitle: schemaInput.jobTitle,
-
+  "@type": schemaInput.type || "LocalBusiness", // Set default type to "LocalBusiness"
+  ...schemaInput,
   address: {
     "@type": "PostalAddress",
-    streetAddress: address.streetAddress || "",
-    addressLocality: address.addressLocality || "",
-    postalCode: address.postalCode || "",
-    addressCountry: address.addressCountry || "",
+    ...address,
   },
 };
 ---
