@@ -9,10 +9,11 @@ import { getSiteSettings } from "../utils/sanity";
 const siteSettings = await getSiteSettings();
 
 const {
-  title = "Amsterdam Design Collective • Vintage, Design, Furniture",
-  description = "...",
-  url,
-  image = "/social-preview-image.png",
+  title = siteSettings.defaultPageTitle ||
+    "Amsterdam Design Collective • Vintage, Design, Furniture",
+  description = siteSettings.defaultPageDescription || "...",
+  url = siteSettings.websiteUrl || "",
+  image = siteSettings.shareImage || "/social-preview-image.png",
   author = "ADC",
 } = Astro.props;
 ---
