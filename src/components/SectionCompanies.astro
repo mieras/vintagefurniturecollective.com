@@ -6,7 +6,7 @@ const companies = await getCompanies();
 ---
 
 <h2 class="my-4 mt-12 font-medium text-gray-500 text-sm">Companies</h2>
-<div class="grid md:grid-cols-2 gap-4 companies__wrapper">
+<div class="grid md:grid-cols-2 gap-8 md:gap-6 companies__wrapper">
   {
     companies.length ? (
       companies.map((post) => <CardCompany post={post} />)

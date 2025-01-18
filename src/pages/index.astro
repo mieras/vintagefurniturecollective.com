@@ -14,7 +14,7 @@ const homepage = await getHomepage();
 <DefaultLayout title="Home">
   {homepage && <Hero hero={homepage.hero} />}
 
-  <section class="container stretch p-6">
+  <section class="p-6">
     <SectionCompanies />
     <SectionEvents />
     <SectionFaq />
