@@ -9,29 +9,16 @@ import netlify from '@astrojs/netlify';
 import icon from "astro-icon";
 import tailwind from "@astrojs/tailwind";
 
-
-const {
-  PUBLIC_SANITY_PROJECT_ID,
-  PUBLIC_SANITY_DATASET,
-  PUBLIC_SANITY_USE_CDN,
-  PUBLIC_SANITY_VISUAL_EDITING_ENABLED
-} = loadEnv(import.meta.env.MODE, process.cwd(), "");
-
-
 export default defineConfig({
-  integrations: [sanity({
-    projectId: PUBLIC_SANITY_PROJECT_ID,
-    dataset: PUBLIC_SANITY_DATASET,
-    apiVersion: "2023-05-31",
-    studioBasePath: "/admin", 
-      stega: {
-        studioUrl: "/admin"
-    },
-    useCdn: PUBLIC_SANITY_USE_CDN === "true", 
+    integrations: [sanity({
+    projectId: 'nl7tgkbc',
+    dataset: 'production',
+    // Set useCdn to false if you're building statically.
+    useCdn: false
   }), react(), icon(), tailwind()],
   output: 'server',
   adapter: netlify({
-    imageCDN: true,
+    imageCDN: false,
   }),
   image: {
     domains: ['sanity.io'],
