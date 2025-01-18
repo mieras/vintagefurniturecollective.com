@@ -1,27 +1,35 @@
 ---
-// import { ViewTransitions } from "astro:transitions";
-
-const { title, description, url, image, author } = Astro.props;
-
-let subtitle = "Website";
+import { ViewTransitions } from "astro:transitions";
+import { urlFor } from "../utils/image";
+const { settings } = Astro.props;
+console.log("settings", settings);
 ---
 
-<!-- general meta -->
-<meta name="title" content={`${title} - ${subtitle}`} />
-<meta name="description" content={description} />
-<meta name="author" content={author} />
+<meta charset="utf-8" />
+<title>{settings.defaultPageTitle}</title>
+<meta name="description" content={settings.defaultPageDescription} />
+{
+  settings.favicon && (
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href={urlFor(settings.favicon).url()}
+    />
+  )
+}
+<meta name="viewport" content="width=device-width" />
+<meta name="generator" content={Astro.generator} />
 
-<!-- open graph -->
-<meta property="og:title" content={`${title} - ${subtitle}`} />
-<meta property="og:description" content={description} />
+<meta property="og:title" content={settings.defaultPageTitle} />
+<meta property="og:description" content={settings.defaultPageDescription} />
+<meta property="og:site_name" content={settings.defaultPageTitle} />
 <meta property="og:type" content="website" />
-<meta property="og:url" content={url} />
-<meta
-  property="og:image"
-  content={Astro.site ? `${Astro.site}${image}` : image}
-/>
+<meta property="og:image" content={urlFor(settings.shareImage).url()} />
+<meta property="og:url" content={settings.schemaMarkup[0].url} />
 
-<!-- twitter card -->
+<meta name="twitter:title" content={settings.defaultPageTitle} />
+<meta name="twitter:description" content={settings.defaultPageDescription} />
+<meta name="twitter:image" content={urlFor(settings.shareImage).url()} />
+<meta name="twitter:card" content="summary_large_image" />
 
-<!-- page title -->
-<title>{title} - {subtitle}</title>
+<ViewTransitions />
