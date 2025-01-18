@@ -5,8 +5,8 @@ const events = await getEvents();
 ---
 
 <section>
-  <h2 class="mt-4">Events</h2>
-  <div class="grid md:grid-cols-2 events__wrapper">
+  <h2 class="my-4 mt-12 font-medium text-gray-500 text-sm">Events</h2>
+  <div class="grid md:grid-cols-2 gap-4 events__wrapper">
     {
       events.length ? (
         events.map((event) => <CardEvent event={event} />)
@@ -16,14 +16,3 @@ const events = await getEvents();
     }
   </div>
 </section>
-
-<style is:global>
-  .events__wrapper {
-    border-top: 1px solid black;
-    border-left: 1px solid black;
-  }
-  .events__wrapper > div {
-    border-bottom: 1px solid black;
-    border-right: 1px solid black;
-  }
-</style>

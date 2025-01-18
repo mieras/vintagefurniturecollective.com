@@ -13,11 +13,11 @@ interface Props {
 const { post } = Astro.props;
 ---
 
-<div class="card p-4 flex flex-col gap-8">
+<div class="card flex flex-col gap-8">
   {
     post.image ? (
       <Image
-        class="card__cover"
+        class="card__cover aspect-[4/3] object-cover"
         src={urlFor(post.image).width(1600).height(1600).url()}
         widths={[240, 540, 720, post.image.width as number]}
         sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${post.image.width}px`}
@@ -34,17 +34,23 @@ const { post } = Astro.props;
       <p class="name order-1 leading-none">{post.name}</p>
     </div>
     <div class="content"><PortableTextInternal value={post.info} /></div>
-    <div class="card__footer flex flex-col gap-2 justify-end flex-grow">
+    <div class="card__footer flex flex-row gap-2 justify-stretch">
       {
         post.instagram && (
-          <a href={post.instagram} class="btn">
+          <a
+            href={post.instagram}
+            class="button bg-slate-900 no-underline rounded-full decoration-white	 text-white p-4 text-center "
+          >
             Instagram
           </a>
         )
       }
       {
         post.mail && (
-          <a href={`mailto:${post.mail}`} class="btn">
+          <a
+            href={`mailto:${post.mail}`}
+            class="button bg-slate-500 no-underline rounded-full decoration-white	 text-slate-100 p-4 text-center"
+          >
             Email
           </a>
         )
@@ -59,11 +65,6 @@ const { post } = Astro.props;
     .card {
       display: flex;
       flex-direction: column;
-    }
-
-    .btn {
-      padding: 1rem;
-      background: #f4f4f4;
     }
   </style>
 </div>

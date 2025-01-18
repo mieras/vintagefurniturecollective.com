@@ -5,8 +5,8 @@ import CardCompany from "../components/CardCompany.astro";
 const companies = await getCompanies();
 ---
 
-<h2 class="mt-4">Companies</h2>
-<div class="grid md:grid-cols-2 companies__wrapper">
+<h2 class="my-4 mt-12 font-medium text-gray-500 text-sm">Companies</h2>
+<div class="grid md:grid-cols-2 gap-4 companies__wrapper">
   {
     companies.length ? (
       companies.map((post) => <CardCompany post={post} />)
@@ -16,13 +16,4 @@ const companies = await getCompanies();
   }
 </div>
 
-<style is:global>
-  .companies__wrapper {
-    border-top: 1px solid black;
-    border-left: 1px solid black;
-  }
-  .companies__wrapper > div {
-    border-bottom: 1px solid black;
-    border-right: 1px solid black;
-  }
-</style>
+<style></style>
