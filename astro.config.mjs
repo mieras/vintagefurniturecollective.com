@@ -8,14 +8,12 @@ import tailwind from "@astrojs/tailwind";
 import icon from "astro-icon";
 
 // Laad omgevingsvariabelen
-const env = loadEnv(import.meta.env.MODE, process.cwd(), "");
-
 const {
   PUBLIC_SANITY_PROJECT_ID,
   PUBLIC_SANITY_DATASET,
   PUBLIC_SANITY_USE_CDN,
-  PUBLIC_SANITY_VISUAL_EDITING_ENABLED
-} = env;
+  
+} = loadEnv(import.meta.env.MODE, process.cwd(), "");
 
 export default defineConfig({
   integrations: [sanity({
