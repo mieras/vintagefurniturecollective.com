@@ -11,7 +11,7 @@ import icon from "astro-icon";
 const {
   PUBLIC_SANITY_PROJECT_ID,
   PUBLIC_SANITY_DATASET,
-  PUBLIC_SANITY_USE_CDN,
+  
   
 } = loadEnv(import.meta.env.MODE, process.cwd(), "");
 
@@ -20,15 +20,11 @@ export default defineConfig({
     projectId: PUBLIC_SANITY_PROJECT_ID,
     dataset: PUBLIC_SANITY_DATASET,
     apiVersion: "2023-05-31",
-    studioBasePath: "/admin",
-    stega: {
-      studioUrl: "/admin"
-    },
-    useCdn: PUBLIC_SANITY_USE_CDN === "true",
+    
   }), react(), tailwind(), icon()],
   output: 'server',
   adapter: netlify({
-    imageCDN: true,
+    imageCDN: false,
   }),
   image: {
     domains: ['sanity.io'],
