@@ -1,0 +1,64 @@
+---
+import { Image } from "astro:assets";
+
+export interface Props {
+  src: string; // URL naar de afbeelding
+  alt: string; // Beschrijvende alternatieve tekst (verplicht voor toegankelijkheid)
+  caption?: string;
+  size: "full" | "page" | "popout" | "inline" | "none";
+}
+
+const { src, alt, caption, size } = Astro.props;
+
+// Definieer sizes en widths voor responsieve ondersteuning
+const widths = [240, 540, 720, 1920];
+const sizes = {
+  full: `(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1920px`,
+  large: `(max-width: 640px) 100vw, (max-width: 1024px) 75vw, 1200px`,
+  inline: `(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 600px`,
+  page: `(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1920px`,
+  popout: `(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1920px`,
+  none: `(max-width: 640px) 100vw, (max-width: 1024px) 75vw, 1200px`,
+};
+---
+
+<figure class={`image-block ${size}`}>
+  <Image
+    src={src}
+    alt={alt || "Image"}
+    widths={widths}
+    sizes={sizes[size] || sizes.page}
+    format="avif"
+    inferSize
+  />
+  {
+    caption && (
+      <figcaption>
+        <p>{caption}</p>
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .image-block {
+    display: block;
+    margin: 1rem 0;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    font-size: var(--fs--2);
+    text-align: left;
+    text-wrap: balance;
+  }
+
+  figcaption p {
+    color: hsl(from var(--font-color) h s l / 70%);
+    line-height: 133%;
+    margin-top: 0.25em;
+  }
+</style>

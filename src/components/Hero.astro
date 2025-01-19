@@ -15,7 +15,7 @@ const { hero } = Astro.props;
   {
     hero && (
       <>
-        <div class="intro flex flex-col justify-center relative z-10">
+        <div class="intro flex flex-col justify-center order-2 md:order-1 relative z-10">
           <h1 class="title text-4xl md:text-6xl lg:text-8xl leading-none">
             Amsterdam Design Collective
           </h1>
@@ -23,7 +23,7 @@ const { hero } = Astro.props;
             {hero.intro && <PortableTextInternal value={hero.intro} />}
           </div>
         </div>
-        <div class="media">
+        <div class="media order-1 md:order-2">
           {hero.media.image && (
             <>
               {console.log(hero.media.image)}
@@ -37,7 +37,7 @@ const { hero } = Astro.props;
                     ? hero.media.image.alt
                     : ""
                 }
-                class="feature__image w-full h-auto aspect-square"
+                class="feature__image w-full h-auto md:aspect-square aspect-video "
               />
             </>
           )}

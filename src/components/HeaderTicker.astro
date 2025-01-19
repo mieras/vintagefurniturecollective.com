@@ -6,6 +6,7 @@ const events = await getEvents();
 const lastEvent = events.length ? events[0] : null;
 ---
 
+<!-- 
 <div class="flex flex-row items-center space-x-4 p-4">
   {
     lastEvent && (
@@ -34,33 +35,93 @@ const lastEvent = events.length ? events[0] : null;
     <Icon name="feather:alert-circle" />
     <p>Showroom visits only on appointment</p>
   </div>
+</div> -->
+<div class="marquee">
+  <ul class="marquee__content">
+    <li><Icon name="feather:truck" />Delivery region Amsterdam</li>
+    <li>
+      <Icon name="feather:alert-circle" />Showroom visits only on appointment
+    </li>
+    {
+      lastEvent && (
+        <li>
+          <Icon name="feather:calendar" />
+          {lastEvent.name} on{" "}
+          {new Date(lastEvent.dateStart).toLocaleDateString("en-US", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })}
+        </li>
+      )
+    }
+  </ul>
+
+  <ul aria-hidden="true" class="marquee__content">
+    <li><Icon name="feather:truck" />Delivery region Amsterdam</li>
+    <li>
+      <Icon name="feather:alert-circle" />Showroom visits only on appointment
+    </li>
+    {
+      lastEvent && (
+        <li>
+          <Icon name="feather:calendar" />
+          {lastEvent.name} on{" "}
+          {new Date(lastEvent.dateStart).toLocaleDateString("en-US", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })}
+        </li>
+      )
+    }
+  </ul>
 </div>
 
 <style>
-  .header-info {
+  .marquee {
+    --gap: 1rem;
+    position: relative;
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .event,
-  .info-item,
-  .event-details {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .event-details {
-    gap: 0.25rem;
+    overflow: hidden;
+    user-select: none;
+    gap: var(--gap);
+    background: #111;
+    color: #fff;
   }
 
-  .event img,
-  .info-item img {
-    margin-right: 0.5rem;
+  .marquee__content {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-around;
+    gap: var(--gap);
+    min-width: 100%;
+    animation: scroll 20s linear infinite;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+    }
   }
-  h3,
-  p {
-    font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1;
+
+  @keyframes scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+
+  .marquee__content > * {
+    flex: 0 0 auto;
+
+    padding: 0.5rem 2rem;
+
+    text-align: center;
   }
 </style>

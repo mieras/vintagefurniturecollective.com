@@ -28,13 +28,13 @@ const { post } = Astro.props;
       <div class="card__cover--none" />
     )
   }
-  <div class="card__content flex flex-grow flex-col gap-4">
-    <div class="title__container flex flex-col items-start gap-4">
+  <div class="card__content flex flex-grow flex-col">
+    <div class="title__container flex flex-col items-start gap-2">
       <h2 class="title text-4xl order-2 leading-none">{post.title}</h2>
       <p class="name order-1 leading-none">{post.name}</p>
     </div>
-    <div class="content"><PortableTextInternal value={post.info} /></div>
-    <div class="card__footer flex flex-row gap-2 justify-stretch">
+    <div class="content mt-4"><PortableTextInternal value={post.info} /></div>
+    <div class="card__footer mt-6 flex flex-row gap-2 justify-stretch">
       {
         post.instagram && (
           <a
