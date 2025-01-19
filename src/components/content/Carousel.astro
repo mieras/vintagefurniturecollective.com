@@ -1,0 +1,94 @@
+---
+import ImageBlock from "./ImageBlock.astro";
+import VideoBlock from "./VideoBlock.astro";
+import EmbedBlock from "./EmbedBlock.astro";
+import type { MediaItem } from "../../lib/MediaItemTypes";
+
+// Props for the component
+interface Props {
+  items: MediaItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="swiper-body full">
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      {
+        items.map((item) => (
+          <div class="swiper-slide">
+            {item.type === "image" && (
+              <ImageBlock src={item.src} alt={item.alt || ""} size="none" />
+            )}
+            {item.type === "video" && (
+              <VideoBlock
+                sources={item.sources}
+                title={item.title}
+                description={item.description}
+                subtitle={item.subtitle}
+                thumb={item.thumb}
+                size={item.size || "inline"}
+                showCaption={item.showCaption}
+              />
+            )}
+            {item.type === "embed" && (
+              <EmbedBlock
+                service={item.service}
+                id={item.id}
+                title={item.title}
+                params={item.params}
+                thumbnail={item.thumbnail}
+                ratio={item.ratio}
+                autoscale={item.autoscale}
+                widget={item.widget}
+              />
+            )}
+          </div>
+        ))
+      }
+      <slot />
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+</div>
+
+<style>
+  .swiper-body {
+    position: relative;
+    width: 100%;
+  }
+
+  .swiper {
+    width: 100%;
+    height: 100%;
+  }
+
+  .swiper-wrapper {
+    display: flex;
+  }
+
+  .swiper-slide {
+    flex: 1 0 auto;
+    width: 100%;
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+  }
+
+  .swiper-button-next {
+    right: 10px;
+  }
+
+  .swiper-button-prev {
+    left: 10px;
+  }
+</style>
+
+<script src="../../lib/SwiperSimple.js"></script>

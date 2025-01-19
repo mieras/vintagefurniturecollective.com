@@ -1,6 +1,7 @@
 ---
 import { getEvents } from "../utils/sanity";
 import CardEvent from "./CardEvent.astro";
+import Carousel from "./content/Carousel.astro";
 const events = await getEvents();
 ---
 
@@ -16,3 +17,13 @@ const events = await getEvents();
     }
   </div>
 </section>
+
+<Carousel items={[]}>
+  {
+    events.map((event) => (
+      <div class="swiper-slide">
+        <CardEvent event={event} />
+      </div>
+    ))
+  }
+</Carousel>
