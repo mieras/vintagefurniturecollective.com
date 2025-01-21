@@ -9,7 +9,7 @@ interface Props {
 const { event } = Astro.props;
 ---
 
-<div class="event-card p-6 flex flex-col gap-2 bg-slate-100">
+<div class="event-card p-6 flex h-full flex-col gap-2 bg-slate-100">
   <p class="date font-semibold">
     {
       new Date(event.dateStart).toLocaleDateString("nl-NL", {

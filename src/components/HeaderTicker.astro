@@ -6,36 +6,6 @@ const events = await getEvents();
 const lastEvent = events.length ? events[0] : null;
 ---
 
-<!-- 
-<div class="flex flex-row items-center space-x-4 p-4">
-  {
-    lastEvent && (
-      <div class="event">
-        <Icon name="feather:calendar" />
-        <div class="event-details">
-          <h3>{lastEvent.name}:</h3>
-          <p>
-            {new Date(lastEvent.dateStart).toLocaleDateString("en-US", {
-              weekday: "long",
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
-          </p>
-        </div>
-      </div>
-    )
-  }
-
-  <div class="info-item">
-    <Icon name="feather:truck" />
-    <p>Delivery region Amsterdam</p>
-  </div>
-  <div class="info-item">
-    <Icon name="feather:alert-circle" />
-    <p>Showroom visits only on appointment</p>
-  </div>
-</div> -->
 <div class="marquee">
   <ul class="marquee__content">
     <li><Icon name="feather:truck" />Delivery region Amsterdam</li>

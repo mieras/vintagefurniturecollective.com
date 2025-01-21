@@ -13,11 +13,13 @@ interface Props {
 const { post } = Astro.props;
 ---
 
-<div class="card flex flex-col gap-8">
+<div
+  class="card panel md:grid grid-rows-2 md:grid-rows-1 md:grid-cols-2 grid-flow-col"
+>
   {
     post.image ? (
       <Image
-        class="card__cover aspect-[4/3] object-cover"
+        class="card__cover aspect-square md:aspect-auto md:w-full md:h-full object-cover rounded-full"
         src={urlFor(post.image).width(1600).height(1600).url()}
         widths={[240, 540, 720, post.image.width as number]}
         sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${post.image.width}px`}
@@ -28,43 +30,67 @@ const { post } = Astro.props;
       <div class="card__cover--none" />
     )
   }
-  <div class="card__content flex flex-grow flex-col">
-    <div class="title__container flex flex-col items-start gap-2">
-      <h2 class="title text-4xl order-2 leading-none">{post.title}</h2>
-      <p class="name order-1 leading-none">{post.name}</p>
-    </div>
-    <div class="content mt-4"><PortableTextInternal value={post.info} /></div>
-    <div class="card__footer mt-6 flex flex-row gap-2 justify-stretch">
-      {
-        post.instagram && (
-          <a
-            href={post.instagram}
-            class="button bg-slate-900 no-underline rounded-full decoration-white	 text-white p-4 text-center "
-          >
-            Instagram
-          </a>
-        )
-      }
-      {
-        post.mail && (
-          <a
-            href={`mailto:${post.mail}`}
-            class="button bg-slate-500 no-underline rounded-full decoration-white	 text-slate-100 p-4 text-center"
-          >
-            Email
-          </a>
-        )
-      }
+  <div
+    class="card__content w-full grid content-center justify-center md:h-full"
+  >
+    <div class="content">
+      <div class="title__container flex flex-col items-start gap-2">
+        <h2 class="title text-4xl order-2 leading-none">{post.title}</h2>
+        <p class="name order-1 leading-none">{post.name}</p>
+      </div>
+      <div class="description mt-4">
+        <PortableTextInternal value={post.info} />
+      </div>
+      <div class="card__footer mt-6 flex flex-row gap-2 justify-stretch">
+        {
+          post.instagram && (
+            <a
+              href={post.instagram}
+              class="button bg-slate-900 no-underline rounded-full decoration-white	 text-white p-4 text-center "
+            >
+              Instagram
+            </a>
+          )
+        }
+        {
+          post.mail && (
+            <a
+              href={`mailto:${post.mail}`}
+              class="button bg-slate-500 no-underline rounded-full decoration-white	 text-slate-100 p-4 text-center"
+            >
+              Email
+            </a>
+          )
+        }
+      </div>
     </div>
   </div>
 
   <style>
-    * {
-      /* border: 1px solid red; */
-    }
     .card {
-      display: flex;
-      flex-direction: column;
+      flex: 1;
+      padding: var(--space-2xl);
+      gap: var(--space-2xl);
+      color: #fff;
+    }
+
+    .title {
+      font-size: var(--fs-6);
+      line-height: 100%;
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        padding: var(--space-m);
+        gap: var(--space-m);
+      }
+
+      .title {
+        font-size: var(--fs-4);
+      }
+      .description {
+        font-size: var(--fs--1);
+      }
     }
   </style>
 </div>

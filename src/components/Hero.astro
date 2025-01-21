@@ -1,27 +1,19 @@
 ---
 import { PortableText as PortableTextInternal } from "astro-portabletext";
-import type { Homepage } from "../utils/sanity";
 import { Image } from "astro:assets";
 import { urlFor } from "../utils/image";
 
-interface Props {
-  hero: Homepage["hero"];
-}
-
 const { hero } = Astro.props;
+const { tagline } = Astro.props;
 ---
 
-<section class="hero grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
+<section class="hero md:min-h-svh grid grid-cols-1 md:grid-cols-2">
   {
     hero && (
       <>
-        <div class="intro flex flex-col justify-center order-2 md:order-1 relative z-10">
-          <h1 class="title text-4xl md:text-6xl lg:text-8xl leading-none">
-            Amsterdam Design Collective
-          </h1>
-          <div class="description mt-4">
-            {hero.intro && <PortableTextInternal value={hero.intro} />}
-          </div>
+        <div class="intro flex flex-col justify-center order-2 md:order-1 p-12 relative z-10">
+          <h1 class="title leading-none">Amsterdam Design Collective</h1>
+          <div class="description mt-4">{tagline}</div>
         </div>
         <div class="media order-1 md:order-2">
           {hero.media.image && (
@@ -37,7 +29,7 @@ const { hero } = Astro.props;
                     ? hero.media.image.alt
                     : ""
                 }
-                class="feature__image w-full h-auto md:aspect-square aspect-video "
+                class="feature__image w-full h-auto md:h-full md:aspect-auto aspect-video "
               />
             </>
           )}
@@ -49,3 +41,20 @@ const { hero } = Astro.props;
     )
   }
 </section>
+
+<style>
+  .hero {
+    background: var(--secondary);
+  }
+  .title {
+    color: var(--primary);
+    font-size: var(--fs-8);
+    line-height: 90%;
+    letter-spacing: -0.025ch;
+  }
+  .description {
+    color: var(--white);
+    font-size: var(--fs-0);
+    line-height: 133%;
+  }
+</style>

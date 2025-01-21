@@ -2,7 +2,7 @@
 import "@fontsource-variable/space-grotesk";
 import "@astrojs/tailwind/base.css";
 import "../assets/scss/globals.scss";
-import "../assets/global.css";
+import "../assets/default.css";
 import SiteMeta from "../components/SiteMeta.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -10,7 +10,6 @@ import CookieConsent from "../components/CookieConsent.astro";
 
 import { getSiteSettings } from "../utils/sanity";
 const siteSettings = await getSiteSettings();
-console.log("goohi", siteSettings);
 ---
 
 <html lang="en" dir="ltr">
