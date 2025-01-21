@@ -1,0 +1,39 @@
+---
+import { getEvents } from "../utils/sanity";
+import CardEvent from "./CardEvent.astro";
+import Carousel from "./content/Carousel.astro";
+const events = await getEvents();
+---
+
+<section class="grid grid-cols-1 md:grid-cols-2">
+  <div class="info p-12 flex content-center flex-wrap justify-center">
+    <p>
+      Welcome to Amsterdam Design Collective, the home of Meijken Vintage and
+      Eaust Vintage Furniture. In our 400-square-meter warehouse, you’ll
+      discover a thoughtfully curated collection of handpicked vintage design
+      pieces and expertly restored furniture.
+    </p>
+  </div>
+  <div class="events">
+    <Carousel items={[]}>
+      {
+        events.map((event) => (
+          <div class="swiper-slide">
+            <CardEvent event={event} />
+          </div>
+        ))
+      }
+    </Carousel>
+  </div>
+</section>
+
+<style>
+  section {
+    min-height: 50svh;
+  }
+  .info p {
+    font-size: var(--fs-2);
+    font-weight: 500;
+    line-height: 133%;
+  }
+</style>
