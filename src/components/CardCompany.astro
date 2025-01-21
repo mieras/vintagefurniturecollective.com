@@ -14,12 +14,12 @@ const { post } = Astro.props;
 ---
 
 <div
-  class="card panel md:grid grid-rows-2 md:grid-rows-1 md:grid-cols-2 grid-flow-col"
+  class="card panel flex flex-col md:grid items-center grid-rows-2 md:grid-rows-1 md:grid-cols-2 grid-flow-col"
 >
   {
     post.image ? (
       <Image
-        class="card__cover aspect-square md:aspect-auto md:w-full md:h-full object-cover rounded-full"
+        class="card__cover aspect-square w-4/5  md:aspect-auto md:w-full md:h-full object-cover rounded-full"
         src={urlFor(post.image).width(1600).height(1600).url()}
         widths={[240, 540, 720, post.image.width as number]}
         sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${post.image.width}px`}
@@ -79,6 +79,12 @@ const { post } = Astro.props;
       line-height: 100%;
     }
 
+    .description,
+    .description p {
+      font-size: var(--fs-0);
+      line-height: 133%;
+    }
+
     @media (max-width: 768px) {
       .card {
         padding: var(--space-m);
@@ -88,8 +94,9 @@ const { post } = Astro.props;
       .title {
         font-size: var(--fs-4);
       }
-      .description {
-        font-size: var(--fs--1);
+      .description,
+      .description p {
+        font-size: var(--fs--2);
       }
     }
   </style>
