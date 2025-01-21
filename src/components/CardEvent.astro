@@ -9,21 +9,23 @@ interface Props {
 const { event } = Astro.props;
 ---
 
-<div class="event-card p-6 flex h-full flex-col gap-2 bg-slate-100">
+<div class="event-card flex flex-col">
   <p class="date font-semibold">
     {
-      new Date(event.dateStart).toLocaleDateString("nl-NL", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "2-digit",
+      new Date(event.dateStart).toLocaleDateString("en-US", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
       })
     }
     {
       event.dateEnd &&
-        ` — ${new Date(event.dateEnd).toLocaleDateString("nl-NL", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "2-digit",
+        ` — ${new Date(event.dateEnd).toLocaleDateString("en-US", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
         })}`
     }
   </p>
