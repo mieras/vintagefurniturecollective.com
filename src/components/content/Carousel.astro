@@ -12,42 +12,44 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<div class="swiper-body">
-  <div class="swiper">
-    <div class="swiper-wrapper">
-      {
-        items.map((item) => (
-          <div class="swiper-slide">
-            {item.type === "image" && (
-              <ImageBlock src={item.src} alt={item.alt || ""} size="none" />
-            )}
-            {item.type === "video" && (
-              <VideoBlock
-                sources={item.sources}
-                title={item.title}
-                description={item.description}
-                subtitle={item.subtitle}
-                thumb={item.thumb}
-                size={item.size || "inline"}
-                showCaption={item.showCaption}
-              />
-            )}
-            {item.type === "embed" && (
-              <EmbedBlock
-                service={item.service}
-                id={item.id}
-                title={item.title}
-                params={item.params}
-                thumbnail={item.thumbnail}
-                ratio={item.ratio}
-                autoscale={item.autoscale}
-                widget={item.widget}
-              />
-            )}
-          </div>
-        ))
-      }
-      <slot />
+<div class="swiper-outer">
+  <div class="swiper-body">
+    <div class="swiper">
+      <div class="swiper-wrapper">
+        {
+          items.map((item) => (
+            <div class="swiper-slide">
+              {item.type === "image" && (
+                <ImageBlock src={item.src} alt={item.alt || ""} size="none" />
+              )}
+              {item.type === "video" && (
+                <VideoBlock
+                  sources={item.sources}
+                  title={item.title}
+                  description={item.description}
+                  subtitle={item.subtitle}
+                  thumb={item.thumb}
+                  size={item.size || "inline"}
+                  showCaption={item.showCaption}
+                />
+              )}
+              {item.type === "embed" && (
+                <EmbedBlock
+                  service={item.service}
+                  id={item.id}
+                  title={item.title}
+                  params={item.params}
+                  thumbnail={item.thumbnail}
+                  ratio={item.ratio}
+                  autoscale={item.autoscale}
+                  widget={item.widget}
+                />
+              )}
+            </div>
+          ))
+        }
+        <slot />
+      </div>
     </div>
     <div class="swiper-button-next"></div>
     <div class="swiper-button-prev"></div>
@@ -80,6 +82,16 @@ const { items } = Astro.props;
     top: 50%;
     transform: translateY(-50%);
     z-index: 10;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 2rem;
+    width: 2rem;
+    backdrop-filter: blur(0.5rem);
+    border-radius: 100vw;
+
+    &::after {
+      font-size: 1rem;
+      color: var(--bg);
+    }
   }
 
   .swiper-button-next {

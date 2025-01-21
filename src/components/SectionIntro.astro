@@ -5,8 +5,8 @@ import Carousel from "./content/Carousel.astro";
 const events = await getEvents();
 ---
 
-<section class="grid grid-cols-1 md:grid-cols-2">
-  <div class="info p-12 flex content-center flex-wrap justify-center">
+<section class="intro grid grid-cols-1 md:grid-cols-2">
+  <div class="info flex content-center flex-wrap justify-center">
     <p>
       Welcome to Amsterdam Design Collective, the home of Meijken Vintage and
       Eaust Vintage Furniture. In our 400-square-meter warehouse, you’ll
@@ -27,13 +27,72 @@ const events = await getEvents();
   </div>
 </section>
 
-<style>
-  section {
+<style lang="scss" is:global>
+  section.intro {
     min-height: 50svh;
-  }
-  .info p {
-    font-size: var(--fs-2);
-    font-weight: 500;
-    line-height: 133%;
+
+    .info {
+      padding: var(--space-2xl);
+
+      p {
+        font-size: var(--fs-2);
+        font-weight: 500;
+        line-height: 133%;
+      }
+    }
+
+    .events {
+      background: red;
+
+      .swiper-outer {
+        background: var(--primary);
+        height: 100%;
+        position: relative;
+        width: 100%;
+        padding: var(--space-2xl);
+        display: flex;
+
+        align-items: center;
+      }
+
+      .swiper {
+        background: var(--font-color);
+        color: var(--bg);
+        border-radius: 100vw;
+      }
+
+      .swiper-slide {
+        align-items: center;
+        display: flex;
+        height: 100%;
+        padding-block: var(--space-xl);
+      }
+
+      .swiper-button-next {
+        right: 0;
+        transform: translateX(50%);
+      }
+
+      .swiper-button-prev {
+        left: 0;
+        transform: translateX(-50%);
+      }
+
+      .event-card {
+        display: flex;
+        padding: var(--space-xl);
+        text-align: center;
+
+        .date {
+          color: var(--primary);
+          font-size: var(--fs--2);
+        }
+
+        .title {
+          font-size: var(--fs-3);
+          margin-bottom: var(--space-2xs);
+        }
+      }
+    }
   }
 </style>
