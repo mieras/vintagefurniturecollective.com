@@ -1,5 +1,4 @@
 ---
-import { ViewTransitions } from "astro:transitions";
 import { urlFor } from "../utils/image";
 const { settings } = Astro.props;
 console.log("settings", settings);
@@ -31,5 +30,3 @@ console.log("settings", settings);
 <meta name="twitter:description" content={settings.defaultPageDescription} />
 <meta name="twitter:image" content={urlFor(settings.shareImage).url()} />
 <meta name="twitter:card" content="summary_large_image" />
-
-<ViewTransitions />
