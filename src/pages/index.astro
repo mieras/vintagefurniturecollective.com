@@ -72,7 +72,10 @@ const siteSettings = await getSiteSettings();
   </Carousel>
 </DefaultLayout>
 <script>
+  // @ts-nocheck
   import { initHorizontalScroll } from "../lib/GsapHorizontalScroll";
+  import { initLenis } from "../lib/Lenis";
 
   initHorizontalScroll();
+  initLenis();
 </script>
