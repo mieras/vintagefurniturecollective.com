@@ -30,6 +30,7 @@ export interface SiteSettings {
   privacyPolicy: string;
 }
 
+// Fetch siteSettings
 export async function getSiteSettings(): Promise<SiteSettings> {
   const query = `*[_type == "siteSettings"][0]`;
   const siteSettings = await sanityClient.fetch(query);
@@ -91,6 +92,10 @@ export interface Company {
   mail?: string;
 }
 
+
+
+
+
 // Fetch all companies
 export async function getCompanies(): Promise<Company[]> {
   return await sanityClient.fetch(
@@ -105,6 +110,7 @@ export async function getCompany(slug: string): Promise<Company> {
     { slug }
   );
 }
+
 
 // FAQ interface
 export interface FAQ {

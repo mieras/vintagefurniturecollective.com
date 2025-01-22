@@ -1,0 +1,81 @@
+---
+// filepath: /frontend/src/pages/company/[slug].astro
+import { getCompany, getCompanies } from "../../utils/sanity";
+import { PortableText as PortableTextInternal } from "astro-portabletext";
+import { urlFor } from "../../utils/image";
+import Image from "astro/components/Image.astro";
+import DefaultLayout from "../../layouts/DefaultLayout.astro";
+
+export async function getStaticPaths() {
+  const companies = await getCompanies();
+  return companies.map((company) => ({
+    params: { slug: company.slug.current },
+  }));
+}
+
+const { slug } = Astro.params;
+const company = await getCompany(slug);
+
+if (!company) {
+  throw new Error(`Company not found for slug: ${slug}`);
+}
+---
+
+<DefaultLayout title={company.title}>
+  <div class="wrapper grid md:grid-cols-2">
+    <div>
+      {
+        company.image ? (
+          <Image
+            class="card__cover aspect-square object-cover"
+            src={urlFor(company.image).width(1600).height(1600).url()}
+            widths={[240, 540, 720, company.image.width as number]}
+            sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${company.image.width}px`}
+            inferSize
+            alt={`${company.name} of ${company.title}`}
+          />
+        ) : (
+          <div class="card__cover--none" />
+        )
+      }
+    </div>
+    <div class="content">
+      <div class="header flex flex-col items-start gap-2">
+        <h2 class="header__title text-4xl leading-none">{company.title}</h2>
+        <p class="header__name leading-none">{company.name}</p>
+      </div>
+      <div class="description mt-4">
+        <PortableTextInternal value={company.info} />
+      </div>
+      <div class="card__footer mt-6 flex flex-row gap-2 justify-stretch">
+        {
+          company.instagram && (
+            <a href={company.instagram} class="button ">
+              Instagram
+            </a>
+          )
+        }
+        {
+          company.mail && (
+            <a href={`mailto:${company.mail}`} class="button">
+              Email
+            </a>
+          )
+        }
+        {
+          company.slug && (
+            <a href={`/company/${company.slug.current}`} class="button">
+              Details
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</DefaultLayout>
+
+<style>
+  .content {
+    padding: var(--space-xl);
+  }
+</style>

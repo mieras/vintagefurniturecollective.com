@@ -32,7 +32,7 @@ const events = await getEvents();
     min-height: 50svh;
 
     .info {
-      padding: var(--space-2xl);
+      padding: var(--space-xl);
 
       p {
         font-size: var(--fs-2);
@@ -49,7 +49,7 @@ const events = await getEvents();
         height: 100%;
         position: relative;
         width: 100%;
-        padding: var(--space-2xl);
+        padding: var(--space-xl);
         display: flex;
 
         align-items: center;
@@ -66,6 +66,32 @@ const events = await getEvents();
         display: flex;
         height: 100%;
         padding-block: var(--space-xl);
+      }
+
+      .swiper-button-next,
+      .swiper-button-prev {
+        background: var(--bg);
+        backdrop-filter: none;
+        transform-origin: center;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+        &::after {
+          font-size: 1rem;
+          color: var(--font-color);
+        }
+
+        &.swiper-button-disabled {
+          background: var(--font-color);
+          opacity: 0.4;
+          transform: scale(0.875);
+
+          filter: blur(1em);
+
+          &::after {
+            opacity: 0.5;
+            color: var(--font-color);
+          }
+        }
       }
 
       .swiper-button-next {

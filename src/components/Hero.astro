@@ -11,7 +11,7 @@ const { tagline } = Astro.props;
   {
     hero && (
       <>
-        <div class="intro flex flex-col justify-center order-2 md:order-1 p-12 relative z-10">
+        <div class="intro flex flex-col justify-center order-2 md:order-1 relative z-10">
           <h1 class="title leading-none">Amsterdam Design Collective</h1>
           <div class="description mt-4">{tagline}</div>
         </div>
@@ -29,7 +29,7 @@ const { tagline } = Astro.props;
                     ? hero.media.image.alt
                     : ""
                 }
-                class="feature__image w-full h-auto md:h-full md:aspect-auto aspect-video "
+                class="feature__image w-full h-auto md:h-full md:aspect-auto aspect-video object-cover "
               />
             </>
           )}
@@ -46,6 +46,11 @@ const { tagline } = Astro.props;
   .hero {
     background: var(--secondary);
   }
+
+  .intro {
+    padding: var(--space-xl);
+  }
+
   .title {
     color: var(--primary);
     font-size: var(--fs-8);
