@@ -63,8 +63,8 @@ const { post } = Astro.props;
   <style>
     .card {
       flex: 1;
-      padding: var(--space-2xl);
-      gap: var(--space-4xl);
+      padding: var(--space-xl);
+      gap: var(--space-2xl);
       color: #fff;
     }
 
@@ -73,6 +73,14 @@ const { post } = Astro.props;
       line-height: 100%;
     }
 
+    .header__name {
+      &::before {
+        content: "";
+        width: 0.2em;
+        aspect-ratio: 1 / 1;
+        background-color: hsl(from var(--bg) h s 10);
+      }
+    }
     .description,
     .description p {
       font-size: var(--fs--1);

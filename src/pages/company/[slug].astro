@@ -1,0 +1,55 @@
+---
+// filepath: /frontend/src/pages/company/[slug].astro
+import { getCompany, getCompanies } from "../../utils/sanity";
+import { PortableText as PortableTextInternal } from "astro-portabletext";
+import { urlFor } from "../../utils/image";
+import Image from "astro/components/Image.astro";
+import DefaultLayout from "../../layouts/DefaultLayout.astro";
+
+export async function getStaticPaths() {
+  const companies = await getCompanies();
+  return companies.map((company) => ({
+    params: { slug: company.slug.current },
+  }));
+}
+
+const { slug } = Astro.params;
+const company = await getCompany(slug);
+
+if (!company) {
+  throw new Error(`Company not found for slug: ${slug}`);
+}
+---
+
+<DefaultLayout title={company.title}>
+  <div class="wrapper grid md:grid-cols-2">
+    <div>
+      {
+        company.image ? (
+          <Image
+            class="card__cover aspect-square object-cover"
+            src={urlFor(company.image).width(1600).height(1600).url()}
+            widths={[240, 540, 720, company.image.width as number]}
+            sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${company.image.width}px`}
+            inferSize
+            alt={`${company.name} of ${company.title}`}
+          />
+        ) : (
+          <div class="card__cover--none" />
+        )
+      }
+    </div>
+    <div>
+      <h1>{company.title}</h1>
+      <p>{company.name}</p>
+
+      <div>
+        <PortableTextInternal value={company.info} />
+      </div>
+      <div>
+        {company.instagram && <a href={company.instagram}>Instagram</a>}
+        {company.mail && <a href={`mailto:${company.mail}`}>Email</a>}
+      </div>
+    </div>
+  </div>
+</DefaultLayout>
