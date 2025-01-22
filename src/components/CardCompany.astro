@@ -56,6 +56,13 @@ const { post } = Astro.props;
             </a>
           )
         }
+        {
+          post.slug && (
+            <a href={`/company/${post.slug.current}`} class="button">
+              Details
+            </a>
+          )
+        }
       </div>
     </div>
   </div>
