@@ -25,6 +25,7 @@ const { post } = Astro.props;
         sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${post.image.width}px`}
         inferSize
         alt={`${post.name} of ${post.title}`}
+        transition:name=""
       />
     ) : (
       <div class="card__cover--none" />
@@ -33,7 +34,7 @@ const { post } = Astro.props;
   <div
     class="card__content w-full order-1 grid content-center justify-center md:h-full"
   >
-    <div class="content">
+    <div class="content" transition:name="company-info">
       <div class="header flex flex-col items-start gap-2">
         <h2 class="header__title text-4xl leading-none">{post.title}</h2>
         <p class="header__name leading-none">{post.name}</p>
