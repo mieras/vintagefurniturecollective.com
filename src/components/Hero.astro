@@ -1,5 +1,5 @@
 ---
-import { PortableText as PortableTextInternal } from "astro-portabletext";
+// import { PortableText as PortableTextInternal } from "astro-portabletext";
 import { Image } from "astro:assets";
 import { urlFor } from "../utils/image";
 
@@ -18,7 +18,6 @@ const { tagline } = Astro.props;
         <div class="media order-1 md:order-2">
           {hero.media.image && (
             <>
-              {console.log(hero.media.image)}
               <Image
                 src={urlFor(hero.media.image).url()}
                 inferSize
