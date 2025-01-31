@@ -17,7 +17,7 @@ const {
 
 
 export default defineConfig({
-  output: 'server',
+  
   integrations: [
     sanity({
     projectId: PUBLIC_SANITY_PROJECT_ID,
