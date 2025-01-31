@@ -23,8 +23,8 @@ export default defineConfig({
     projectId: PUBLIC_SANITY_PROJECT_ID,
     dataset: PUBLIC_SANITY_DATASET,
       apiVersion: "2023-02-08",
-      useCdn: PUBLIC_SANITY_USE_CDN,
+      useCdn: false,
     }), react(), tailwind(), icon()],
     adapter: netlify(),
-    output: 'server',
+    output: "hybrid",
 });
