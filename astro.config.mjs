@@ -27,4 +27,5 @@ export default defineConfig({
     }), react(), tailwind(), icon()],
     adapter: netlify(),
     output: 'server',
+    studioBasePath: "/admin"
 });
