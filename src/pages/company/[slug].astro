@@ -19,6 +19,7 @@ const company = await getCompany(slug);
 if (!company) {
   throw new Error(`Company not found for slug: ${slug}`);
 }
+export const prerender = true;
 ---
 
 <DefaultLayout title={company.title}>
