@@ -27,12 +27,12 @@ export interface MediaVideoItem {
 // Type voor een embed
 export interface MediaEmbedItem {
   type: "embed";
-  service: "youtube" | "vimeo"; // Embed-dienst (YouTube, Vimeo, etc.)
+  service: "youtube" | "vimeo" | string; // Embed-dienst (YouTube, Vimeo, etc.)
   id: string;           // ID van de video of content
   title: string;        // Titel van de embed
   params?: string; // Extra parameters voor de embed URL
   thumbnail?: string;   // Optionele thumbnail
-  ratio?: "16:9" | "4:3" | "1:1" | "9:16" | "21:9"; // Aspect ratio
+  ratio?: "16:9" | "4:3" | "1:1" | "9:16" | "21:9" | string; // Aspect ratio
   autoscale?: boolean;  // Optie om de embed te schalen
   widget?: boolean;     // Optie om een widget-modus te gebruiken
 }

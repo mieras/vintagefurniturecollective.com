@@ -1,4 +1,3 @@
-
 // import Swiper JS
 import Swiper from 'swiper';
 // import Swiper styles
@@ -13,68 +12,89 @@ window.onYouTubeIframeAPIReady = function () {
 };
 
 document.addEventListener('DOMContentLoaded', function () {
-  const swiper = new Swiper('.swiper', {
-    modules: [Navigation, Pagination],
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev',
-    },
-    slidesPerView: 1,
-    spaceBetween: 0,
-    direction: 'horizontal',
-    loop: false,
-    on: {
-      // Pauzeer video's bij overgang naar een nieuwe slide
-      transitionStart: function () {
-        // Stop HTML video-elementen
-        var videos = document.querySelectorAll('video');
-        videos.forEach((video) => {
-          video.pause();
-          video.currentTime = 0; // Reset naar het begin
-        });
+  const swipers = document.querySelectorAll('.swiper-outer');
 
-        // Stop YouTube en Vimeo embeds
-        var iframes = document.querySelectorAll('iframe');
-        iframes.forEach((iframe) => {
-          const src = iframe.src;
+  swipers.forEach(function (comp, index) {
+    
+    // debug
+    console.log('comp ', comp, 'index ', index);
 
-          if (src.includes('youtube.com') || src.includes('youtube-nocookie.com')) {
-            console.log('Pausing YouTube video:', src);
-            iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
-          }
+    comp.querySelector('.swiper').classList.add('swiper-container-' + index);
 
-          if (src.includes('vimeo.com')) {
-            console.log('Pausing Vimeo video:', src);
-            iframe.contentWindow.postMessage('{"method":"pause"}', '*');
-          }
-        });
+    // Select navigation buttons and assign unique classes
+    const nextButton = comp.querySelector('.swiper-button-next');
+    const prevButton = comp.querySelector('.swiper-button-prev');
+    if (nextButton) nextButton.classList.add('swiper-button-next-' + index);
+    if (prevButton) prevButton.classList.add('swiper-button-prev-' + index);
+
+    new Swiper('.swiper-container-' + index, {
+      modules: [Navigation, Pagination],
+      navigation: {
+        nextEl: '.swiper-button-next-' + index,
+        prevEl: '.swiper-button-prev-' + index,
       },
-      transitionEnd: function () {
-        var activeIndex = this.activeIndex;
-        var activeSlide = document.getElementsByClassName('swiper-slide')[activeIndex];
+      slidesPerView: 1,
+      spaceBetween: 0,
+      direction: 'horizontal',
+      loop: false,
+      on: {
+        // Pause videos when transitioning to a new slide
+        transitionStart: function () {
+          // Stop HTML video elements
+          var videos = document.querySelectorAll('video');
+          videos.forEach((video) => {
+            video.pause();
+            video.currentTime = 0; // Reset to the beginning
+          });
 
-        // HTML <video> elementen
-        var activeSlideVideo = activeSlide.querySelector('video');
-        if (activeSlideVideo) {
-          activeSlideVideo.play();
-        }
+          // Stop YouTube and Vimeo embeds
+          var iframes = document.querySelectorAll('iframe');
+          iframes.forEach((iframe) => {
+            const src = iframe.src;
 
-        // YouTube en Vimeo iframes
-        var iframe = activeSlide.querySelector('iframe');
-        if (iframe) {
-          const src = iframe.src;
+            if (src.includes('youtube.com') || src.includes('youtube-nocookie.com')) {
+              if (!src.includes('enablejsapi=1')) {
+                iframe.src += (iframe.src.includes('?') ? '&' : '?') + 'enablejsapi=1';
+              }
+              console.log('Pausing YouTube video:', src);
+              iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+            }
 
-          if (src.includes('youtube.com') || src.includes('youtube-nocookie.com')) {
-            iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+            if (src.includes('vimeo.com')) {
+              console.log('Pausing Vimeo video:', src);
+              iframe.contentWindow.postMessage('{"method":"pause"}', '*');
+            }
+          });
+        },
+        transitionEnd: function () {
+          var activeIndex = this.activeIndex;
+          var activeSlide = document.getElementsByClassName('swiper-slide')[activeIndex];
+
+          // HTML <video> elements
+          var activeSlideVideo = activeSlide.querySelector('video');
+          if (activeSlideVideo) {
+            activeSlideVideo.play();
           }
 
-          if (src.includes('vimeo.com')) {
-            iframe.contentWindow.postMessage('{"method":"play"}', '*');
+          // YouTube and Vimeo iframes
+          var iframe = activeSlide.querySelector('iframe');
+          if (iframe) {
+            const src = iframe.src;
+
+            if (src.includes('youtube.com') || src.includes('youtube-nocookie.com')) {
+              if (!src.includes('enablejsapi=1')) {
+                iframe.src += (iframe.src.includes('?') ? '&' : '?') + 'enablejsapi=1';
+              }
+              console.log('Pausing YouTube video:', src);
+              iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*')
+            }
+
+            if (src.includes('vimeo.com')) {
+              iframe.contentWindow.postMessage('{"method":"play"}', '*');
+            }
           }
-        }
-      }
-    }
+        },
+      },
+    });
   });
 });
-
-

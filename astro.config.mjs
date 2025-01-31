@@ -17,6 +17,7 @@ const {
 
 
 export default defineConfig({
+  
   integrations: [
     sanity({
     projectId: PUBLIC_SANITY_PROJECT_ID,
@@ -24,4 +25,6 @@ export default defineConfig({
       apiVersion: "2023-02-08",
       useCdn: false,
     }), react(), tailwind(), icon()],
+    adapter: netlify(),
+    output: 'server',
 });
