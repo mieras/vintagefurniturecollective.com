@@ -50,18 +50,20 @@ function getSizeClass(size: string) {
 }
 ---
 
-<div
-  class={`embed ${getSizeClass(size)}`}
-  data-service={service}
-  data-id={id}
-  data-title={title}
-  data-params={params}
-  data-thumbnail={thumbnail}
-  data-ratio={ratio}
-  data-autoscale={autoscale ? "" : undefined}
-  data-widget={widget ? "" : undefined}
->
-</div>
+<section class="full-width">
+  <div
+    class={`embed ${getSizeClass(size)}`}
+    data-service={service}
+    data-id={id}
+    data-title={title}
+    data-params={params}
+    data-thumbnail={thumbnail}
+    data-ratio={ratio}
+    data-autoscale={autoscale ? "" : undefined}
+    data-widget={widget ? "" : undefined}
+  >
+  </div>
+</section>
 <style>
   div[data-service],
   div[data-service] .cll,
