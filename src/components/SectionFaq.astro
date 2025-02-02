@@ -9,7 +9,7 @@ const faqs = await getFAQs();
   <h2 class="my-4 mt-12 font-medium text-gray-500 text-sm">
     Frequently Asked Questions
   </h2>
-  <div class="grid gap-4 md:grid-cols-3 faq__wrapper">
+  <div class="grid md:grid-cols-3 faq__wrapper">
     {
       faqs.length ? (
         faqs.map((faq) => <FaqCard faq={faq} />)

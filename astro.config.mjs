@@ -27,8 +27,8 @@ export default defineConfig({
     }), react(), tailwind(), icon()],
     adapter: netlify(),
     output: 'server',
-    studioBasePath: "/studio",
+    studioBasePath: "/admin",
       stega: {
-        studioUrl: "/studio",
+        studioUrl: "/admin",
       },
 });
