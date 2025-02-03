@@ -11,7 +11,7 @@ import icon from "astro-icon";
 const {
   PUBLIC_SANITY_PROJECT_ID,
   PUBLIC_SANITY_DATASET,
-  PUBLIC_SANITY_USE_CDN,
+  // PUBLIC_SANITY_USE_CDN,
   
 } = loadEnv(import.meta.env.MODE, process.cwd(), "");
 
