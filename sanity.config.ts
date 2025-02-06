@@ -1,0 +1,1 @@
+../backend/sanity.config.ts
