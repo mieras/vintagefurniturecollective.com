@@ -1,0 +1,38 @@
+---
+// Importeer de benodigde functies en componenten
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import { getPage, getPages } from "../utils/sanity";
+import { PortableText as PortableTextInternal } from "astro-portabletext";
+
+// Haal de slug op uit de URL-parameters
+const { page } = Astro.params;
+
+// Haal de pagina op uit Sanity
+const pageData = await getPage(page);
+
+if (!pageData) {
+  throw new Error(`Page not found for slug: ${page}`);
+}
+
+export async function getStaticPaths() {
+  const pages = await getPages();
+  return pages.map((page) => ({
+    params: { page: page.slug.current },
+  }));
+}
+
+export const prerender = true;
+---
+
+<DefaultLayout title={pageData.title}>
+  <div class="content">
+    <h1>{pageData.title}</h1>
+    <PortableTextInternal value={pageData.richContent} />
+  </div>
+</DefaultLayout>
+
+<style>
+  .content {
+    padding: var(--space-xl);
+  }
+</style>

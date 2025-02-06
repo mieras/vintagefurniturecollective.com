@@ -11,12 +11,15 @@ import { getSiteSettings } from "../utils/sanity"; // Adjust the path as needed
 
 const homepage = await getHomepage();
 const siteSettings = await getSiteSettings();
+
+const urlParams = new URLSearchParams(Astro.url.search);
+const enabled = urlParams.has("preview");
 ---
 
 <DefaultLayout title="Home">
   {homepage && <Hero hero={homepage.hero} tagline={siteSettings.tagline} />}
   <SectionIntro hero={homepage.hero} />
-  <Carousel
+  <!-- <Carousel
     items={[
       {
         type: "video",
@@ -68,7 +71,7 @@ const siteSettings = await getSiteSettings();
       <h2>Custom Content</h2>
       <p>This is a custom content slide.</p>
     </div>
-  </Carousel>
+  </Carousel> -->
   <SectionCompanies />
 
   <SectionFaq />

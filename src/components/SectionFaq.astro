@@ -1,15 +1,16 @@
 ---
 import { getFAQs } from "../utils/sanity";
 import FaqCard from "./CardFaq.astro";
+import Title from "./Title.astro";
 
 const faqs = await getFAQs();
 ---
 
-<section>
-  <h2 class="my-4 mt-12 font-medium text-gray-500 text-sm">
+<section class="section-faq">
+  <Title level="h2" class="title" ticker={true} speed="60s" direction="normal">
     Frequently Asked Questions
-  </h2>
-  <div class="grid md:grid-cols-3 faq__wrapper">
+  </Title>
+  <div class="grid sm:grid-cols-2 md:grid-cols-3 faq__wrapper">
     {
       faqs.length ? (
         faqs.map((faq) => <FaqCard faq={faq} />)
@@ -19,3 +20,46 @@ const faqs = await getFAQs();
     }
   </div>
 </section>
+
+<style is:global>
+  .section-faq {
+    padding-top: 10vh;
+  }
+
+  .faq__wrapper {
+    --gap: 2rem;
+    --line-offset: calc(var(--gap) / 2);
+    --line-thickness: 1px;
+    --line-color: red;
+
+    display: grid;
+
+    overflow: hidden;
+    gap: var(--gap);
+  }
+
+  .faq__wrapper > * {
+    position: relative;
+  }
+
+  .faq__wrapper > *::before,
+  .faq__wrapper > *::after {
+    content: "";
+    position: absolute;
+    background-color: var(--line-color);
+    z-index: 1;
+  }
+
+  .faq__wrapper > *::after {
+    inline-size: 100vw;
+    block-size: var(--line-thickness);
+    inset-inline-start: 0;
+    inset-block-start: calc(var(--line-offset) * -1);
+  }
+
+  .faq__wrapper > *::before {
+    inline-size: var(--line-thickness);
+    block-size: 100vh;
+    inset-inline-start: calc(var(--line-offset) * -1);
+  }
+</style>

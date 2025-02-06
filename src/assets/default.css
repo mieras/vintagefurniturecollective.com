@@ -21,7 +21,7 @@
 
 @media (max-width: 768px) {
     :root {
-        --default-gap: var(--space-lg);
+        --default-gap: var(--space-m);
     }
 
 }

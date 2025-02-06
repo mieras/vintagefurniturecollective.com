@@ -1,0 +1,87 @@
+---
+const {
+  level = "h1",
+  class: className = "title",
+  ticker = false,
+  speed = "20s",
+  direction = "normal", // default to normal
+} = Astro.props;
+
+const Heading = level;
+
+// Ensure direction is either "normal" or "reverse"
+const animationDirection = direction === "reverse" ? "reverse" : "normal";
+---
+
+{
+  !ticker ? (
+    <Heading class={className}>
+      <slot />
+    </Heading>
+  ) : (
+    <div
+      class="marquee"
+      style={`--animation-duration: ${speed}; --animation-direction: ${animationDirection}`}
+    >
+      <ul class="marquee__content">
+        <li>
+          <Heading class={className}>
+            <slot />
+            <slot />
+            <slot />
+          </Heading>
+        </li>
+      </ul>
+      <li aria-hidden="true" class="marquee__content">
+        <Heading class={className}>
+          <slot />
+          <slot />
+          <slot />
+        </Heading>
+      </li>
+    </div>
+  )
+}
+
+<style>
+  .marquee {
+    --gap: 1rem;
+    position: relative;
+    display: flex;
+    font-size: var(--fs-8);
+    gap: 0.5ch;
+    user-select: none;
+    overflow: hidden;
+    white-space: nowrap;
+    --animation-duration: 20s;
+    --animation-direction: normal;
+  }
+
+  .marquee__content {
+    display: inline-block;
+    animation: scroll var(--animation-duration) linear infinite;
+    animation-direction: var(--animation-direction);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .title {
+    line-height: 100%;
+    padding-block: 0.1ch;
+    font-size: var(--fs-8);
+  }
+
+  @keyframes scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+</style>
