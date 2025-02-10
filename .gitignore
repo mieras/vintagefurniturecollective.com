@@ -4,7 +4,10 @@ dist/
 .astro/
 
 # dependencies
-node_modules/
+node_modules
+
+# Local Netlify folder
+.netlify
 
 # logs
 npm-debug.log*
@@ -16,6 +19,10 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+.env.local
+
+# Local Netlify folder
+.netlify
 
 # macOS-specific files
 .DS_Store

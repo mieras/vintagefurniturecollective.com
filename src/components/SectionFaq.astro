@@ -27,15 +27,17 @@ const faqs = await getFAQs();
   }
 
   .faq__wrapper {
-    --gap: 2rem;
+    --gap: 1px;
     --line-offset: calc(var(--gap) / 2);
     --line-thickness: 1px;
-    --line-color: red;
+    --line-color: #f4f4f4;
 
     display: grid;
 
     overflow: hidden;
     gap: var(--gap);
+
+    border-top: 0.5px solid var(--line-color);
   }
 
   .faq__wrapper > * {

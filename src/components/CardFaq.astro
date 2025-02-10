@@ -11,14 +11,18 @@ interface Props {
 const { faq } = Astro.props;
 ---
 
-<div class="faq-card p-6 flex flex-col gap-2">
-  <h2 class="question text-lg font-semibold leading-none">{faq.question}</h2>
-  <div class="answer text-sm"><PortableTextInternal value={faq.answer} /></div>
-  <!-- <p class="category">{faq.category}</p> -->
+<div class="faq-card flex flex-col">
+  <div class="content">
+    <h2 class="question text-lg font-semibold leading-none">{faq.question}</h2>
+    <div class="answer text-sm">
+      <PortableTextInternal value={faq.answer} />
+    </div>
+    <!-- <p class="category">{faq.category}</p> -->
+  </div>
 </div>
 
 <style>
-  .faq-card {
+  .content {
     padding: var(--default-gap);
   }
 </style>
