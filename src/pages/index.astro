@@ -84,9 +84,10 @@ const siteSettings = await getSiteSettings();
 </DefaultLayout>
 <script>
   // @ts-nocheck
-  import { initHorizontalScroll } from "../lib/GsapHorizontalScroll";
-  import { initLenis } from "../lib/Lenis";
 
-  initHorizontalScroll();
+  import { initLenis } from "../lib/Lenis";
   initLenis();
+
+  import { initHorizontalScroll } from "../lib/GsapStuff";
+  initHorizontalScroll();
 </script>
