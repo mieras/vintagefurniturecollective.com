@@ -35,26 +35,12 @@ const { items } = Astro.props;
               )}
               {item.type === "embed" && (
                 <EmbedBlock
-                  service={item.service as "youtube" | "vimeo"}
+                  service={item.service}
                   id={item.id}
                   title={item.title}
                   params={item.params}
                   thumbnail={item.thumbnail}
-                  ratio={
-                    item.ratio as
-                      | "16:9"
-                      | "4:3"
-                      | "1:1"
-                      | "9:16"
-                      | "21:9"
-                      | "2:1"
-                      | "3:2"
-                      | "5:2"
-                      | "16:10"
-                      | "20:9"
-                      | "9:20"
-                      | undefined
-                  }
+                  ratio={item.ratio}
                   autoscale={item.autoscale}
                   widget={item.widget}
                 />

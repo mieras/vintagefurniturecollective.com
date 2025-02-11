@@ -33,14 +33,13 @@ export const prerender = true;
             sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${company.image.width}px`}
             inferSize
             alt={`${company.name} of ${company.title}`}
-            transition:name="company-image"
           />
         ) : (
           <div class="card__cover--none" />
         )
       }
     </div>
-    <div class="content" transition:name="company-info">
+    <div class="content">
       <div class="header flex flex-col items-start gap-2">
         <h2 class="header__title text-4xl leading-none">{company.title}</h2>
         <p class="header__name leading-none">{company.name}</p>

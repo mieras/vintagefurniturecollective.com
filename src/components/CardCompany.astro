@@ -25,7 +25,7 @@ const { post } = Astro.props;
         sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${post.image.width}px`}
         inferSize
         alt={`${post.name} of ${post.title}`}
-        transition:name="company-image"
+        transition:name=""
       />
     ) : (
       <div class="card__cover--none" />
@@ -71,8 +71,8 @@ const { post } = Astro.props;
   <style>
     .card {
       flex: 1;
-      padding: var(--default-gap);
-      gap: var(--default-gap);
+      padding: var(--space-xl);
+      gap: var(--space-2xl);
       color: #fff;
 
       img {
