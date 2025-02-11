@@ -16,7 +16,22 @@ const siteSettings = await getSiteSettings();
 <DefaultLayout title="Home">
   {homepage && <Hero hero={homepage.hero} tagline={siteSettings.tagline} />}
   <SectionIntro hero={homepage.hero} />
-  <!-- <Carousel
+
+  <SectionCompanies />
+
+  <SectionFaq />
+  <VideoBlock
+    title="Sample Video"
+    description="This is a sample video."
+    sources={[
+      "https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_2MB.mp4",
+    ]}
+    thumb="https://static.scientificamerican.com/sciam/cache/file/B7E980C5-B182-4A2E-80369F2AC535EB35_source.jpg"
+    size="inline"
+    showCaption={true}
+  />
+
+  <Carousel
     items={[
       {
         type: "video",
@@ -68,20 +83,7 @@ const siteSettings = await getSiteSettings();
       <h2>Custom Content</h2>
       <p>This is a custom content slide.</p>
     </div>
-  </Carousel> -->
-  <SectionCompanies />
-
-  <SectionFaq />
-  <VideoBlock
-    title="Sample Video"
-    description="This is a sample video."
-    sources={[
-      "https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_2MB.mp4",
-    ]}
-    thumb="https://static.scientificamerican.com/sciam/cache/file/B7E980C5-B182-4A2E-80369F2AC535EB35_source.jpg"
-    size="inline"
-    showCaption={true}
-  />
+  </Carousel>
 </DefaultLayout>
 <script>
   // @ts-nocheck
