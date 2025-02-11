@@ -11,9 +11,6 @@ import { getSiteSettings } from "../utils/sanity"; // Adjust the path as needed
 
 const homepage = await getHomepage();
 const siteSettings = await getSiteSettings();
-
-const urlParams = new URLSearchParams(Astro.url.search);
-const enabled = urlParams.has("preview");
 ---
 
 <DefaultLayout title="Home">
