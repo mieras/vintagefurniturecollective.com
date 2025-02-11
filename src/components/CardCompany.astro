@@ -14,12 +14,12 @@ const { post } = Astro.props;
 ---
 
 <div
-  class="card panel flex flex-col md:grid items-center grid-rows-2 md:grid-rows-1 md:grid-cols-2 grid-flow-col"
+  class="card panel grid grid-rows-2 md:grid-rows-1 md:grid-cols-2 grid-flow-col"
 >
   {
     post.image ? (
       <Image
-        class="card__cover aspect-square w-4/5  order-2 md:aspect-auto md:w-full md:h-full object-cover rounded-full"
+        class="card__cover h-full  md:order-2 md:aspect-auto md:w-full md:h-full object-cover rounded-full"
         src={urlFor(post.image).width(1600).height(1600).url()}
         widths={[240, 540, 720, post.image.width as number]}
         sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${post.image.width}px`}
@@ -32,9 +32,9 @@ const { post } = Astro.props;
     )
   }
   <div
-    class="card__content w-full order-1 grid content-center justify-center md:h-full"
+    class="card__content w-full order-1 grid md:content-center md:justify-center md:h-full"
   >
-    <div class="content" transition:name="company-info">
+    <div class="content content-stretch" transition:name="company-info">
       <div class="header flex flex-col items-start gap-2">
         <h2 class="header__title text-4xl leading-none">{post.title}</h2>
         <p class="header__name leading-none">{post.name}</p>
@@ -74,18 +74,20 @@ const { post } = Astro.props;
       padding: var(--space-xl);
       gap: var(--space-2xl);
       color: #fff;
+    }
 
-      img {
-        max-height: 640px;
-      }
+    .content {
     }
 
     .header__title {
       font-size: var(--fs-6);
       line-height: 100%;
+      text-wrap: balance;
     }
 
     .header__name {
+      font-size: var(--fs--1);
+
       &::before {
         content: "";
         width: 0.2em;
@@ -95,9 +97,10 @@ const { post } = Astro.props;
     }
     .description,
     .description p {
-      font-size: var(--fs--1);
+      font-size: var(--fs-0);
       line-height: 133%;
       text-wrap: pretty;
+      max-width: 55ch;
     }
 
     @media (max-width: 768px) {

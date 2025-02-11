@@ -6,7 +6,7 @@ import "../assets/default.css";
 import SiteMeta from "../components/SiteMeta.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import CookieConsent from "../components/CookieConsent.astro";
+
 import { getSiteSettings } from "../utils/sanity";
 
 const siteSettings = await getSiteSettings();
@@ -18,13 +18,10 @@ const siteSettings = await getSiteSettings();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
+    <SiteMeta settings={siteSettings} />
     <!-- favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <SiteMeta settings={siteSettings} />
-
-    <!-- <link rel="stylesheet" href="./css/iframemanager.css" /> -->
-
+    <link rel="stylesheet" href="css/iframemanager.css" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.css"
@@ -35,15 +32,20 @@ const siteSettings = await getSiteSettings();
     <main id="main-content" transition:animate="fade">
       <slot />
     </main>
-    <CookieConsent />
+
     <Footer />
 
+    <script src="https://www.youtube.com/iframe_api" defer></script>
     <script
+      defer
+      src="https://cdn.jsdelivr.net/gh/orestbida/iframemanager@1.2.5/dist/iframemanager.js"
+    ></script>
+    <script
+      defer
       src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.umd.js"
     ></script>
-    <script
-      src="https://cdn.jsdelivr.net/gh/orestbida/iframemanager@v1.2.0/dist/iframemanager.min.js"
-    ></script>
+
+    <script src="../lib/embedPlayerManager.js"></script>
     <style>
       @view-transition {
         navigation: auto; /* enabled! */

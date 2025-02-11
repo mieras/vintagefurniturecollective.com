@@ -16,23 +16,32 @@ const siteSettings = await getSiteSettings();
 <DefaultLayout title="Home">
   {homepage && <Hero hero={homepage.hero} tagline={siteSettings.tagline} />}
   <SectionIntro hero={homepage.hero} />
-
-  <SectionCompanies />
-
-  <SectionFaq />
-  <VideoBlock
-    title="Sample Video"
-    description="This is a sample video."
-    sources={[
-      "https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_2MB.mp4",
-    ]}
-    thumb="https://static.scientificamerican.com/sciam/cache/file/B7E980C5-B182-4A2E-80369F2AC535EB35_source.jpg"
-    size="inline"
-    showCaption={true}
-  />
-
-  <Carousel
+  <!-- <Carousel
     items={[
+      {
+        type: "embed",
+        service: "youtube",
+        id: "oYxohKbeMZw",
+        title: "YouTube Video",
+        // params: "autoplay=1&mute=1",
+        thumbnail:
+          "https://directorslibrary.com/wp-content/uploads/2024/02/HeadspaceBent-Benjamin-Earl-Turner-1.png",
+        ratio: "16:9",
+        autoscale: true,
+        widget: false,
+      },
+      {
+        type: "embed",
+        service: "vimeo",
+        id: "857258584",
+        title: "Vimeo Video",
+        params: "autoplay=1&loop=1",
+        thumbnail:
+          "https://directorslibrary.com/wp-content/uploads/2024/02/HeadspaceBent-Benjamin-Earl-Turner-1.png",
+        ratio: "16:9",
+        autoscale: true,
+        widget: false,
+      },
       {
         type: "video",
         sources: [
@@ -52,38 +61,26 @@ const siteSettings = await getSiteSettings();
         alt: "Image 1",
         title: "Image 1",
       },
-
-      {
-        type: "embed",
-        service: "youtube",
-        id: "oYxohKbeMZw",
-        title: "YouTube Video",
-        params: "autoplay=1&mute=1",
-        thumbnail:
-          "https://directorslibrary.com/wp-content/uploads/2024/02/HeadspaceBent-Benjamin-Earl-Turner-1.png",
-        ratio: "16:9",
-        autoscale: true,
-        widget: false,
-      },
-      {
-        type: "embed",
-        service: "vimeo",
-        id: "857258584",
-        title: "Vimeo Video",
-        params: "autoplay=1&loop=1",
-        thumbnail:
-          "https://directorslibrary.com/wp-content/uploads/2024/02/HeadspaceBent-Benjamin-Earl-Turner-1.png",
-        ratio: "16:9",
-        autoscale: true,
-        widget: false,
-      },
     ]}
   >
     <div class="swiper-slide">
       <h2>Custom Content</h2>
       <p>This is a custom content slide.</p>
     </div>
-  </Carousel>
+  </Carousel> -->
+  <SectionCompanies />
+
+  <SectionFaq />
+  <!-- <VideoBlock
+    title="Sample Video"
+    description="This is a sample video."
+    sources={[
+      "https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_2MB.mp4",
+    ]}
+    thumb="https://static.scientificamerican.com/sciam/cache/file/B7E980C5-B182-4A2E-80369F2AC535EB35_source.jpg"
+    size="inline"
+    showCaption={true}
+  /> -->
 </DefaultLayout>
 <script>
   // @ts-nocheck
