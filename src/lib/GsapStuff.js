@@ -40,13 +40,41 @@ gsap.to(horizontalSections, {
     trigger: '.horizontal',
     pin: true,
     scrub: 1,
-    end: "+=3500",
+    end: "+=2500",
     markers: false,
   }
 });
+}
 
-
-
+export function initFaqGsap() {
+  const faqCards = document.querySelectorAll(".faq__wrapper > *");
+  gsap.from(faqCards, {
+    opacity: 0,
+    y: 20,
+    stagger: 0.15,
+    duration: 0.4, // Add duration
+    ease: "power2.out", // Add ease
+    scrollTrigger: {
+      trigger: faqCards[0],
+      start: "top 40%",
+      end: "top 60%", // Adjust the end position to trigger reset earlier
+      toggleActions: "play none none reset",
+    },
+  });
+}
+export function initImageZoom() {
+  const images = document.querySelectorAll(".feature__image");
+  images.forEach(image => {
+    gsap.to(image, {
+      scale: 1.2,
+      scrollTrigger: {
+        trigger: image,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 1
+      }
+    });
+  });
 }
 
 

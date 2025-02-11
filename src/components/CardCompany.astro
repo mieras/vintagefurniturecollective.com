@@ -14,25 +14,29 @@ const { post } = Astro.props;
 ---
 
 <div
-  class="card panel grid grid-rows-2 md:grid-rows-1 md:grid-cols-2 grid-flow-col"
+  class="card panel grid grid-rows-2 grid-flow-col md:grid-rows-1 md:grid-cols-2 items-center"
 >
-  {
-    post.image ? (
-      <Image
-        class="card__cover h-full  md:order-2 md:aspect-auto md:w-full md:h-full object-cover rounded-full"
-        src={urlFor(post.image).width(1600).height(1600).url()}
-        widths={[240, 540, 720, post.image.width as number]}
-        sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${post.image.width}px`}
-        inferSize
-        alt={`${post.name} of ${post.title}`}
-        transition:name=""
-      />
-    ) : (
-      <div class="card__cover--none" />
-    )
-  }
   <div
-    class="card__content w-full order-1 grid md:content-center md:justify-center md:h-full"
+    class="image-container self-stretch md:self-auto h-auto md:order-1 overflow-hidden md:aspect-auto md:w-full md:h-full rounded-full"
+  >
+    {
+      post.image ? (
+        <Image
+          class="feature__image h-full w-full object-cover "
+          src={urlFor(post.image).width(1600).height(1600).url()}
+          widths={[240, 540, 720, post.image.width as number]}
+          sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${post.image.width}px`}
+          inferSize
+          alt={`${post.name} of ${post.title}`}
+          transition:name=""
+        />
+      ) : (
+        <div class="feature__image--none" />
+      )
+    }
+  </div>
+  <div
+    class="card__content w-full order-2 self-stretch md:self-auto grid md:content-center md:justify-center md:h-full"
   >
     <div class="content content-stretch" transition:name="company-info">
       <div class="header flex flex-col items-start gap-2">
@@ -45,7 +49,7 @@ const { post } = Astro.props;
       <div class="card__footer mt-6 flex flex-row gap-2 justify-stretch">
         {
           post.instagram && (
-            <a href={post.instagram} class="button ">
+            <a href={post.instagram} target="_blank" class="button ">
               Instagram
             </a>
           )
