@@ -20,8 +20,8 @@ const {
 } = Astro.props;
 ---
 
-<figure class={`video-block ${size}`}>
-  <div class="video-container">
+<div class="video-container">
+  <figure class={`video-block ${size}`}>
     <video
       poster={thumb}
       aria-label={title}
@@ -35,7 +35,7 @@ const {
       {sources.map((source) => <source src={source} type="video/mp4" />)}
        Your browser does not support the video tag.
     </video>
-  </div>
+  </figure>
   {
     showCaption && (
       <figcaption>
@@ -49,7 +49,7 @@ const {
       </figcaption>
     )
   }
-</figure>
+</div>
 
 <style>
   .video-block {

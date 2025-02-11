@@ -29,11 +29,10 @@ const events = await getEvents();
 
 <style lang="scss" is:global>
   section.intro {
-    min-height: 50svh;
+    min-height: 80svh;
 
     .info {
-      padding: var(--space-xl);
-
+      padding: var(--default-gap);
       p {
         font-size: var(--fs-2);
         font-weight: 500;
@@ -49,7 +48,7 @@ const events = await getEvents();
         height: 100%;
         position: relative;
         width: 100%;
-        padding: var(--space-xl);
+        padding: var(--default-gap);
         display: flex;
 
         align-items: center;
@@ -62,9 +61,11 @@ const events = await getEvents();
       }
 
       .swiper-slide {
-        align-items: center;
         display: flex;
-        height: 100%;
+        align-items: center;
+        justify-content: center;
+        height: auto;
+        // height: 100%;
         padding-block: var(--space-xl);
       }
 

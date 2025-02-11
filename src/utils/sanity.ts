@@ -60,6 +60,7 @@ export async function getHomepage(): Promise<Homepage> {
   );
 }
 
+
 // Page interface
 export interface Page {
   _type: "page";
@@ -75,6 +76,13 @@ export async function getPage(slug: string): Promise<Page> {
   return await sanityClient.fetch(
     groq`*[_type == "page" && slug.current == $slug][0]`,
     { slug }
+  );
+}
+
+// Fetch all pages that are not of type "homepage"
+export async function getPages(): Promise<Page[]> {
+  return await sanityClient.fetch(
+    groq`*[_type == "page" && pageType != "homepage"]`
   );
 }
 
@@ -123,7 +131,8 @@ export interface FAQ {
 // Fetch all FAQs
 export async function getFAQs(): Promise<FAQ[]> {
   return await sanityClient.fetch(
-    groq`*[_type == "faq"] | order(_createdAt desc)`
+    groq`*[_type == "faq"] | order(orderRank)`
+    
   );
 }
 

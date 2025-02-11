@@ -7,8 +7,8 @@ import SiteMeta from "../components/SiteMeta.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import CookieConsent from "../components/CookieConsent.astro";
-
 import { getSiteSettings } from "../utils/sanity";
+
 const siteSettings = await getSiteSettings();
 ---
 
@@ -22,7 +22,9 @@ const siteSettings = await getSiteSettings();
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <SiteMeta settings={siteSettings} />
-    <link rel="stylesheet" href="css/iframemanager.css" />
+
+    <!-- <link rel="stylesheet" href="./css/iframemanager.css" /> -->
+
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.css"
@@ -35,7 +37,7 @@ const siteSettings = await getSiteSettings();
     </main>
     <CookieConsent />
     <Footer />
-    <style lang="scss" is:global></style>
+
     <script
       defer
       src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.umd.js"

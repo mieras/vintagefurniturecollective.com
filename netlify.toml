@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[context.production.environment]
+  NODE_VERSION = "20.x"
+  NODE_OPTIONS = "--max_old_space_size=4096"
