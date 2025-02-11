@@ -14,6 +14,8 @@ const { items } = Astro.props;
 
 <div class="swiper-outer">
   <div class="swiper-body">
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
     <div class="swiper">
       <div class="swiper-wrapper">
         {
@@ -43,6 +45,7 @@ const { items } = Astro.props;
                   ratio={item.ratio}
                   autoscale={item.autoscale}
                   widget={item.widget}
+                  size="none"
                 />
               )}
             </div>
@@ -50,9 +53,10 @@ const { items } = Astro.props;
         }
         <slot />
       </div>
+
+      <!-- <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div> -->
     </div>
-    <div class="swiper-button-next"></div>
-    <div class="swiper-button-prev"></div>
   </div>
 </div>
 

@@ -1,80 +1,34 @@
-
-// import Swiper JS
+//// filepath: /Users/maartenmieras/Dropbox/Work/Github/AmsterdamDesignCollective/web/src/lib/SwiperSimple.js
 import Swiper from 'swiper';
-// import Swiper styles
-import { Navigation, Pagination } from 'swiper/modules';
+import { Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
-import 'swiper/css/pagination';
+import { pauseAllVideos, playVideoInSlide } from './videoUtils';
 
-// YouTube API ready callback
-window.onYouTubeIframeAPIReady = function () {
-  console.log('YouTube Iframe API is ready');
-};
+document.addEventListener('DOMContentLoaded', () => {
+  const swiperContainers = document.querySelectorAll('.swiper');
 
-document.addEventListener('DOMContentLoaded', function () {
-  const swiper = new Swiper('.swiper', {
-    modules: [Navigation, Pagination],
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev',
-    },
-    slidesPerView: 1,
-    spaceBetween: 0,
-    direction: 'horizontal',
-    loop: false,
-    on: {
-      // Pauzeer video's bij overgang naar een nieuwe slide
-      transitionStart: function () {
-        // Stop HTML video-elementen
-        var videos = document.querySelectorAll('video');
-        videos.forEach((video) => {
-          video.pause();
-          video.currentTime = 0; // Reset naar het begin
-        });
+  swiperContainers.forEach((swiperEl, index) => {
+    const outer = swiperEl.closest('.swiper-outer');
+    const nextBtn = outer.querySelector('.swiper-button-next');
+    const prevBtn = outer.querySelector('.swiper-button-prev');
 
-        // Stop YouTube en Vimeo embeds
-        var iframes = document.querySelectorAll('iframe');
-        iframes.forEach((iframe) => {
-          const src = iframe.src;
-
-          if (src.includes('youtube.com') || src.includes('youtube-nocookie.com')) {
-            console.log('Pausing YouTube video:', src);
-            iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
-          }
-
-          if (src.includes('vimeo.com')) {
-            console.log('Pausing Vimeo video:', src);
-            iframe.contentWindow.postMessage('{"method":"pause"}', '*');
-          }
-        });
+    new Swiper(swiperEl, {
+      modules: [Navigation],
+      navigation: {
+        nextEl: nextBtn,
+        prevEl: prevBtn
       },
-      transitionEnd: function () {
-        var activeIndex = this.activeIndex;
-        var activeSlide = document.getElementsByClassName('swiper-slide')[activeIndex];
-
-        // HTML <video> elementen
-        var activeSlideVideo = activeSlide.querySelector('video');
-        if (activeSlideVideo) {
-          activeSlideVideo.play();
-        }
-
-        // YouTube en Vimeo iframes
-        var iframe = activeSlide.querySelector('iframe');
-        if (iframe) {
-          const src = iframe.src;
-
-          if (src.includes('youtube.com') || src.includes('youtube-nocookie.com')) {
-            iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
-          }
-
-          if (src.includes('vimeo.com')) {
-            iframe.contentWindow.postMessage('{"method":"play"}', '*');
-          }
+      on: {
+        transitionStart: () => {
+          pauseAllVideos();
+        },
+        transitionEnd: function () {
+          const activeIndex = this.activeIndex;
+          const activeSlide = swiperEl.querySelectorAll('.swiper-slide')[activeIndex];
+          playVideoInSlide(activeSlide);
         }
       }
-    }
+    });
   });
 });
-
-
