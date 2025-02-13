@@ -95,6 +95,7 @@ export interface Company {
   slug: Slug;
   image?: ImageAsset;
   name: string;
+  intro: PortableTextBlock[];
   info: PortableTextBlock[];
   instagram?: string;
   mail?: string;

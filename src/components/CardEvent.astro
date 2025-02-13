@@ -1,6 +1,7 @@
 ---
 import { PortableText as PortableTextInternal } from "astro-portabletext";
 import type { Event } from "../utils/sanity";
+import AddToCalendarButton from "./ui/AddtoCalendar";
 
 interface Props {
   event: Event;
@@ -9,8 +10,9 @@ interface Props {
 const { event } = Astro.props;
 ---
 
-<div class="event-card flex flex-col">
-  <p class="date font-semibold">
+<div class="event-card flex flex-col justify-center">
+  <h2 class="title text-3xl mt-2 leading-none">{event.name}</h2>
+  <p class="date text-xs font-semibold">
     {
       new Date(event.dateStart).toLocaleDateString("en-US", {
         weekday: "long",
@@ -29,19 +31,20 @@ const { event } = Astro.props;
         })}`
     }
   </p>
-  <h2 class="title text-3xl mt-2 leading-none">{event.name}</h2>
-
-  <div class="description text-sm">
+  <div class="description mt-4 text-sm">
     {event.description && <PortableTextInternal value={event.description} />}
   </div>
-  <p class="address">{event.address}</p>
-  {
-    event.routeLink && (
-      <a href={event.routeLink} target="_blank" class="route-link">
-        Get Directions
-      </a>
-    )
-  }
+  <p class="address mb-4">
+    {
+      event.routeLink ? (
+        <a href={event.routeLink} target="_blank" class="route-link">
+          {event.address}
+        </a>
+      ) : (
+        event.address
+      )
+    }
+  </p>
   {
     event.cta && (
       <a href={event.cta.link} target="_blank" class="btn">
@@ -49,4 +52,37 @@ const { event } = Astro.props;
       </a>
     )
   }
+  <AddToCalendarButton
+    client:only="react"
+    label="Add to calendar"
+    name={event.name}
+    location={event.address}
+    startDate={event.dateStart}
+    endDate={event.dateEnd}
+    startTime={new Date(event.dateStart).toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+    })}
+    endTime={event.dateEnd
+      ? new Date(event.dateEnd).toLocaleTimeString("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+      : ""}
+    timeZone="Europe/Amsterdam"
+    description="Amsterdam Design Collective, the home of Meijken Vintage and Eaust Vintage Furniture. In our 400-square-meter warehouse, you’ll discover a thoughtfully curated collection of handpicked vintage design pieces and expertly restored furniture. [url]https://amsterdamdc.netlify.app/|amsterdamdc.netlify.app[/url]."
+    options="'Apple','Google','Outlook.com'"
+    buttonStyle="round"
+  />
 </div>
+
+<style>
+  :global(astro-island) {
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .address a {
+    color: var(--primary);
+  }
+</style>
