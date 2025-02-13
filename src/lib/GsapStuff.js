@@ -50,14 +50,15 @@ export function initFaqGsap() {
   const faqCards = document.querySelectorAll(".faq__wrapper > *");
   gsap.from(faqCards, {
     opacity: 0,
-    y: 20,
+    y: 10,
     stagger: 0.15,
-    duration: 0.4, // Add duration
-    ease: "power2.out", // Add ease
+    duration: 0.25,
+    ease: "power2.out",
+    delay: 0.2,
     scrollTrigger: {
       trigger: faqCards[0],
-      start: "top 40%",
-      end: "top 60%", // Adjust the end position to trigger reset earlier
+      start: "top 90%",
+      end: "top 90%",
       toggleActions: "play none none reset",
     },
   });

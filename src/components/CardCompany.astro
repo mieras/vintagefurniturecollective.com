@@ -40,8 +40,8 @@ const { post } = Astro.props;
   >
     <div class="content content-stretch" transition:name="company-info">
       <div class="header flex flex-col items-start gap-2">
-        <h2 class="header__title text-4xl leading-none">{post.title}</h2>
-        <p class="header__name leading-none">{post.name}</p>
+        <h2 class="header__name leading-none">{post.name}</h2>
+        <h3 class="header__title text-4xl leading-none">{post.title}</h3>
       </div>
       <div class="description mt-4">
         <PortableTextInternal value={post.intro} />
@@ -75,12 +75,9 @@ const { post } = Astro.props;
   <style>
     .card {
       flex: 1;
-      padding: var(--space-xl);
+      padding: var(--space-3xl) var(--space-xl);
       gap: var(--space-2xl);
       color: #fff;
-    }
-
-    .content {
     }
 
     .header__title {
@@ -90,19 +87,25 @@ const { post } = Astro.props;
     }
 
     .header__name {
-      font-size: var(--fs--1);
+      font-size: var(--fs-0);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3xs);
 
       &::before {
         content: "";
-        width: 0.2em;
+        display: block;
+        width: 0.5em;
+        height: 0.5em;
+        border-radius: 100vw;
         aspect-ratio: 1 / 1;
-        background-color: hsl(from var(--bg) h s 10);
+        background-color: hsl(from var(--primary) h s 90);
       }
     }
     .description,
     .description p {
-      font-size: var(--fs-0);
-      line-height: 133%;
+      font-size: var(--fs--1);
+      line-height: 150%;
       text-wrap: pretty;
       max-width: 55ch;
     }
