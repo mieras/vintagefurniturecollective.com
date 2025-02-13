@@ -22,10 +22,10 @@ const { post } = Astro.props;
     {
       post.image ? (
         <Image
-          class="feature__image h-full w-full object-cover "
-          src={urlFor(post.image).width(1600).height(1600).url()}
-          widths={[240, 540, 720, post.image.width as number]}
-          sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${post.image.width}px`}
+          class="feature__image h-full w-full object-cover"
+          src={urlFor(post.image).width(1920).height(1920).url()}
+          widths={[240, 540, 720, 1080, 1920]}
+          sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1080px) 720px, (max-width: 1920px) 1080px, 1920px`}
           inferSize
           alt={`${post.name} of ${post.title}`}
           transition:name=""
@@ -44,7 +44,7 @@ const { post } = Astro.props;
         <p class="header__name leading-none">{post.name}</p>
       </div>
       <div class="description mt-4">
-        <PortableTextInternal value={post.info} />
+        <PortableTextInternal value={post.intro} />
       </div>
       <div class="card__footer mt-6 flex flex-row gap-2 justify-stretch">
         {

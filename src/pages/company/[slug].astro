@@ -22,20 +22,20 @@ export const prerender = true;
 ---
 
 <DefaultLayout title={company.title}>
-  <div class="wrapper grid md:grid-cols-2">
-    <div>
+  <div class="wrapper grid md:grid-cols-2 relative">
+    <div class="visual h-full">
       {
         company.image ? (
           <Image
-            class="card__cover aspect-square object-cover"
-            src={urlFor(company.image).width(1600).height(1600).url()}
-            widths={[240, 540, 720, company.image.width as number]}
-            sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${company.image.width}px`}
+            class="card__cover object-cover md:h-svh sticky top-0"
+            src={urlFor(company.image).width(1920).height(1920).url()}
+            widths={[240, 540, 720, 1080, 1920]}
+            sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1080px) 720px, (max-width: 1920px) 1080px, 1920px`}
             inferSize
             alt={`${company.name} of ${company.title}`}
           />
         ) : (
-          <div class="card__cover--none" />
+          <div class="card__cover--none h-full" />
         )
       }
     </div>
@@ -76,6 +76,19 @@ export const prerender = true;
 
 <style>
   .content {
-    padding: var(--space-xl);
+    padding: var(--default-gap);
+  }
+
+  .header__title {
+    font-size: var(--fs-6);
+  }
+
+  .description {
+    font-size: var(--fs-2);
+    line-height: 133%;
+
+    p {
+      margin-bottom: var(--space-l);
+    }
   }
 </style>

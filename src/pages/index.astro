@@ -4,8 +4,7 @@ import Hero from "../components/Hero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
 import SectionCompanies from "../components/SectionCompanies.astro";
 import SectionFaq from "../components/SectionFaq.astro";
-import Carousel from "../components/content/Carousel.astro";
-import VideoBlock from "../components/content/VideoBlock.astro";
+
 import { getHomepage } from "../utils/sanity";
 import { getSiteSettings } from "../utils/sanity"; // Adjust the path as needed
 
@@ -16,71 +15,10 @@ const siteSettings = await getSiteSettings();
 <DefaultLayout title="Home">
   {homepage && <Hero hero={homepage.hero} tagline={siteSettings.tagline} />}
   <SectionIntro hero={homepage.hero} />
-  <!-- <Carousel
-    items={[
-      {
-        type: "embed",
-        service: "youtube",
-        id: "oYxohKbeMZw",
-        title: "YouTube Video",
-        // params: "autoplay=1&mute=1",
-        thumbnail:
-          "https://directorslibrary.com/wp-content/uploads/2024/02/HeadspaceBent-Benjamin-Earl-Turner-1.png",
-        ratio: "16:9",
-        autoscale: true,
-        widget: false,
-      },
-      {
-        type: "embed",
-        service: "vimeo",
-        id: "857258584",
-        title: "Vimeo Video",
-        params: "autoplay=1&loop=1",
-        thumbnail:
-          "https://directorslibrary.com/wp-content/uploads/2024/02/HeadspaceBent-Benjamin-Earl-Turner-1.png",
-        ratio: "16:9",
-        autoscale: true,
-        widget: false,
-      },
-      {
-        type: "video",
-        sources: [
-          "https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_2MB.mp4",
-        ],
-        title: "Video 1",
-        description: "Description of Video 1",
-        subtitle: "Subtitle of Video 1",
-        thumb:
-          "https://static.scientificamerican.com/sciam/cache/file/B7E980C5-B182-4A2E-80369F2AC535EB35_source.jpg",
-        size: "inline",
-        showCaption: false,
-      },
-      {
-        type: "image",
-        src: "https://lab.pangrampangram.com/experiments/image-gallery/images/6.png",
-        alt: "Image 1",
-        title: "Image 1",
-      },
-    ]}
-  >
-    <div class="swiper-slide">
-      <h2>Custom Content</h2>
-      <p>This is a custom content slide.</p>
-    </div>
-  </Carousel> -->
+
   <SectionCompanies />
 
   <SectionFaq />
-  <!-- <VideoBlock
-    title="Sample Video"
-    description="This is a sample video."
-    sources={[
-      "https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_2MB.mp4",
-    ]}
-    thumb="https://static.scientificamerican.com/sciam/cache/file/B7E980C5-B182-4A2E-80369F2AC535EB35_source.jpg"
-    size="inline"
-    showCaption={true}
-  /> -->
 </DefaultLayout>
 <script>
   // @ts-nocheck

@@ -10,7 +10,14 @@ const siteSettings = await getSiteSettings();
 
   <div class="site-info p-4 px-6 flex items-baseline justify-between">
     <h1 class="title text-sm"><a href="/">{siteSettings.title}</a></h1>
-    <p class="address text-xs">{siteSettings.address}</p>
+    <p class="address text-xs">
+      <a
+        href={`https://www.google.com/maps/place/${encodeURIComponent(
+          siteSettings.address
+        )}`}
+        target="_blank">{siteSettings.address}</a
+      >
+    </p>
   </div>
 </header>
 
