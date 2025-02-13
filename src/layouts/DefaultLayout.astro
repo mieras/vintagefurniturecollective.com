@@ -51,8 +51,16 @@ const siteSettings = await getSiteSettings();
         navigation: auto; /* enabled! */
       }
       main {
-        /* overflow: hidden; */
+        z-index: 2;
+
+        padding-bottom: 100svh;
       }
     </style>
+    <script>
+      // @ts-nocheck
+
+      import { initLenis } from "../lib/Lenis";
+      initLenis();
+    </script>
   </body>
 </html>

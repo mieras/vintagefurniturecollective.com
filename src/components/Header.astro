@@ -22,14 +22,28 @@ const siteSettings = await getSiteSettings();
 </header>
 
 <style>
+  header {
+    background: var(--bg);
+    z-index: 10;
+  }
+
   .site-info {
     background: var(--secondary);
+    padding: var(--space-2xs);
   }
 
   .title,
   .title a,
-  .address {
+  .address,
+  .address a {
     line-height: 1;
     color: var(--white);
+    text-decoration: none;
+  }
+
+  @media (max-width: 600px) {
+    .site-info {
+      padding: var(--space-2xs) var(--space-3xs);
+    }
   }
 </style>

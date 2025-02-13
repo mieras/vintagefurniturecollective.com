@@ -11,7 +11,7 @@ const { event } = Astro.props;
 ---
 
 <div class="event-card flex flex-col justify-center">
-  <h2 class="title text-3xl mt-2 leading-none">{event.name}</h2>
+  <h2 class="title">{event.name}</h2>
   <p class="date text-xs font-semibold">
     {
       new Date(event.dateStart).toLocaleDateString("en-US", {
@@ -31,10 +31,10 @@ const { event } = Astro.props;
         })}`
     }
   </p>
-  <div class="description mt-4 text-sm">
+  <div class="description">
     {event.description && <PortableTextInternal value={event.description} />}
   </div>
-  <p class="address mb-4">
+  <p class="address">
     {
       event.routeLink ? (
         <a href={event.routeLink} target="_blank" class="route-link">
@@ -82,7 +82,23 @@ const { event } = Astro.props;
     justify-content: center !important;
   }
 
-  .address a {
-    color: var(--primary);
+  .title {
+    font-size: var(--fs-3);
+  }
+
+  .description {
+    font-size: var(--fs-0);
+    line-height: 133%;
+    margin-block: var(--space-s);
+  }
+
+  .address {
+    margin-bottom: var(--space-s);
+    a {
+      color: var(--primary);
+    }
+    a:hover {
+      color: hsl(calc(var(--primary) + 10%));
+    }
   }
 </style>
