@@ -1,0 +1,66 @@
+---
+
+---
+
+<div class="swiper-slide newsletter-slide">
+  <div class="newsletter-card flex flex-col items-center">
+    <h3 class="title">Subscribe to our Newsletter</h3>
+
+    <p class="description">Want to stay updates on new events?</p>
+    <a href="#" class="button">Join!</a>
+    <!-- <iframe
+      src="https://maartenmieras.substack.com/embed"
+      width="100%"
+      height="100%"
+      style="border:0px solid var(--bg); background:var(--bg);"
+      frameborder="0"
+      scrolling="no"></iframe> -->
+    <!-- 
+    <form>
+      <input type="email" placeholder="Enter your email" required />
+      <button type="submit">Subscribe</button>
+    </form> -->
+  </div>
+</div>
+
+<style>
+  .swiper-slide {
+    background-color: var(--bg);
+
+    color: var(--font-color);
+    min-height: 100%;
+  }
+  .newsletter-card {
+    text-align: center;
+    color: var(--font-color);
+  }
+  iframe {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg);
+  }
+  .button {
+    margin-block: var(--space-s);
+  }
+
+  .title {
+    font-size: var(--fs-1);
+  }
+
+  .description {
+    font-size: var(--fs-0);
+    line-height: 133%;
+
+    font-weight: 500;
+  }
+
+  .address {
+    margin-bottom: var(--space-s);
+    a {
+      color: var(--primary);
+    }
+    a:hover {
+      color: hsl(calc(var(--primary) + 10%));
+    }
+  }
+</style>

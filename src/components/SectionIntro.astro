@@ -1,8 +1,10 @@
 ---
 import { getEvents } from "../utils/sanity";
 import CardEvent from "./CardEvent.astro";
+import WidgetNewsletter from "./WidgetNewsletter.astro";
 import Carousel from "./content/Carousel.astro";
 const events = await getEvents();
+console.log("events", events);
 ---
 
 <section class="intro grid grid-cols-1 md:grid-cols-2">
@@ -23,6 +25,8 @@ const events = await getEvents();
           </div>
         ))
       }
+
+      <WidgetNewsletter />
     </Carousel>
   </div>
 </section>
@@ -67,6 +71,7 @@ const events = await getEvents();
         height: auto;
         // height: 100%;
         padding-block: var(--space-xl);
+        color: var(--bg);
       }
 
       .swiper-button-next,
@@ -82,9 +87,9 @@ const events = await getEvents();
         }
 
         &.swiper-button-disabled {
-          background: var(--font-color);
-          opacity: 0.4;
-          transform: scale(0.875);
+          // background: var(--font-color);
+          opacity: 0.1;
+          // transform: scale(0.875);
 
           filter: blur(1em);
 
