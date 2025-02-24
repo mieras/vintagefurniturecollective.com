@@ -47,7 +47,7 @@ export const prerender = true;
       <div class="description mt-4">
         <PortableTextInternal value={company.info} />
       </div>
-      <div class="card__footer mt-6 flex flex-row gap-2 justify-stretch">
+      <div class="card__footer mt-6 flex flex-row gap-2">
         {
           company.instagram && (
             <a href={company.instagram} class="button ">
@@ -59,13 +59,6 @@ export const prerender = true;
           company.mail && (
             <a href={`mailto:${company.mail}`} class="button">
               Email
-            </a>
-          )
-        }
-        {
-          company.slug && (
-            <a href={`/company/${company.slug.current}`} class="button">
-              Details
             </a>
           )
         }
@@ -87,7 +80,7 @@ export const prerender = true;
   }
 
   .description {
-    font-size: var(--fs-2);
+    font-size: var(--fs-1);
     line-height: 133%;
 
     p {
