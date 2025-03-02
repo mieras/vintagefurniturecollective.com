@@ -1,19 +1,20 @@
 ---
 import { getEvents } from "../utils/sanity";
+import { PortableText as PortableTextInternal } from "astro-portabletext";
 import CardEvent from "./CardEvent.astro";
 import WidgetNewsletter from "./WidgetNewsletter.astro";
 import Carousel from "./content/Carousel.astro";
+
 const events = await getEvents();
 console.log("events", events);
+
+const { hero } = Astro.props;
 ---
 
 <section class="intro grid grid-cols-1 md:grid-cols-2">
   <div class="info flex content-center flex-wrap justify-center">
     <p>
-      Welcome to Amsterdam Design Collective, the home of Meijken Vintage and
-      Eaust Vintage Furniture. In our 400-square-meter warehouse, you’ll
-      discover a thoughtfully curated collection of handpicked vintage design
-      pieces and expertly restored furniture.
+      <PortableTextInternal value={hero.intro} />
     </p>
   </div>
   <div class="events">
