@@ -10,10 +10,19 @@ import { getSiteSettings } from "../utils/sanity"; // Adjust the path as needed
 
 const homepage = await getHomepage();
 const siteSettings = await getSiteSettings();
+console.log("siteSettings", siteSettings);
 ---
 
 <DefaultLayout title="Home">
-  {homepage && <Hero hero={homepage.hero} tagline={siteSettings.tagline} />}
+  {
+    homepage && (
+      <Hero
+        hero={homepage.hero}
+        title={siteSettings.title}
+        tagline={siteSettings.tagline}
+      />
+    )
+  }
   <SectionIntro hero={homepage.hero} />
 
   <SectionCompanies />

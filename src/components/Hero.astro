@@ -4,6 +4,7 @@ import { urlFor } from "../utils/image";
 
 const { hero } = Astro.props;
 const { tagline } = Astro.props;
+const { title } = Astro.props;
 ---
 
 <section class="hero md:min-h-svh grid grid-cols-1 md:grid-cols-2">
@@ -11,10 +12,10 @@ const { tagline } = Astro.props;
     hero && (
       <>
         <div class="intro flex flex-col md:grid-rows-1 justify-center order-2 md:order-1 relative z-10">
-          <h1 class="title leading-none">Amsterdam Design Collective</h1>
+          <h1 class="title leading-none">{title}</h1>
           <div class="description mt-4">{tagline}</div>
         </div>
-        <div class="media overflow-hidden order-1 h-full md:order-2">
+        <div class="media overflow-hidden order-1 h-[110svh] md:order-2">
           {hero.media.image && (
             <>
               {/* {console.log(hero.media.image)} */}
