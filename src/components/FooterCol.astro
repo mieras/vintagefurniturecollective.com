@@ -1,0 +1,55 @@
+---
+import { PortableText as PortableTextInternal } from "astro-portabletext";
+const { post } = Astro.props;
+---
+
+<div class="footer-col">
+  <h3 class="title">{post.title}</h3>
+  <p class="description"><PortableTextInternal value={post.intro} /></p>
+  <ul class="info">
+    {
+      post.instagram && (
+        <li>
+          <a href={post.instagram} target="_blank">
+            Instagram
+          </a>
+        </li>
+      )
+    }
+    {
+      post.mail && (
+        <li>
+          <a href={`mailto:${post.mail}`}>Email</a>
+        </li>
+      )
+    }
+  </ul>
+</div>
+
+<style>
+  .footer-col {
+    .title {
+      font-size: var(--fs-0);
+      padding-bottom: 0.5em;
+      line-height: 100%;
+    }
+
+    .description {
+      font-size: var(--fs--2);
+    }
+
+    .info {
+      list-style: none;
+      padding: 0;
+
+      li {
+        margin-bottom: var(--space-xs);
+      }
+
+      a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+    }
+  }
+</style>

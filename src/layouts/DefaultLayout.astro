@@ -33,7 +33,7 @@ const siteSettings = await getSiteSettings();
       <slot />
     </main>
 
-    <Footer />
+    <Footer settings={siteSettings} />
 
     <script src="https://www.youtube.com/iframe_api" defer></script>
     <script
@@ -52,8 +52,9 @@ const siteSettings = await getSiteSettings();
       }
       main {
         z-index: 2;
+        position: relative;
 
-        padding-bottom: 100svh;
+        margin: 0 0 100vh 0;
       }
     </style>
     <script>

@@ -1,0 +1,22 @@
+---
+import { PortableText } from "astro-portabletext";
+
+const { value } = Astro.props;
+
+// Custom render functie voor links
+const components = {
+  marks: {
+    link: ({ value, children }) => {
+      const href = value?.internalLink
+        ? `/${value.internalLink.slug?.current}`
+        : value?.url;
+
+      return `<a href="${href}" target="${
+        value.blank ? "_blank" : "_self"
+      }" rel="noopener noreferrer">${children}</a>`;
+    },
+  },
+};
+---
+
+<PortableText value={value} components={components} />
