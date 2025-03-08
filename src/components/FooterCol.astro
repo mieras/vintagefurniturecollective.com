@@ -4,13 +4,13 @@ const { post } = Astro.props;
 ---
 
 <div class="footer-col">
-  <h3 class="title">{post.title}</h3>
+  <h3 class="title text-2xl">{post.title}</h3>
   <p class="description"><PortableTextInternal value={post.intro} /></p>
-  <ul class="info">
+  <ul class="info flex gap-2 mt-4">
     {
       post.instagram && (
         <li>
-          <a href={post.instagram} target="_blank">
+          <a class="button" href={post.instagram} target="_blank">
             Instagram
           </a>
         </li>
@@ -19,7 +19,9 @@ const { post } = Astro.props;
     {
       post.mail && (
         <li>
-          <a href={`mailto:${post.mail}`}>Email</a>
+          <a class="button" href={`mailto:${post.mail}`}>
+            Email
+          </a>
         </li>
       )
     }
@@ -28,12 +30,6 @@ const { post } = Astro.props;
 
 <style>
   .footer-col {
-    .title {
-      font-size: var(--fs-0);
-      padding-bottom: 0.5em;
-      line-height: 100%;
-    }
-
     .description {
       font-size: var(--fs--2);
     }
@@ -46,10 +42,10 @@ const { post } = Astro.props;
         margin-bottom: var(--space-xs);
       }
 
-      a {
+      /* a {
         color: var(--primary);
         text-decoration: none;
-      }
+      } */
     }
   }
 </style>

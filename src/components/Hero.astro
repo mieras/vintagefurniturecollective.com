@@ -13,7 +13,7 @@ const { hero, tagline, title } = Astro.props;
           <h1 class="title leading-none">{title}</h1>
           <div class="description mt-4">{tagline}</div>
         </div>
-        <div class="media overflow-hidden order-1 h-[110svh] md:order-2">
+        <div class="media overflow-hidden order-1 h-[50vh] md:h-[110svh] md:order-2">
           {hero.media.image && (
             <>
               {/* {console.log(hero.media.image)} */}
@@ -47,6 +47,7 @@ const { hero, tagline, title } = Astro.props;
 
   .intro {
     padding: var(--default-gap);
+    padding-block: var(--space-xl);
   }
 
   .title {

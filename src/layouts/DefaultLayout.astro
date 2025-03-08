@@ -29,7 +29,11 @@ const siteSettings = await getSiteSettings();
   </head>
   <body>
     <Header />
-    <main id="main-content" transition:animate="fade">
+    <main
+      id="main-content"
+      transition:animate="fade"
+      class="relative z-20 md:mb-[100vh]"
+    >
       <slot />
     </main>
 
@@ -49,12 +53,6 @@ const siteSettings = await getSiteSettings();
     <style>
       @view-transition {
         navigation: auto; /* enabled! */
-      }
-      main {
-        z-index: 2;
-        position: relative;
-
-        margin: 0 0 100vh 0;
       }
     </style>
     <script>
