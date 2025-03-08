@@ -4,8 +4,10 @@ const { post } = Astro.props;
 ---
 
 <div class="footer-col">
-  <h3 class="title text-2xl">{post.title}</h3>
-  <p class="description"><PortableTextInternal value={post.intro} /></p>
+  <h3 class="title text-[length:--fs-1]">{post.title}</h3>
+  <p class="description text-[length:--fs--1]">
+    <PortableTextInternal value={post.intro} />
+  </p>
   <ul class="info flex gap-2 mt-4">
     {
       post.instagram && (
@@ -30,10 +32,6 @@ const { post } = Astro.props;
 
 <style>
   .footer-col {
-    .description {
-      font-size: var(--fs--2);
-    }
-
     .info {
       list-style: none;
       padding: 0;
