@@ -1,22 +1,24 @@
 ---
 import { getEvents } from "../utils/sanity";
-import { PortableText as PortableTextInternal } from "astro-portabletext";
+import { PortableText } from "astro-portabletext";
+// import { components } from "./portabletext";
+// import PortableTextCustom from "./PortableTextCustom.jsx";
 import CardEvent from "./CardEvent.astro";
 import WidgetNewsletter from "./WidgetNewsletter.astro";
 import Carousel from "./content/Carousel.astro";
 
 const events = await getEvents();
-console.log("events", events);
 
 const { hero } = Astro.props;
+
+console.log("intro", hero.intro);
 ---
 
 <section class="intro grid grid-cols-1 md:grid-cols-2">
   <div class="info flex content-center flex-wrap justify-center">
-    <p>
-      <PortableTextInternal value={hero.intro} />
-    </p>
+    <PortableText value={hero.intro} />
   </div>
+
   <div class="events">
     <Carousel items={[]}>
       {

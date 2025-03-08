@@ -12,6 +12,7 @@ const siteSettings = await getSiteSettings();
     <h1 class="title text-sm"><a href="/">{siteSettings.title}</a></h1>
     <p class="address text-xs">
       <a
+        class="underline"
         href={`https://www.google.com/maps/place/${encodeURIComponent(
           siteSettings.address
         )}`}
@@ -24,7 +25,8 @@ const siteSettings = await getSiteSettings();
 <style>
   header {
     background: var(--bg);
-    z-index: 10;
+    z-index: 15;
+    position: relative;
   }
 
   .site-info {
@@ -38,9 +40,12 @@ const siteSettings = await getSiteSettings();
   .address a {
     line-height: 1;
     color: var(--white);
-    text-decoration: none;
   }
 
+  .title,
+  .title a {
+    text-decoration: none;
+  }
   @media (max-width: 600px) {
     .site-info {
       padding: var(--space-2xs) var(--space-3xs);

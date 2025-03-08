@@ -1,94 +1,52 @@
 ---
-import CookieConsent from "./CookieConsent.astro";
+import FooterCol from "./FooterCol.astro";
 const currentYear = new Date().getFullYear();
+import { getCompanies } from "../utils/sanity";
+import { getSiteSettings } from "../utils/sanity";
+const companies = await getCompanies();
+const siteSettings = await getSiteSettings();
 ---
 
-<footer class="footer">
-  <div class="footer_content grid sm:grid-cols-2 md:grid-cols-3">
+<footer
+  class="footer md:sticky md:bottom-0 pt-[--space-xl] w-full md:h-screen bg-black flex flex-col justify-end text-white"
+>
+  <div class="footer_content grid sm:grid-cols-2 md:grid-cols-3 p-4 gap-8">
     <div class="column">
-      <h3 class="title">Amsterdam Design Collective</h3>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa pariatur
-        ratione esse officia accusantium, totam suscipit quisquam magni, vitae,
-        saepe rerum? Error vero neque iste qui recusandae at dicta vel.
+      <h3 class="title text-xl pb-2 leading-none">{siteSettings.title}</h3>
+      <p class="text-sm">
+        {siteSettings.description}
       </p>
-      <ul>
-        <li>Gedempt Hamerkanaal 99 (route)</li>
+      <ul class="info">
+        <li>
+          {siteSettings.address}
+          <a
+            href={`https://www.google.com/maps/place/${encodeURIComponent(
+              siteSettings.address
+            )}`}
+            target="_blank">(Route)</a
+          >
+        </li>
+
         <li>Alleen op aspraak</li>
       </ul>
     </div>
-    <div class="column">
-      <h3 class="title">Meijken Vintage</h3>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa pariatur
-        ratione esse officia accusantium, totam suscipit quisquam magni, vitae,
-        saepe rerum? Error vero neque iste qui recusandae at dicta vel.
-      </p>
-      <ul>
-        <li>Instagram</li>
-        <li>Mail</li>
-      </ul>
-    </div>
-    <div class="column">
-      <h3 class="title">Eaust Vintage & Design</h3>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa pariatur
-        ratione esse officia accusantium, totam suscipit quisquam magni, vitae,
-        saepe rerum? Error vero neque iste qui recusandae at dicta vel.
-      </p>
-      <ul>
-        <li>Instagram</li>
-        <li>Mail</li>
-      </ul>
-    </div>
+    {
+      companies.length ? (
+        companies.map((post) => <FooterCol post={post} />)
+      ) : (
+        <p>No companies found</p>
+      )
+    }
   </div>
-  <div class="footer_credits grid md:grid-flow-col gap-4 pv-vw-2">
-    <p class="year">&copy; {currentYear} ADC</p>
-    <p class="credits">
-      design + development <a href="https://allthis.digital" target="_blank"
-        >allthis.digital</a
-      >
+  <div class="footer_credits grid md:grid-flow-col gap-4 p-4">
+    <p class="year">
+      &copy; {currentYear} •
+      {siteSettings.title}
+      <p class="credits">
+        design + development <a href="https://allthis.digital" target="_blank"
+          >allthis.digital</a
+        >
+      </p>
     </p>
-    <CookieConsent />
   </div>
 </footer>
-
-<style>
-  footer {
-    background: var(--black);
-    z-index: 0;
-    min-height: 100svh;
-    position: fixed;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-  }
-
-  .content {
-    flex: 1;
-  }
-
-  .footer {
-    color: var(--white);
-  }
-
-  .footer_content {
-    padding: var(--default-gap);
-    gap: calc(2 * var(--default-gap));
-
-    .title {
-      font-size: var(--fs-0);
-      padding-bottom: 0.5em;
-      line-height: 100%;
-    }
-
-    p {
-      font-size: var(--fs--2);
-    }
-  }
-
-  .footer_credits {
-    padding-inline: var(--default-gap);
-    padding-block: var(--space-xs);
-  }
-</style>

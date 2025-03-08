@@ -56,7 +56,19 @@ export interface Homepage {
 // Fetch the homepage
 export async function getHomepage(): Promise<Homepage> {
   return await sanityClient.fetch(
-    groq`*[_type == "page" && pageType == "homepage"][0]`
+    groq`*[_type == "page" && pageType == "homepage"][0]{
+      ...,
+      content[]{
+        ...,
+        markDefs[]{
+          ...,
+          _type == "link" => {
+            ...,
+            internalLink->{_type, slug}
+          }
+        }
+      }
+    }`
   );
 }
 

@@ -29,13 +29,17 @@ const siteSettings = await getSiteSettings();
   </head>
   <body>
     <Header />
-    <main id="main-content" transition:animate="fade">
+    <main
+      id="main-content"
+      transition:animate="fade"
+      class="relative z-20 md:mb-[100vh]"
+    >
       <slot />
     </main>
 
-    <Footer />
+    <Footer settings={siteSettings} />
 
-    <script src="https://www.youtube.com/iframe_api" defer></script>
+    <!-- <script src="https://www.youtube.com/iframe_api" defer></script>
     <script
       defer
       src="https://cdn.jsdelivr.net/gh/orestbida/iframemanager@1.2.5/dist/iframemanager.js"
@@ -45,15 +49,10 @@ const siteSettings = await getSiteSettings();
       src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.umd.js"
     ></script>
 
-    <script src="../lib/embedPlayerManager.js"></script>
+    <script src="../lib/embedPlayerManager.js"></script> -->
     <style>
       @view-transition {
         navigation: auto; /* enabled! */
-      }
-      main {
-        z-index: 2;
-
-        padding-bottom: 100svh;
       }
     </style>
     <script>

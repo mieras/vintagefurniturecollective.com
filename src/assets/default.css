@@ -90,14 +90,6 @@ body {
       height: 100vh;
 }
 
-body {
-    display: flex;
-    flex-direction: column;
-    color: var(--font-color);
-    background-color: var(--background);
-    font-family: var(--font-family-default);
-}
-
 main {
     flex: 1 0 auto;
 }
