@@ -12,8 +12,10 @@ const siteSettings = await getSiteSettings();
 >
   <div class="footer_content grid sm:grid-cols-2 md:grid-cols-3 p-4 gap-8">
     <div class="column">
-      <h3 class="title text-xl pb-2 leading-none">{siteSettings.title}</h3>
-      <p class="text-sm">
+      <h3 class="title text-[length:--fs-1] pb-2 leading-none">
+        {siteSettings.title}
+      </h3>
+      <p class="text-[length:--fs-0]">
         {siteSettings.description}
       </p>
       <ul class="info">
@@ -38,7 +40,9 @@ const siteSettings = await getSiteSettings();
       )
     }
   </div>
-  <div class="footer_credits grid md:grid-flow-col gap-4 p-4">
+  <div
+    class="footer_credits grid grid-flow-col gap-4 p-4 text-[length:--fs--3]"
+  >
     <p class="year">
       &copy; {currentYear} •
       {siteSettings.title}
