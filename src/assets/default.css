@@ -105,7 +105,8 @@ footer {
 
     .title {
         font-size: var(--fs-0);
-        font-weight: 700;
+        font-family: var(--font-family-special);
+        font-weight: 500;
         line-height: 112.5%;;
         margin-bottom: var(--space-xs);
     }

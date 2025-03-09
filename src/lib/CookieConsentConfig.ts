@@ -1,3 +1,6 @@
+import { loadGtag } from "./loadGtag";
+
+
 export const cookieConsentConfig = {
   guiOptions: {
     consentModal: {
@@ -21,16 +24,34 @@ export const cookieConsentConfig = {
 
     analytics: {
       services: {
-        youtube: {
-          label: 'Youtube Embed',
-          onAccept: () => (window as any).iframemanager().acceptService('youtube'),
-          onReject: () => (window as any).iframemanager().rejectService('youtube'),
+         ga4: {
+          label:
+            '<a href="https://marketingplatform.google.com/about/analytics/terms/us/" target="_blank">Google Analytics 4</a>',
+          onAccept: () => {
+            console.log('ga4 accepted');
+                        //  loadGtag(googleAnalyticsId);
+
+            // TODO: load ga4
+          },
+          onReject: () => {
+            console.log('ga4 rejected');
+          },
+          cookies: [
+            {
+              name: /^_ga/,
+            },
+          ],
         },
-        vimeo: {
-          label: 'Vimeo Embed',
-          onAccept: () => (window as any).iframemanager().acceptService('vimeo'),
-          onReject: () => (window as any).iframemanager().rejectService('vimeo'),
-        },
+        // youtube: {
+        //   label: 'Youtube Embed',
+        //   onAccept: () => (window as any).iframemanager().acceptService('youtube'),
+        //   onReject: () => (window as any).iframemanager().rejectService('youtube'),
+        // },
+        // vimeo: {
+        //   label: 'Vimeo Embed',
+        //   onAccept: () => (window as any).iframemanager().acceptService('vimeo'),
+        //   onReject: () => (window as any).iframemanager().rejectService('vimeo'),
+        // },
       },
     },
 

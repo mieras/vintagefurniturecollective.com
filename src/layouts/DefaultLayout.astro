@@ -6,6 +6,7 @@ import "../assets/default.css";
 import SiteMeta from "../components/SiteMeta.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+// import CookieConsent from "../components/CookieConsent.astro";
 
 import { getSiteSettings } from "../utils/sanity";
 
@@ -38,8 +39,9 @@ const siteSettings = await getSiteSettings();
     </main>
 
     <Footer settings={siteSettings} />
-
-    <!-- <script src="https://www.youtube.com/iframe_api" defer></script>
+    <!-- 
+    <CookieConsent />
+    <script src="https://www.youtube.com/iframe_api" defer></script>
     <script
       defer
       src="https://cdn.jsdelivr.net/gh/orestbida/iframemanager@1.2.5/dist/iframemanager.js"
