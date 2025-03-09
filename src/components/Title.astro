@@ -48,7 +48,7 @@ const animationDirection = direction === "reverse" ? "reverse" : "normal";
     --gap: 1rem;
     position: relative;
     display: flex;
-    font-size: var(--fs-8);
+
     gap: 0.5ch;
     user-select: none;
     overflow: hidden;
@@ -73,7 +73,7 @@ const animationDirection = direction === "reverse" ? "reverse" : "normal";
   .title {
     line-height: 100%;
     padding-block: 0 0.5ch;
-    font-size: var(--fs-8);
+    font-size: calc(2 * var(--fs-8));
   }
 
   @keyframes scroll {

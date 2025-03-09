@@ -1,6 +1,6 @@
 /* Theme settings */
 :root {
-    --font-family-default: "Space Grotesk Variable", sans-serif;
+    --font-family-default: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
     --font-family-special: "Space Grotesk Variable", sans-serif;
 
     /* Light theme */
@@ -96,6 +96,31 @@ main {
 
 footer {
     flex-shrink: 0;
+
+    
+
+}
+
+.footer-col {
+
+    .title {
+        font-size: var(--fs-0);
+        font-weight: 700;
+        line-height: 112.5%;;
+        margin-bottom: var(--space-xs);
+    }
+
+        p {
+          font-size: var(--fs--2);
+          line-height: 150%;
+        }
+
+        ul {
+        list-style: none;
+        padding: 0;
+
+        
+      }
 }
 
 pre {

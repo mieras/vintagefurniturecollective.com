@@ -5,21 +5,25 @@ import { getCompanies } from "../utils/sanity";
 import { getSiteSettings } from "../utils/sanity";
 const companies = await getCompanies();
 const siteSettings = await getSiteSettings();
+import SectionBrands from "./SectionBrands.astro";
 ---
 
 <footer
   class="footer md:sticky md:bottom-0 pt-[--space-xl] w-full md:h-screen bg-black flex flex-col justify-end text-white"
 >
-  <div class="footer_content grid sm:grid-cols-2 md:grid-cols-3 p-4 gap-8">
-    <div class="column">
-      <h3 class="title text-[length:--fs-1] pb-2 leading-none">
+  <SectionBrands />
+  <div
+    class="footer_content grid sm:grid-cols-2 md:grid-cols-3 p-[--space-m] gap-[--space-xl] md:gap-[--space-s]"
+  >
+    <div class="footer-col">
+      <h3 class="title text-[length:--fs-1] leading-none">
         {siteSettings.title}
       </h3>
-      <p class="text-[length:--fs--1]">
+      <p class="">
         {siteSettings.description}
       </p>
-      <ul class="info">
-        <li>
+      <ul class="info mt-[--space-xs]">
+        <li class="p-0 m-0">
           {siteSettings.address}
           <a
             href={`https://www.google.com/maps/place/${encodeURIComponent(
@@ -29,7 +33,7 @@ const siteSettings = await getSiteSettings();
           >
         </li>
 
-        <li>Alleen op aspraak</li>
+        <li class="p-0 m-0">Alleen op aspraak</li>
       </ul>
     </div>
     {

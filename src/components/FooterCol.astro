@@ -4,15 +4,15 @@ const { post } = Astro.props;
 ---
 
 <div class="footer-col">
-  <h3 class="title text-[length:--fs-1]">{post.title}</h3>
-  <p class="description text-[length:--fs--1]">
-    <PortableTextInternal value={post.intro} />
-  </p>
+  <h3 class="title text-[length:--fs-1] leading-none">{post.title}</h3>
+
+  <PortableTextInternal value={post.intro} />
+
   <ul class="info flex gap-2 mt-4">
     {
       post.instagram && (
         <li>
-          <a class="button" href={post.instagram} target="_blank">
+          <a class="button " href={post.instagram} target="_blank">
             Instagram
           </a>
         </li>
@@ -28,22 +28,12 @@ const { post } = Astro.props;
       )
     }
   </ul>
-</div>
 
-<style>
-  .footer-col {
-    .info {
-      list-style: none;
-      padding: 0;
-
-      li {
-        margin-bottom: var(--space-xs);
-      }
-
-      /* a {
-        color: var(--primary);
-        text-decoration: none;
-      } */
+  <style>
+    .button {
+      border: 0.15em solid var(--primary);
+      background-color: unset;
+      color: var(--primary);
     }
-  }
-</style>
+  </style>
+</div>

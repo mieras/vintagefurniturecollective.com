@@ -72,6 +72,21 @@ export async function getHomepage(): Promise<Homepage> {
   );
 }
 
+// Fetch all ticker items
+export async function getTickerItems(): Promise<TickerItem[]> {
+  return await sanityClient.fetch(
+    groq`*[_type == "tickerItem"]{
+      icon,
+      text
+    }`
+  );
+}
+
+// TickerItem interface
+export interface TickerItem {
+  icon: string;
+  text: string;
+}
 
 // Page interface
 export interface Page {
@@ -153,6 +168,29 @@ export async function getFAQs(): Promise<FAQ[]> {
 export async function getFAQ(id: string): Promise<FAQ> {
   return await sanityClient.fetch(
     groq`*[_type == "faq" && _id == $id][0]`,
+    { id }
+  );
+}
+// Brand interface
+export interface Brand {
+  _type: "brands";
+  name: string;
+  description: string;
+  isVisible: boolean;
+  logo?: ImageAsset;
+}
+
+// Fetch all visible brands
+export async function getBrands(): Promise<Brand[]> {
+  return await sanityClient.fetch(
+    groq`*[_type == "brands" && isVisible == true] | order(name asc)`
+  );
+}
+
+// Fetch a single visible brand by ID
+export async function getBrand(id: string): Promise<Brand> {
+  return await sanityClient.fetch(
+    groq`*[_type == "brands" && _id == $id && isVisible == true][0]`,
     { id }
   );
 }
