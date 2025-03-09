@@ -1,17 +1,22 @@
 ---
-import { getEvents } from "../utils/sanity";
+import { getTickerItems, getEvents } from "../utils/sanity";
 import { Icon } from "astro-icon/components";
 
+const tickerItems = await getTickerItems();
 const events = await getEvents();
 const lastEvent = events.length ? events[0] : null;
 ---
 
 <div class="marquee">
   <ul class="marquee__content">
-    <li><Icon name="feather:truck" />Delivery region Amsterdam</li>
-    <li>
-      <Icon name="feather:alert-circle" />Showroom visits only on appointment
-    </li>
+    {
+      tickerItems.map((item) => (
+        <li>
+          <Icon name={`feather:${item.icon}`} />
+          {item.text}
+        </li>
+      ))
+    }
     {
       lastEvent && (
         <li>
@@ -29,10 +34,14 @@ const lastEvent = events.length ? events[0] : null;
   </ul>
 
   <ul aria-hidden="true" class="marquee__content">
-    <li><Icon name="feather:truck" />Delivery region Amsterdam</li>
-    <li>
-      <Icon name="feather:alert-circle" />Showroom visits only on appointment
-    </li>
+    {
+      tickerItems.map((item) => (
+        <li>
+          <Icon name={`feather:${item.icon}`} />
+          {item.text}
+        </li>
+      ))
+    }
     {
       lastEvent && (
         <li>

@@ -82,12 +82,15 @@ const { post } = Astro.props;
 
     .header__title {
       font-size: var(--fs-6);
+      font-family: var(--font-family-special);
       line-height: 100%;
       text-wrap: balance;
     }
 
     .header__name {
-      font-size: var(--fs-0);
+      font-size: var(--fs--2);
+      /* font-family: var(--font-family-special); */
+      font-weight: 400;
       display: flex;
       align-items: center;
       gap: var(--space-3xs);
