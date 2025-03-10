@@ -47,16 +47,16 @@ import SectionBrands from "./SectionBrands.astro";
     }
   </div>
   <div
-    class="footer_credits grid grid-flow-col gap-4 p-4 text-[length:--fs--3]"
+    class="footer_credits grid grid-flow-col gap-[--space-3xs] p-[--space-xs] text-[length:--fs--3]"
   >
-    <p class="year">
-      &copy; {currentYear} •
+    <p class="year leading-none">
+      &copy; {currentYear} —
       {siteSettings.title}
-      <p class="credits">
-        design + development <a href="https://allthis.digital" target="_blank"
-          >allthis.digital</a
-        >
-      </p>
+    </p>
+    <p class="credits leading-none">
+      design + development <a href="https://allthis.digital" target="_blank"
+        >allthis.digital</a
+      >
     </p>
   </div>
 </footer>
