@@ -13,12 +13,12 @@ import SectionBrands from "./SectionBrands.astro";
 >
   <SectionBrands />
   <div
-    class="footer_content grid sm:grid-cols-2 md:grid-cols-3 p-[--space-m] gap-[--space-xl] md:gap-[--space-s]"
+    class="footer_content grid sm:grid-cols-2 md:grid-cols-3 p-[--space-m] gap-[--space-xl] md:gap-[--default-gap]"
   >
     <div class="footer-col">
-      <h3 class="title text-[length:--fs-1] leading-none">
+      <h5 class="title text-[length:--fs-1] leading-none">
         {siteSettings.title}
-      </h3>
+      </h5>
       <p class="">
         {siteSettings.description}
       </p>
@@ -47,16 +47,16 @@ import SectionBrands from "./SectionBrands.astro";
     }
   </div>
   <div
-    class="footer_credits grid grid-flow-col gap-4 p-4 text-[length:--fs--3]"
+    class="footer_credits grid grid-flow-col gap-[--space-3xs] p-[--space-xs] text-[length:--fs--3]"
   >
-    <p class="year">
-      &copy; {currentYear} •
+    <p class="year leading-none">
+      &copy; {currentYear} —
       {siteSettings.title}
-      <p class="credits">
-        design + development <a href="https://allthis.digital" target="_blank"
-          >allthis.digital</a
-        >
-      </p>
+    </p>
+    <p class="credits leading-none">
+      design + development <a href="https://allthis.digital" target="_blank"
+        >allthis.digital</a
+      >
     </p>
   </div>
 </footer>

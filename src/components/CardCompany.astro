@@ -14,7 +14,7 @@ const { post } = Astro.props;
 ---
 
 <div
-  class="card panel md:grid grid-rows grid-cols-auto grid-flow-col md:grid-rows-1 md:grid-cols-2 items-center"
+  class="card panel grid gap-[--space-2xl] md:grid grid-rows grid-cols-auto md:grid-flow-col md:grid-rows-1 md:grid-cols-2 items-center"
 >
   <div
     class="image-container self-stretch md:self-auto h-auto md:order-1 overflow-hidden md:aspect-auto md:w-full md:h-full rounded-full"
@@ -27,7 +27,7 @@ const { post } = Astro.props;
           widths={[240, 540, 720, 1080, 1920]}
           sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1080px) 720px, (max-width: 1920px) 1080px, 1920px`}
           inferSize
-          alt={`${post.name} of ${post.title}`}
+          alt={post.title}
           transition:name=""
         />
       ) : (
@@ -88,12 +88,14 @@ const { post } = Astro.props;
     }
 
     .header__name {
-      font-size: var(--fs--2);
-      /* font-family: var(--font-family-special); */
-      font-weight: 400;
+      font-size: var(--fs--1);
+      font-family: var(----font-family-default);
+      font-weight: 500;
       display: flex;
       align-items: center;
-      gap: var(--space-3xs);
+      gap: var(--space-2xs);
+
+      transform: translateX(calc(var(--space-xs) * -1));
 
       &::before {
         content: "";
@@ -102,7 +104,21 @@ const { post } = Astro.props;
         height: 0.5em;
         border-radius: 100vw;
         aspect-ratio: 1 / 1;
-        background-color: hsl(from var(--primary) h s 90);
+
+        background-color: hsl(from var(--primary) h s 75);
+        animation: pulsate 2s infinite;
+      }
+    }
+
+    @keyframes pulsate {
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.25);
+        opacity: 0.65;
       }
     }
     .description,

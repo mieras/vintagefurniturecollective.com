@@ -13,7 +13,7 @@ const { faq } = Astro.props;
 
 <div class="faq-card flex flex-col">
   <div class="content">
-    <h2 class="question text-lg font-semibold leading-none">{faq.question}</h2>
+    <h3 class="question text-lg font-semibold leading-none">{faq.question}</h3>
     <div class="answer text-sm">
       <PortableTextInternal value={faq.answer} />
     </div>
@@ -27,7 +27,8 @@ const { faq } = Astro.props;
   }
 
   .question {
-    font-size: var(--fs-0);
+    font-size: var(--fs-1);
+    font-family: var(--font-family-special);
     line-height: 112.5%;
   }
   .answer {
