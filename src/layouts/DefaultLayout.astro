@@ -22,6 +22,7 @@ console.log("siteSettings", siteSettings);
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
     <SiteMeta settings={siteSettings} />
+    <SiteSchema settings={siteSettings} />
     <!-- favicon -->
     <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
     <!-- <link rel="stylesheet" href="css/iframemanager.css" /> -->
@@ -39,7 +40,7 @@ console.log("siteSettings", siteSettings);
     >
       <slot />
     </main>
-    <SiteSchema settings={siteSettings} />
+
     <Footer settings={siteSettings} />
     <!-- 
     <CookieConsent />
