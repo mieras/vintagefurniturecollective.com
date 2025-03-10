@@ -4,6 +4,7 @@ import "@astrojs/tailwind/base.css";
 import "../assets/scss/globals.scss";
 import "../assets/default.css";
 import SiteMeta from "../components/SiteMeta.astro";
+import SiteSchema from "../components/SiteSchema.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 // import CookieConsent from "../components/CookieConsent.astro";
@@ -11,6 +12,7 @@ import Footer from "../components/Footer.astro";
 import { getSiteSettings } from "../utils/sanity";
 
 const siteSettings = await getSiteSettings();
+console.log("siteSettings", siteSettings);
 ---
 
 <html lang="en" dir="ltr">
@@ -21,7 +23,7 @@ const siteSettings = await getSiteSettings();
 
     <SiteMeta settings={siteSettings} />
     <!-- favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
     <!-- <link rel="stylesheet" href="css/iframemanager.css" /> -->
     <!-- <link
       rel="stylesheet"
@@ -37,7 +39,7 @@ const siteSettings = await getSiteSettings();
     >
       <slot />
     </main>
-
+    <SiteSchema settings={siteSettings} />
     <Footer settings={siteSettings} />
     <!-- 
     <CookieConsent />

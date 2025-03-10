@@ -1,19 +1,61 @@
 ---
 import { getSiteSettings } from "../utils/sanity";
+
+// Haal site settings op
 const siteSettings = await getSiteSettings();
-const schemaInput = siteSettings.schemaMarkup[0];
+const schemaInput: any = siteSettings.schemaMarkup[0] || {};
 const address = schemaInput.address || {};
+const geo = schemaInput.geo || {};
 
-// console.log("schemaInput", schemaInput);
+// Velden die niet horen in schema.org structured data
+const excludedKeys = ["_key", "_type", "type"];
 
+// Algemene functie om velden te filteren
+const cleanObject = (obj: Record<string, any>) =>
+  Object.fromEntries(
+    Object.entries(obj).filter(
+      ([key, value]) => !excludedKeys.includes(key) && value
+    ) // verwijder lege waarden en type
+  );
+
+// Schoon adres + country fix + verwijder "type"
+const cleanedAddress = Object.fromEntries(
+  Object.entries(address)
+    .filter(([key, value]) => value && key !== "type") // ✅ filter "type" eruit
+    .map(([key, value]) => [
+      key,
+      key === "addressCountry" && value === "Netherlands" ? "NL" : value, // fix landcode
+    ])
+);
+
+// Schoon geo alleen als lat/lng bestaan
+const cleanedGeo =
+  geo.latitude && geo.longitude
+    ? {
+        "@type": "GeoCoordinates",
+        latitude: geo.latitude,
+        longitude: geo.longitude,
+      }
+    : undefined;
+
+// Formatteer telefoonnummer naar +31
+const formattedTelephone = schemaInput.telephone?.startsWith("0")
+  ? `+31${schemaInput.telephone.substring(1)}`
+  : schemaInput.telephone;
+
+// Eindresultaat schema markup
 const schemaMarkup = {
-  "@context": "https://schema.org/",
-  "@type": schemaInput.type || "LocalBusiness", // Set default type to "LocalBusiness"
-  ...schemaInput,
+  "@context": "https://schema.org",
+  "@type": schemaInput.type || "LocalBusiness", // Fallback type
+  name: schemaInput.name || siteSettings.title,
+  url: schemaInput.url || siteSettings.websiteUrl,
+  telephone: formattedTelephone,
+  hasMap: schemaInput.hasMap, // enkel als dit ingevuld is
   address: {
     "@type": "PostalAddress",
-    ...address,
+    ...cleanedAddress,
   },
+  ...(cleanedGeo && { geo: cleanedGeo }), // enkel toevoegen als lat/lng bestaat
 };
 ---
 

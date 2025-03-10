@@ -1,0 +1,25 @@
+---
+// filepath: /Users/maartenmieras/Dropbox/Work/Github/Live/AmsterdamDesignCollective/web/src/pages/404.astro
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+---
+
+<DefaultLayout title="404 - Page Not Found">
+  <section class="error-page">
+    <h1>404</h1>
+    <h2>Page Not Found</h2>
+    <p>The page you're looking for doesn't exist.</p>
+    <a href="/" class="button">Return Home</a>
+  </section>
+  <style>
+    .error-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 100vh;
+      padding: 2rem;
+      background: var(--bg);
+    }
+  </style>
+</DefaultLayout>
