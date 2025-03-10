@@ -20,8 +20,8 @@ const { hero, tagline, title } = Astro.props;
               <Image
                 src={urlFor(hero.media.image).url()}
                 inferSize
-                widths={[480, 960, 1440, 1920, 2560]}
-                sizes="(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1080px) 720px, (max-width: 1440px) 1080px, 1920px"
+                widths={[480, 960, 1440]}
+                sizes="(max-width: 480px) 480px, (max-width: 1440px) 960px, 1440px"
                 alt={`${title} • ${tagline}`}
                 class="feature__image w-full h-full object-cover "
               />
