@@ -1,11 +1,16 @@
 ---
 import { urlFor } from "../utils/image";
-const { settings } = Astro.props;
+const { settings, pageTitle } = Astro.props;
+const metaTitle = pageTitle
+  ? `${pageTitle} – ${settings.defaultPageTitle}`
+  : settings.defaultPageTitle;
+
 // console.log("settings", settings);
 ---
 
 <meta charset="utf-8" />
-<title>{settings.defaultPageTitle}</title>
+<title>{metaTitle}</title>
+
 <meta name="description" content={settings.defaultPageDescription} />
 <link rel="canonical" href="https://vintagefurniturecollective.com/" />
 {

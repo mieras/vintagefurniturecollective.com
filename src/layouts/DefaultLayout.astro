@@ -12,6 +12,7 @@ import Footer from "../components/Footer.astro";
 import { getSiteSettings } from "../utils/sanity";
 
 const siteSettings = await getSiteSettings();
+const layoutTitle = Astro.props.title || siteSettings.defaultPageTitle; // pass in via <DefaultLayout title="..." />
 console.log("siteSettings", siteSettings);
 ---
 
@@ -21,7 +22,7 @@ console.log("siteSettings", siteSettings);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
-    <SiteMeta settings={siteSettings} />
+    <SiteMeta settings={siteSettings} pageTitle={layoutTitle} />
     <SiteSchema settings={siteSettings} />
     <!-- favicon -->
     <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
