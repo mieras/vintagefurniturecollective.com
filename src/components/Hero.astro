@@ -10,7 +10,9 @@ const { hero, tagline, title } = Astro.props;
     hero && (
       <>
         <div class="intro flex flex-col md:grid-rows-1 justify-center order-2 md:order-1 relative z-10">
-          <h1 class="title leading-none">{title}</h1>
+          <h1 class="title leading-none text-[calc(var(--fs-8)*1.25)] md:text-[length:--fs-8]">
+            {title}
+          </h1>
           <div class="description mt-4">{tagline}</div>
         </div>
         <div class="media overflow-hidden order-1 h-[50vh] md:h-[110svh] md:order-2">
@@ -48,7 +50,7 @@ const { hero, tagline, title } = Astro.props;
 
   .title {
     color: var(--primary);
-    font-size: var(--fs-8);
+    /* font-size: var(--fs-8); */
     line-height: 90%;
     letter-spacing: -0.025ch;
   }
