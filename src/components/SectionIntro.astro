@@ -19,18 +19,20 @@ const { hero } = Astro.props;
     <PortableText value={hero.intro} />
   </div>
 
-  <div class="events">
-    <Carousel items={[]}>
-      {
-        events.map((event) => (
-          <div class="swiper-slide">
-            <CardEvent event={event} />
-          </div>
-        ))
-      }
-
-      <WidgetNewsletter />
-    </Carousel>
+  <div class="events flex justify-center items-center">
+    {
+      events.length > 0 ? (
+        <Carousel items={[]}>
+          {events.map((event) => (
+            <div class="swiper-slide">
+              <CardEvent event={event} />
+            </div>
+          ))}
+        </Carousel>
+      ) : (
+        <WidgetNewsletter />
+      )
+    }
   </div>
 </section>
 
@@ -50,8 +52,9 @@ const { hero } = Astro.props;
     }
 
     .events {
+      background: var(--primary);
+
       .swiper-outer {
-        background: var(--primary);
         height: 100%;
         position: relative;
         width: 100%;
