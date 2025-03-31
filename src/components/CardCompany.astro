@@ -52,7 +52,7 @@ const { post } = Astro.props;
       <div class="description mt-[--space-xs] text-neutral-400">
         <PortableTextInternal value={post.intro} />
       </div>
-      <div class="card__footer mt-6 flex flex-row gap-[--space-xs]">
+      <div class="card__footer mt-6 flex flex-wrap flex-row gap-[--space-xs]">
         {
           post.instagram && (
             <a href={post.instagram} target="_blank" class="button ">
@@ -73,7 +73,8 @@ const { post } = Astro.props;
               href={`/company/${post.slug.current}`}
               class="button type-secondary"
             >
-              Read more
+              Learn more
+              <span class="sr-only">about {post.name}</span>
             </a>
           )
         }

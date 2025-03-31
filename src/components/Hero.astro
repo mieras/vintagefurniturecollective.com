@@ -25,7 +25,8 @@ const { hero, tagline, title } = Astro.props;
                 widths={[480, 960, 1440]}
                 sizes="(max-width: 480px) 480px, (max-width: 1440px) 960px, 1440px"
                 alt={`${title} • ${tagline}`}
-                class="feature__image w-full h-full object-cover "
+                class="feature__image w-full h-full object-cover"
+                loading="eager"
               />
             </>
           )}
