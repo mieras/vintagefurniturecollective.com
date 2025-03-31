@@ -1,9 +1,7 @@
 ---
 import { urlFor } from "../utils/image";
 const { settings, pageTitle } = Astro.props;
-const metaTitle = pageTitle
-  ? `${pageTitle} – ${settings.defaultPageTitle}`
-  : settings.defaultPageTitle;
+const metaTitle = pageTitle || settings.defaultPageTitle;
 
 // console.log("settings", settings);
 ---
