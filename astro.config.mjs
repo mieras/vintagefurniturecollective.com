@@ -20,7 +20,7 @@ console.log("Sanity Dataset:", PUBLIC_SANITY_DATASET);
 export default defineConfig({
   site: "https://vintagefurniturecollective.com/",
   output: 'server', // Zet Astro om naar SSR
-  adapter: netlify(), // Gebruik de Netlify adapternpm
+  adapter: netlify(), // Gebruik de Netlify adapter
   useCdn: false,
   image: {
       domains: ['cdn.sanity.io'],
