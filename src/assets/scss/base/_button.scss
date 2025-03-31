@@ -123,6 +123,8 @@
   &.type-secondary {
     background-color: transparent;
 
+    color: var(--primary-100);
+
     &:hover,
     &:focus {
       background-color: transparent;

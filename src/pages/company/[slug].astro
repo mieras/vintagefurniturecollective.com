@@ -41,8 +41,8 @@ export const prerender = true;
     </div>
     <div class="content">
       <div class="header flex flex-col items-start gap-2">
-        <h1 class="header__title leading-none">{company.title}</h1>
-        <h2 class="header__name leading-none">{company.name}</h2>
+        <h1 class="header__title leading-none order-2">{company.title}</h1>
+        <h2 class="header__name leading-none order-1">{company.name}</h2>
       </div>
       <div class="description mt-4">
         <PortableTextInternal value={company.info} />
@@ -77,11 +77,24 @@ export const prerender = true;
 
   .header__title {
     font-size: var(--fs-6);
+    letter-spacing: -0.025ch;
+  }
+  .header__name {
+    padding: var(--space-2xs) var(--space-xs);
+    border-radius: 100vw;
+    font-family: var(--font-family-default);
+
+    background-color: var(--neutral-300);
+    font-size: var(--fs--2);
+    font-weight: 500;
+    color: var(--neutral-800);
+    letter-spacing: -0.025ch;
   }
 
   .description {
-    font-size: var(--fs-1);
-    line-height: 133%;
+    font-size: var(--fs-0);
+    line-height: 150%;
+    max-width: 50ch;
 
     p {
       margin-bottom: var(--space-l);
