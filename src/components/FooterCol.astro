@@ -4,13 +4,13 @@ const { post } = Astro.props;
 ---
 
 <div class="footer-col">
-  <h5 class="title text-[length:--fs-1] leading-none">
+  <h5 class="title text-[length:var(--fs-1)] leading-none">
     {post.title}
   </h5>
 
   <PortableTextInternal value={post.intro} />
 
-  <ul class="info flex gap-2 mt-4">
+  <ul class="info flex gap-2 !mt-[var(--space-xs)]">
     {
       post.instagram && (
         <li>

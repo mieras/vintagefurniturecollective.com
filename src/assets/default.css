@@ -106,7 +106,7 @@ footer {
 .footer-col {
 
     .title {
-        font-size: var(--fs-0);
+        font-size: var(--fs-1);
         font-family: var(--font-family-special);
         font-weight: 500;
         line-height: 112.5%;;

@@ -9,20 +9,18 @@ import SectionBrands from "./SectionBrands.astro";
 ---
 
 <footer
-  class="footer md:sticky md:bottom-0 pt-[--space-xl] w-full md:h-screen bg-black flex flex-col justify-end text-white"
+  class="footer md:sticky md:bottom-0 pt-[var(--space-xl)] w-full md:h-screen bg-black flex flex-col justify-end text-white"
 >
   <SectionBrands />
-  <div
-    class="footer_content grid sm:grid-cols-2 md:grid-cols-3 p-[--space-m] gap-[--space-xl] md:gap-[--default-gap]"
-  >
+  <div class="footer_content grid sm:grid-cols-2 md:grid-cols-3">
     <div class="footer-col">
-      <h5 class="title text-[length:--fs-1] leading-none">
+      <h5 class="title text-[length:var(--fs-1)] leading-none">
         {siteSettings.title}
       </h5>
       <p class="">
         {siteSettings.description}
       </p>
-      <ul class="info mt-[--space-xs]">
+      <ul class="info mt-[var(--space-xs)]">
         <li class="p-0 m-0">
           {siteSettings.address}
           <a
@@ -33,7 +31,7 @@ import SectionBrands from "./SectionBrands.astro";
           >
         </li>
 
-        <li class="p-0 m-0 text-[length:--fs--2]">
+        <li class="p-0 m-0 text-[length:var(--fs--2)]">
           Visits are by appointment only.
         </li>
       </ul>
@@ -46,9 +44,7 @@ import SectionBrands from "./SectionBrands.astro";
       )
     }
   </div>
-  <div
-    class="footer_credits grid grid-flow-col gap-[--space-3xs] p-[--space-xs] text-[length:--fs--3]"
-  >
+  <div class="footer_credits grid grid-flow-col">
     <p class="year leading-none">
       &copy; {currentYear} —
       {siteSettings.title}
@@ -60,3 +56,29 @@ import SectionBrands from "./SectionBrands.astro";
     </p>
   </div>
 </footer>
+
+<style>
+  .footer_content {
+    padding: var(--space-m);
+    gap: var(--space-xl);
+  }
+
+  .footer_credits {
+    gap: var(--space-3xs);
+    padding: var(--space-xs);
+    font-size: var(--fs--3);
+  }
+
+  @media (min-width: 768px) {
+    .footer_content {
+      gap: var(--default-gap);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .footer_credits {
+      grid-template-columns: 1fr;
+      gap: var(--space-2xs);
+    }
+  }
+</style>

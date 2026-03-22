@@ -14,7 +14,7 @@ const { post } = Astro.props;
 ---
 
 <div
-  class="card panel grid gap-[--space-2xl] md:grid grid-rows grid-cols-auto md:grid-flow-col md:grid-rows-1 md:grid-cols-2 items-center"
+  class="card panel grid gap-[var(--space-2xl)] md:grid grid-rows grid-cols-auto md:grid-flow-col md:grid-rows-1 md:grid-cols-2 items-center"
 >
   <div
     class="image-container self-stretch md:self-center md:place-self-center h-auto md:order-1 overflow-hidden md:max-h-[80%] md:w-auto md:aspect-square md:h-full rounded-full"
@@ -43,16 +43,16 @@ const { post } = Astro.props;
         <h2 class="header__name leading-[100%] tracking-[-0.015ch]">
           {post.name}
         </h2>
-        <h3
-          class="header__title text-[calc(var(--fs-6)*1.25)] leading-[90%] md:text-[length:--fs-8] tracking-[-0.025ch]"
-        >
+        <h3 class="header__title">
           {post.title}
         </h3>
       </div>
-      <div class="description mt-[--space-xs] text-neutral-400">
+      <div class="description mt-[var(--space-xs)] text-neutral-400">
         <PortableTextInternal value={post.intro} />
       </div>
-      <div class="card__footer mt-6 flex flex-wrap flex-row gap-[--space-xs]">
+      <div
+        class="card__footer mt-6 flex flex-wrap flex-row gap-[var(--space-xs)]"
+      >
         {
           post.instagram && (
             <a href={post.instagram} target="_blank" class="button ">
@@ -91,9 +91,10 @@ const { post } = Astro.props;
     }
 
     .header__title {
-      font-size: var(--fs-6);
+      font-size: calc(var(--fs-6) * 1.25);
       font-family: var(--font-family-special);
-
+      line-height: 90%;
+      letter-spacing: -0.025ch;
       max-width: 10ch;
       text-wrap: balance;
     }
@@ -146,12 +147,15 @@ const { post } = Astro.props;
         gap: var(--space-m);
       }
 
-      .title {
-        font-size: var(--fs-4);
-      }
       .description,
       .description p {
         font-size: var(--fs--2);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .header__title {
+        font-size: var(--fs-6);
       }
     }
   </style>

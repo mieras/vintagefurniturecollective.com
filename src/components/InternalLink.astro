@@ -3,9 +3,9 @@ const { node } = Astro.props;
 const slug = node.markDef?.slug;
 const url = node.markDef?.url;
 
-console.log("Int_node:", node);
-console.log("Int_slug:", slug);
-console.log("Int_url:", url);
+// console.log("Int_node:", node);
+// console.log("Int_slug:", slug);
+// console.log("Int_url:", url);
 ---
 
 <a href={url}><slot /></a>

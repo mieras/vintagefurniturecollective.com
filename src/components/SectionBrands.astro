@@ -11,7 +11,7 @@ const scrollDuration = brandCount * 15;
   class="brands"
   style={`--brand-count: ${brandCount}; --scroll-duration: ${scrollDuration}s;`}
 >
-  <div class="marquee py-[--space-l]">
+  <div class="marquee py-[var(--space-l)]">
     <ul class="marquee__content">
       {
         brands.map((brand) => (
