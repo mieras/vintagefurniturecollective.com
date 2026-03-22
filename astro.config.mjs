@@ -4,7 +4,7 @@ import sanity from "@sanity/astro";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import netlify from '@astrojs/netlify';
-import tailwind from "@astrojs/tailwind";
+import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 
 
@@ -21,6 +21,9 @@ export default defineConfig({
   site: "https://vintagefurniturecollective.com/",
   output: 'server', // Zet Astro om naar SSR
   adapter: netlify(), // Gebruik de Netlify adapter
+  vite: {
+    plugins: [tailwindcss()],
+  },
   useCdn: false,
   image: {
       domains: ['cdn.sanity.io'],
@@ -32,7 +35,7 @@ export default defineConfig({
     apiVersion: "2023-07-24", // insert the current date to access the latest version of the API
     // studioBasePath: "/admin"
     
-  }), react(), tailwind(), icon(), sitemap()],
+  }), react(), icon(), sitemap()],
   
   
 });
