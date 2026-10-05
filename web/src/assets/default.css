@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* Theme settings */
+:root {
+    --font-family-default: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+    --font-family-special: "Space Grotesk Variable", sans-serif;
+
+    /* Light theme */
+   --bg: #FEFCF0;
+   --white: #FEFCF0;
+   --black: #151517;
+   --primary: #FB71FB;
+   --secondary: #655002;
+   --grey--dark: #aca79a;
+   --font-color: var(--black);
+   --background: var(--white);
+   --action-color: var(--primary-300);
+   --action-color-state: var(--primary-500);
+   --primary-background: var(--primary-100);
+   --neutral-background: var(--neutral-200);
+   --default-gap: var(--space-xl)
+}
+
+@media (max-width: 768px) {
+    :root {
+        --default-gap: var(--space-m);
+    }
+
+
+}
+
+  :root[data-theme="dark"] {
+    --white: #4d4d4d;
+    --black: #efeeeb;
+    --primary: #FB71FB;
+    --font-color: var(--neutral-100);
+    --action-color: var(--secondary-100);
+    --action-color-state: var(--secondary-500);
+    --background: var(--dark-100);
+    --primary-background: var(--primary-500);
+    --neutral-background: var(--neutral-900);
+
+    --cc-bg: #000;
+    --cc-primary-color: rgb(239, 244, 246);
+    --cc-secondary-color: #b1bdc3 !important;
+
+    --cc-btn-primary-bg: #ffffff;
+    --cc-btn-primary-color: #000;
+    --cc-btn-primary-hover-bg: #ccd4d8;
+    --cc-btn-primary-hover-color: #000;
+    --cc-btn-primary-border-color: var(--cc-btn-primary-bg);
+
+    --cc-btn-secondary-bg: rgba(255, 255, 255, 0.039);
+    --cc-btn-secondary-color: var(--cc-primary-color);
+    --cc-btn-secondary-border-color: #252729;
+    --cc-btn-secondary-hover-bg: #252729;
+    --cc-btn-secondary-hover-color: #fff;
+    --cc-btn-secondary-hover-border-color: #252729;
+
+    --cc-cookie-category-block-bg: #101111;
+    --cc-cookie-category-block-border: #1d1e1f;
+    --cc-cookie-category-block-hover-bg: #151516;
+    --cc-cookie-category-block-hover-border: #1d1e1f;
+    --cc-cookie-category-expanded-block-hover-bg: #1d1e1f;
+    --cc-cookie-category-expanded-block-bg: #101111;
+    --cc-toggle-readonly-bg: #2f3132;
+    --cc-overlay-bg: rgba(0, 0, 0, 0.9) !important;
+
+    --cc-toggle-on-bg: var(--cc-btn-primary-bg);
+    --cc-toggle-off-bg: #525f6b;
+    --cc-toggle-on-knob-bg: var(--cc-bg);
+    --cc-toggle-off-knob-bg: var(--cc-btn-primary-color);
+    --cc-toggle-readonly-knob-bg: var(--cc-cookie-category-block-bg);
+    --cc-toggle-enabled-icon-color: var(--cc-btn-primary-color);
+    --cc-toggle-disabled-icon-color: var(--cc-btn-primary-color);
+    --cc-toggle-readonly-knob-icon-color: var(--cc-toggle-readonly-bg);
+    --cc-section-category-border: #1e2428;
+
+    --cc-webkit-scrollbar-bg: var(--cc-section-category-border);
+    --cc-webkit-scrollbar-hover-bg: var(--cc-btn-primary-hover-bg);
+
+    --cc-separator-border-color: #252729;
+
+    --cc-footer-bg: #000;
+  --cc-footer-color: var(--cc-secondary-color);
+  --cc-footer-border-color: #212529;
+  }
+/* Sticky footer on low content pages */
+html,
+body {
+    
+      height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+footer {
+    flex-shrink: 0;
+
+    
+
+}
+
+.footer-col {
+
+    .title {
+        font-size: var(--fs-1);
+        font-family: var(--font-family-special);
+        font-weight: 500;
+        line-height: 112.5%;;
+        margin-bottom: var(--space-xs);
+    }
+
+        p {
+          font-size: var(--fs--2);
+          line-height: 150%;
+        }
+
+        ul {
+        list-style: none;
+        padding: 0;
+
+        
+      }
+}
+
+pre {
+    padding: 1rem;
+    border-radius: 0.35rem;
+    border: 2px solid var(--action-color);
+}
+
+body .pagination a:hover,
+body .pagination a:focus-visible {
+    background-color: var(--action-color-state);
+}
+
+body .pagination a:hover svg path,
+body .pagination a:focus-visible svg path {
+    stroke: white;
+}

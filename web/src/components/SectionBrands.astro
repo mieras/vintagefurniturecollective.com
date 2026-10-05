@@ -1,0 +1,83 @@
+---
+import { getBrands } from "../utils/sanity";
+const brands = await getBrands();
+// console.log("Brands debug output:", brands);
+const brandCount = brands.length;
+// Adjust the multiplier (here 5 seconds per item) as needed
+const scrollDuration = brandCount * 15;
+---
+
+<section
+  class="brands"
+  style={`--brand-count: ${brandCount}; --scroll-duration: ${scrollDuration}s;`}
+>
+  <div class="marquee py-[var(--space-l)]">
+    <ul class="marquee__content">
+      {
+        brands.map((brand) => (
+          <li>
+            <h4 class="brand-title">{brand.name}</h4>
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul aria-hidden="true" class="marquee__content">
+      {
+        brands.map((brand) => (
+          <li>
+            <h4 class="brand-title">{brand.name}</h4>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .section-title {
+    font-size: var(--fs--2);
+    margin-bottom: var(--space-m);
+  }
+  .marquee {
+    --gap: var(--space-xl);
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    gap: var(--gap);
+  }
+
+  .marquee__content {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-around;
+    gap: var(--gap);
+    min-width: 100%;
+    /* Use the CSS variable for the duration */
+    animation: scroll var(--scroll-duration) linear infinite;
+  }
+
+  .marquee__content li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    text-align: center;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: calc(2 * var(--fs-8));
+    color: hsl(from var(--secondary) h s 25);
+    line-height: 100%;
+  }
+
+  @keyframes scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+</style>

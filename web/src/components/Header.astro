@@ -1,0 +1,60 @@
+---
+import HeaderTicker from "./HeaderTicker.astro";
+import { getSiteSettings } from "../utils/sanity"; // Adjust the path as needed
+
+const siteSettings = await getSiteSettings();
+---
+
+<header>
+  <HeaderTicker />
+
+  <div class="site-info p-4 px-6 flex items-baseline justify-between">
+    <h1 class="title !text-sm"><a href="/">{siteSettings.title}</a></h1>
+    <p class="address text-xs">
+      <!-- <a
+        class="underline"
+        href={`https://www.google.com/maps/place/${encodeURIComponent(
+          siteSettings.address
+        )}`}
+        target="_blank">{siteSettings.address}</a
+      > -->
+      <a
+        class="underline"
+        href="https://www.google.com/maps/place/Gedempt+Hamerkanaal+99,+1021+KP+Amsterdam/@52.3837743,4.8887701,13z"
+        target="_blank">{siteSettings.address}</a
+      >
+      <!-- /data=!4m6!3m5!1s0x47c609aa50f4ba3d:0x47fd60560d46dab8!8m2!3d52.3837743!4d4.9216003!16s%2Fg%2F11c5m58_0h?entry=ttu&g_ep=EgoyMDI1MDMwNC4wIKXMDSoASAFQAw%3D%3D -->
+    </p>
+  </div>
+</header>
+
+<style>
+  header {
+    background: var(--bg);
+    z-index: 15;
+    position: relative;
+  }
+
+  .site-info {
+    background: var(--secondary);
+    padding: var(--space-2xs);
+  }
+
+  .title,
+  .title a,
+  .address,
+  .address a {
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .title,
+  .title a {
+    text-decoration: none;
+  }
+  @media (max-width: 600px) {
+    .site-info {
+      padding: var(--space-2xs) var(--space-3xs);
+    }
+  }
+</style>

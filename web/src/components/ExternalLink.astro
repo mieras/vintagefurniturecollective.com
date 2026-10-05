@@ -1,0 +1,22 @@
+---
+const { children, node } = Astro.props;
+const target = node.markDef?.blank ? "_blank" : "_self";
+
+// console.log("Ext_children:", children);
+// console.log("Ext_node:", node);
+---
+
+<a
+  href={node.markDef?.href}
+  target={target}
+  rel={target === "_blank" ? "noopener noreferrer" : undefined}
+>
+  <slot />
+</a>
+
+<style>
+  a {
+    color: red;
+    text-decoration: none;
+  }
+</style>
