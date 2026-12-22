@@ -3,12 +3,12 @@ import type { PortableTextBlock } from "@portabletext/types";
 import type { ImageAsset, Slug } from "@sanity/types";
 import groq from "groq";
 import type { QueryParams } from "@sanity/client";
-import { isPreview } from "./preview";
+import { isVisualEditing } from "./visual-editing";
 
 // Haalt drafts + stega-gecodeerde strings op in de Presentation tool,
 // anders alleen gepubliceerde content.
 async function loadQuery<T = any>(query: string, params: QueryParams = {}): Promise<T> {
-  if (!isPreview()) {
+  if (!isVisualEditing()) {
     return sanityClient.fetch<T>(query, params, { perspective: "published" });
   }
 
@@ -126,7 +126,7 @@ export interface Page {
 // Fetch a single page by slug
 export async function getPage(slug: string): Promise<Page> {
   return await loadQuery(
-    groq`*[_type == "page" && slug.current == $slug][0]`,
+    groq`*[_type == "page" && pageType != "homepage" && slug.current == $slug][0]`,
     { slug }
   );
 }

@@ -4,7 +4,7 @@
 
 declare namespace App {
   interface Locals {
-    /** true wanneer de pagina in de Sanity Presentation tool (draft mode) bekeken wordt */
-    preview: boolean;
+    /** true wanneer de pagina in de Presentation tool van de Studio bekeken wordt */
+    visualEditing: boolean;
   }
 }

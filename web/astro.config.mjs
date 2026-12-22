@@ -29,8 +29,8 @@ const sitemapPaths = await createClient({
   useCdn: false,
   perspective: "published",
 }).fetch(`[
-  ...*[_type == "page" && pageType != "homepage" && defined(slug.current)].slug.current,
-  ...*[_type == "person" && defined(slug.current)]{"p": "company/" + slug.current}.p
+  ...*[_type == "page" && pageType != "homepage" && defined(slug.current)]{"p": slug.current + "/"}.p,
+  ...*[_type == "person" && defined(slug.current)]{"p": "company/" + slug.current + "/"}.p
 ]`);
 
 export default defineConfig({
@@ -51,7 +51,7 @@ export default defineConfig({
     apiVersion: "2023-07-24", // insert the current date to access the latest version of the API
     // Stega staat uit; utils/sanity.ts zet het per request aan in de Presentation tool
     stega: {
-      studioUrl: PUBLIC_SANITY_STUDIO_URL || "http://localhost:3333",
+      studioUrl: PUBLIC_SANITY_STUDIO_URL || "https://vfc.sanity.studio",
     },
     // studioBasePath: "/admin"
     

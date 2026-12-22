@@ -10,7 +10,13 @@ import {resolve} from './lib/resolve'
 import {schemaMarkup} from '@operationnation/sanity-plugin-schema-markup'
 import {linkField} from 'sanity-plugin-link-field'
 import {HelpCircleIcon, TagIcon, AsteriskIcon, CogIcon} from '@sanity/icons'
-const SANITY_STUDIO_PREVIEW_URL = process.env.SANITY_STUDIO_PREVIEW_URL || 'http://localhost:4321'
+
+// Lokale Studio → lokale site, vfc.sanity.studio → live site. Met
+// SANITY_STUDIO_PREVIEW_URL kies je een andere, bv. staging.
+const isLocalStudio = typeof location !== 'undefined' && location.hostname === 'localhost'
+const SANITY_STUDIO_PREVIEW_URL =
+  process.env.SANITY_STUDIO_PREVIEW_URL ||
+  (isLocalStudio ? 'http://localhost:4321' : 'https://vintagefurniturecollective.com')
 
 export default defineConfig({
   name: 'VFC', // <- Dit is wat je ziet linksboven
@@ -72,10 +78,10 @@ export default defineConfig({
       title: 'Visual Editor',
       previewUrl: {
         origin: SANITY_STUDIO_PREVIEW_URL,
-        // web/src/pages/api/draft-mode/* zetten de preview-cookie
+        // web/src/pages/api/preview* zet de preview-cookie
         previewMode: {
-          enable: '/api/draft-mode/enable',
-          disable: '/api/draft-mode/disable',
+          enable: '/api/preview',
+          disable: '/api/preview/disable',
         },
       },
     }),
