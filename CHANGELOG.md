@@ -13,6 +13,8 @@ Eerdere wijzigingen (vóór oktober 2026) staan alleen in de git-geschiedenis.
 - `/robots.txt` en `/llms.txt` (samenvatting, pagina's en veelgestelde vragen uit Sanity) volgens `_standards/SEO.md`.
 - Site Settings met tabbladen General, Footer, Analytics, SEO en AI. Nieuw te bewerken: bedrijfsgegevens, footertekst, titelpatroon, inleiding voor AI-assistenten en of AI-modellen op de inhoud mogen trainen.
 - SEO-tabblad op pagina's en companies: titel, beschrijving, deelafbeelding en verbergen voor zoekmachines.
+- Tabblad *Analytics* in de Studio en Umami op de site, zonder cookies. Staat uit tot het website-ID in Site Settings staat; telt alleen op het echte domein.
+- Tabblad *Manual* in de Studio: handleiding voor de redactie, in het Engels.
 - `web/scripts/sanity/site-settings-2026-12.ts`: zet de oude instellingen over naar de nieuwe velden.
 
 ### Gewijzigd
@@ -20,6 +22,7 @@ Eerdere wijzigingen (vóór oktober 2026) staan alleen in de git-geschiedenis.
 - Een pagina kan geen adres meer krijgen dat de site zelf gebruikt (`admin`, `api`, `company`, `404`).
 - `/sitemap.xml` komt direct uit Sanity in plaats van uit de build; de oude sitemap-adressen verwijzen door.
 - Gestructureerde data (JSON-LD) heeft nu ook een beschrijving, afbeelding en een `WebSite`-blok.
+- De kaartlink in de header komt uit Site Settings.
 - Oude velden in Site Settings staan alleen-lezen onder *Old fields*, tot de nieuwe versie live staat.
 
 ### Opgelost
