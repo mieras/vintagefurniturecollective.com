@@ -9,6 +9,8 @@ Eerdere wijzigingen (vóór oktober 2026) staan alleen in de git-geschiedenis.
 
 ## [Unreleased]
 
+## [2026-12-22]
+
 ### Toegevoegd
 - Visual Editing in de Studio (tabblad *Visual Editor*) volgens `_standards/SANITY.md`: concepten en klikbare overlays, alleen met een ondertekende cookie en alleen in de iframe van de Studio.
 - `/admin` stuurt door naar de Studio (vfc.sanity.studio).
