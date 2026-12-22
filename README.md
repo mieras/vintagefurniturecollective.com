@@ -17,6 +17,16 @@ web/      Astro-front-end (SSR op Netlify), zie web/README.md
 studio/   Sanity Studio, zie studio/README.md
 ```
 
+## Visual Editing
+
+De Studio (https://vfc.sanity.studio, tabblad *Visual Editor*) laadt de site in een iframe met concepten. De Studio roept `/api/preview` aan met een tijdelijk secret; de site zet dan een ondertekende cookie (12 uur geldig). Bezoekers zien altijd de gepubliceerde versie. Uitleg en tests: `~/Code/_standards/SANITY.md` §3.
+
+| Variabele | Waar | Wat |
+|---|---|---|
+| `PUBLIC_SANITY_PROJECT_ID`, `PUBLIC_SANITY_DATASET` | `web/.env`, Netlify | Sanity-project en dataset |
+| `SANITY_API_READ_TOKEN` | `web/.env`, Netlify (secret, alle contexts) | Token met rol Viewer, alleen op de server. Wordt ingebakken bij de build |
+| `SANITY_STUDIO_PREVIEW_URL` | `studio/.env`, optioneel | Andere site in de Visual Editor, bv. staging. Leeg laten bij `npm run deploy` |
+
 ## Deploy
 
 ### Branches
