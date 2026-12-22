@@ -37,8 +37,14 @@ export default defineConfig({
   site,
   output: 'server', // Zet Astro om naar SSR
   adapter: netlify(), // Gebruik de Netlify adapter
+  // Astro 7 haalt standaard ('jsx') spaties tussen inline-elementen weg; zo blijven ze staan.
+  compressHTML: true,
   vite: {
     plugins: [tailwindcss()],
+    // Browsers die we ondersteunen; zonder dit laat Vite 8 oudere vendor-prefixes weg.
+    build: {
+      cssTarget: ["chrome111", "edge111", "firefox114", "safari16.4", "ios16.4"],
+    },
   },
   useCdn: false,
   image: {
