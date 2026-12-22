@@ -11,6 +11,7 @@ Eerdere wijzigingen (vóór oktober 2026) staan alleen in de git-geschiedenis.
 
 ### Toegevoegd
 - Visual Editing in de Studio (tabblad *Visual Editor*) volgens `_standards/SANITY.md`: concepten en klikbare overlays, alleen met een ondertekende cookie en alleen in de iframe van de Studio.
+- `/admin` stuurt door naar de Studio (vfc.sanity.studio).
 
 ### Gewijzigd
 - Company-pagina's en losse pagina's komen nu van de server in plaats van uit de build: publicaties staan binnen 5 minuten live zonder nieuwe build (CDN-cache). Onbekende adressen geven een 404.
