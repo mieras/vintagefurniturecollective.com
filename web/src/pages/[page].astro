@@ -15,7 +15,7 @@ if (!pageData) {
 }
 ---
 
-<DefaultLayout title={pageData.title}>
+<DefaultLayout title={pageData.title} seo={pageData.seo}>
   <div class="content">
     <h1>{pageData.title}</h1>
     <PortableTextInternal value={pageData.richContent} />

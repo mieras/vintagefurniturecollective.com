@@ -6,6 +6,7 @@ import {faqType} from './documents/faq'
 import {pageType} from './documents/page'
 import {tickerItemType} from './documents/tickerItem'
 import {localBusinessType, schemaMarkupType} from './objects/schemaMarkup'
+import {seoType} from './objects/seo'
 import {siteSettingsType} from './singletons/siteSettings'
 
 export const schemaTypes: SchemaTypeDefinition[] = [
@@ -18,4 +19,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   tickerItemType,
   localBusinessType,
   schemaMarkupType,
+  seoType,
 ]

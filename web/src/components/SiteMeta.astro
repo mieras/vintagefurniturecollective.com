@@ -5,7 +5,7 @@ import { canonicalUrl, metaDescription } from "../lib/seo";
 // Alles komt zonder stega-tekens binnen, zie DefaultLayout
 const { settings, pageTitle, description, image, noindex = false } = Astro.props;
 
-const metaTitle = pageTitle || settings.defaultPageTitle;
+const metaTitle = pageTitle;
 const metaText = metaDescription(description, settings.defaultPageDescription);
 const canonical = canonicalUrl(Astro.url.pathname, Astro.site!);
 // Eigen beeld van de pagina, anders het beeld uit de site-instellingen. De portretten zijn
