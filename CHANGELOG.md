@@ -17,6 +17,7 @@ Eerdere wijzigingen (vóór oktober 2026) staan alleen in de git-geschiedenis.
 - Company-pagina's en losse pagina's komen nu van de server in plaats van uit de build: publicaties staan binnen 5 minuten live zonder nieuwe build (CDN-cache). Onbekende adressen geven een 404.
 - Deploy-workflow volgens `_standards/DEPLOY.md`: features via PR naar `staging` (branch deploy op `staging--vintagefurniturecol.netlify.app`), gebundelde releases naar `main`. `main` en `staging` zijn beschermd: wijzigingen alleen via een PR.
 - `netlify.toml`: geen build bij commits met alleen documentatie of alleen `studio/`; build met `npm ci`.
+- Footer: "website by mieras.xyz" in plaats van allthis.digital.
 
 ### Verwijderd
 - `?preview=true` en `PUBLIC_SANITY_VISUAL_EDITING_ENABLED`; de site-instellingen worden niet meer in de serverlog geschreven.

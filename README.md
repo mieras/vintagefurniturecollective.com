@@ -5,10 +5,10 @@
 | | |
 |---|---|
 | **Klant** | Vintage Furniture Collective |
-| **Bedrijf** | All This |
+| **Bedrijf** | MIERAS |
 | **Live** | https://vintagefurniturecollective.com |
-| **Netlify** | team All This, site `vintagefurniturecol` (base directory `web`) |
-| **Repo** | [github.com/astrobuildclub/vintagefurniturecollective.com](https://github.com/astrobuildclub/vintagefurniturecollective.com) |
+| **Netlify** | team All This (wordt van MIERAS), site `vintagefurniturecol` (base directory `web`) |
+| **Repo** | [github.com/mieras/vintagefurniturecollective.com](https://github.com/mieras/vintagefurniturecollective.com) (openbaar) |
 
 ## Structuur
 
