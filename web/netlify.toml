@@ -1,6 +1,10 @@
 [build]
-  command = "npm run build"
+  # npm ci: anders kan Netlify oude pakketten uit de cache gebruiken
+  command = "npm ci && npm run build"
   publish = "dist"
+  # exit 0 = build overslaan: alleen .md, .github/ of .vscode/ gewijzigd (zie _standards/DEPLOY.md)
+  # Paden zijn relatief aan web/ (base directory). Beide vergelijkingen zijn nodig, zie DEPLOY.md.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)*.md' ':(exclude).github/' ':(exclude).vscode/' && git diff --quiet HEAD^ HEAD -- . ':(exclude)*.md' ':(exclude).github/' ':(exclude).vscode/'"
 
 [build.environment]
   NODE_VERSION = "22.12.0"
