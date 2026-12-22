@@ -1,8 +1,6 @@
 ---
-import { getSiteSettings } from "../utils/sanity";
-
-// Haal site settings op
-const siteSettings = await getSiteSettings();
+// Zonder stega-tekens, zie DefaultLayout
+const { settings: siteSettings } = Astro.props;
 const schemaInput: any = siteSettings.schemaMarkup[0] || {};
 const address = schemaInput.address || {};
 const geo = schemaInput.geo || {};

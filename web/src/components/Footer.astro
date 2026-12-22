@@ -5,6 +5,7 @@ import { getCompanies } from "../utils/sanity";
 import { getSiteSettings } from "../utils/sanity";
 const companies = await getCompanies();
 const siteSettings = await getSiteSettings();
+import { stegaClean } from "@sanity/client/stega";
 import SectionBrands from "./SectionBrands.astro";
 ---
 
@@ -25,7 +26,7 @@ import SectionBrands from "./SectionBrands.astro";
           {siteSettings.address}
           <a
             href={`https://www.google.com/maps/place/${encodeURIComponent(
-              siteSettings.address
+              stegaClean(siteSettings.address)
             )}`}
             target="_blank">(Directions)</a
           >
@@ -50,9 +51,7 @@ import SectionBrands from "./SectionBrands.astro";
       {siteSettings.title}
     </p>
     <p class="credits leading-none">
-      design + development <a href="https://allthis.digital" target="_blank"
-        >allthis.digital</a
-      >
+      website by <a href="https://mieras.xyz/">mieras.xyz</a>
     </p>
   </div>
 </footer>
