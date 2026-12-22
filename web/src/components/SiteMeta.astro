@@ -1,16 +1,29 @@
 ---
 import { urlFor } from "../utils/image";
-const { settings, pageTitle } = Astro.props;
-const metaTitle = pageTitle || settings.defaultPageTitle;
+import { canonicalUrl, metaDescription } from "../lib/seo";
 
-// console.log("settings", settings);
+// Alles komt zonder stega-tekens binnen, zie DefaultLayout
+const { settings, pageTitle, description, image, noindex = false } = Astro.props;
+
+const metaTitle = pageTitle || settings.defaultPageTitle;
+const metaText = metaDescription(description, settings.defaultPageDescription);
+const canonical = canonicalUrl(Astro.url.pathname, Astro.site!);
+// Eigen beeld van de pagina (uitsnede volgens de hotspot), anders het beeld uit de site-instellingen
+const shareImage = image?.asset
+  ? urlFor(image).width(1200).height(630).fit("crop").format("jpg").url()
+  : settings.shareImage && urlFor(settings.shareImage).url();
 ---
 
-<meta charset="utf-8" />
 <title>{metaTitle}</title>
 
-<meta name="description" content={settings.defaultPageDescription} />
-<link rel="canonical" href="https://vintagefurniturecollective.com/" />
+<meta name="description" content={metaText} />
+{
+  noindex ? (
+    <meta name="robots" content="noindex, follow" />
+  ) : (
+    <link rel="canonical" href={canonical} />
+  )
+}
 {
   settings.favicon && (
     <link
@@ -20,17 +33,22 @@ const metaTitle = pageTitle || settings.defaultPageTitle;
     />
   )
 }
-<meta name="viewport" content="width=device-width" />
 <meta name="generator" content={Astro.generator} />
 
-<meta property="og:title" content={settings.defaultPageTitle} />
-<meta property="og:description" content={settings.defaultPageDescription} />
-<meta property="og:site_name" content={settings.defaultPageTitle} />
+<meta property="og:title" content={metaTitle} />
+<meta property="og:description" content={metaText} />
+<meta property="og:site_name" content={settings.title} />
 <meta property="og:type" content="website" />
-<meta property="og:image" content={urlFor(settings.shareImage).url()} />
-<meta property="og:url" content={settings.schemaMarkup[0].url} />
+<meta property="og:locale" content="en_US" />
+{!noindex && <meta property="og:url" content={canonical} />}
+{
+  shareImage && (
+    <Fragment>
+      <meta property="og:image" content={shareImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+    </Fragment>
+  )
+}
 
-<meta name="twitter:title" content={settings.defaultPageTitle} />
-<meta name="twitter:description" content={settings.defaultPageDescription} />
-<meta name="twitter:image" content={urlFor(settings.shareImage).url()} />
 <meta name="twitter:card" content="summary_large_image" />

@@ -15,7 +15,9 @@ import { getSiteSettings } from "../utils/sanity";
 const siteSettings = await getSiteSettings();
 // In de <head> geen stega-tekens (die zijn alleen voor de overlays in de Studio)
 const headSettings = stegaClean(siteSettings);
-const layoutTitle = stegaClean(Astro.props.title) || headSettings.defaultPageTitle; // pass in via <DefaultLayout title="..." />
+// <DefaultLayout title="..." description="..." image={...} noindex />; leeg = site-instellingen
+const { title, description, image, noindex } = stegaClean(Astro.props);
+const layoutTitle = title || headSettings.defaultPageTitle;
 ---
 
 <html lang="en" dir="ltr">
@@ -24,7 +26,13 @@ const layoutTitle = stegaClean(Astro.props.title) || headSettings.defaultPageTit
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
-    <SiteMeta settings={headSettings} pageTitle={layoutTitle} />
+    <SiteMeta
+      settings={headSettings}
+      pageTitle={layoutTitle}
+      description={description}
+      image={image}
+      noindex={noindex}
+    />
     <SiteSchema settings={headSettings} />
     <!-- favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -34,6 +42,7 @@ const layoutTitle = stegaClean(Astro.props.title) || headSettings.defaultPageTit
       href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.css"
     /> -->
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
   </head>
   <body>
     <Header />

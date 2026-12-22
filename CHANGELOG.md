@@ -9,6 +9,16 @@ Eerdere wijzigingen (vóór oktober 2026) staan alleen in de git-geschiedenis.
 
 ## [Unreleased]
 
+### Toegevoegd
+- `/robots.txt` en `/llms.txt` (samenvatting, pagina's en veelgestelde vragen uit Sanity) volgens `_standards/SEO.md`.
+
+### Gewijzigd
+- `studio/sanity.cli.ts`: `studioHost` staat vast op `vfc`, zodat `npm run deploy` niet om een adres vraagt.
+
+### Opgelost
+- Company-pagina's wezen met hun canonical naar de homepage, waardoor zoekmachines ze als kopie zagen. Elke pagina heeft nu een eigen canonical, beschrijving, deeltitel en deelafbeelding.
+- De 404-pagina staat op `noindex`.
+
 ## [2026-12-22]
 
 ### Toegevoegd

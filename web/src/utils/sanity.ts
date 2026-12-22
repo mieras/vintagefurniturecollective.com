@@ -63,6 +63,21 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 }
 
 
+// Content voor /llms.txt, als platte tekst
+export async function getLlmsContent(): Promise<{
+  settings: Pick<SiteSettings, "title" | "tagline" | "description" | "address">;
+  companies: { title: string; slug: string; intro?: string }[];
+  faqs: { question: string; answer?: string }[];
+}> {
+  return await loadQuery(groq`{
+    "settings": *[_type == "siteSettings"][0]{title, tagline, description, address},
+    "companies": *[_type == "person" && defined(slug.current)] | order(_createdAt desc){
+      title, "slug": slug.current, "intro": pt::text(intro)
+    },
+    "faqs": *[_type == "faq"] | order(orderRank){question, "answer": pt::text(answer)}
+  }`);
+}
+
 // Homepage interface
 export interface Homepage {
   _type: "page";
