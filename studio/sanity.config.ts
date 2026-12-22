@@ -10,7 +10,7 @@ import {resolve} from './lib/resolve'
 import {schemaMarkup} from '@operationnation/sanity-plugin-schema-markup'
 import {linkField} from 'sanity-plugin-link-field'
 import {HelpCircleIcon, TagIcon, AsteriskIcon, CogIcon} from '@sanity/icons'
-// const SANITY_STUDIO_PREVIEW_URL = process.env.SANITY_STUDIO_PREVIEW_URL || 'http://localhost:4321/'
+const SANITY_STUDIO_PREVIEW_URL = process.env.SANITY_STUDIO_PREVIEW_URL || 'http://localhost:4321'
 
 export default defineConfig({
   name: 'VFC', // <- Dit is wat je ziet linksboven
@@ -70,7 +70,14 @@ export default defineConfig({
     presentationTool({
       resolve,
       title: 'Visual Editor',
-      previewUrl: `${location.origin}?preview=true`,
+      previewUrl: {
+        origin: SANITY_STUDIO_PREVIEW_URL,
+        // web/src/pages/api/draft-mode/* zetten de preview-cookie
+        previewMode: {
+          enable: '/api/draft-mode/enable',
+          disable: '/api/draft-mode/disable',
+        },
+      },
     }),
     schemaMarkup(),
     linkField({

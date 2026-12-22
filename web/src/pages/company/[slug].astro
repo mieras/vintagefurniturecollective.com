@@ -1,24 +1,16 @@
 ---
-import { getCompany, getCompanies } from "../../utils/sanity";
+import { getCompany } from "../../utils/sanity";
 import { PortableText as PortableTextInternal } from "astro-portabletext";
 import { urlFor } from "../../utils/image";
 import Image from "astro/components/Image.astro";
 import DefaultLayout from "../../layouts/DefaultLayout.astro";
 
-export async function getStaticPaths() {
-  const companies = await getCompanies();
-  return companies.map((company) => ({
-    params: { slug: company.slug.current },
-  }));
-}
-
 const { slug } = Astro.params;
-const company = await getCompany(slug);
+const company = slug ? await getCompany(slug) : null;
 
 if (!company) {
-  throw new Error(`Company not found for slug: ${slug}`);
+  return Astro.rewrite("/404");
 }
-export const prerender = true;
 ---
 
 <DefaultLayout title={`${company.title} • Vintage Furniture Collective`}>

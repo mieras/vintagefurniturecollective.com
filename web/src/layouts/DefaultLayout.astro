@@ -6,6 +6,7 @@ import SiteMeta from "../components/SiteMeta.astro";
 import SiteSchema from "../components/SiteSchema.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { VisualEditing } from "@sanity/astro/visual-editing";
 // import CookieConsent from "../components/CookieConsent.astro";
 
 import { getSiteSettings } from "../utils/sanity";
@@ -43,6 +44,7 @@ console.log("siteSettings", siteSettings);
     </main>
 
     <Footer settings={siteSettings} />
+    <VisualEditing enabled={Astro.locals.preview} />
     <!-- 
     <CookieConsent />
     <script src="https://www.youtube.com/iframe_api" defer></script>
