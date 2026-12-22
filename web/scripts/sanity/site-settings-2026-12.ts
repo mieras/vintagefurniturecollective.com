@@ -17,15 +17,12 @@ const docs = await client.fetch<Record<string, any>[]>(
 )
 if (!docs.length) throw new Error('Site Settings niet gevonden')
 
-const compact = (value: Record<string, unknown>) =>
-  Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined && v !== null && v !== ''))
-
 const transaction = client.transaction()
 let changes = 0
 for (const doc of docs) {
   const schema = doc.schemaMarkup?.[0]
-  const values = {
-    organisation: compact({
+  const values: Record<string, unknown> = {
+    organisation: {
       businessType: schema?.type,
       street: doc.address,
       postalCode: schema?.address?.postalCode,
@@ -36,22 +33,40 @@ for (const doc of docs) {
       latitude: schema?.geo?.latitude,
       longitude: schema?.geo?.longitude,
       phone: schema?.telephone,
-    }),
+    },
     footer: {note: 'Visits are by appointment only.'},
     analytics: {dienst: 'geen'},
     titleTemplate: `%s • ${doc.title}`,
     allowAiTraining: true,
   }
-  const missing = Object.fromEntries(
-    Object.entries(values).filter(([key]) => doc[key] === undefined),
-  )
+  // Per veld, zodat een al ingevuld veld blijft staan en de rest toch meekomt
+  const missing: Record<string, unknown> = {}
+  const parents: Record<string, object> = {}
+  for (const [key, value] of Object.entries(values)) {
+    const nested = typeof value === 'object' && value !== null
+    if (nested) parents[key] = {}
+    const fields = nested ? Object.entries(value) : [['', value] as const]
+    for (const [name, fieldValue] of fields) {
+      const current = name ? doc[key]?.[name] : doc[key]
+      if (current == null && fieldValue != null && fieldValue !== '')
+        missing[name ? `${key}.${name}` : key] = fieldValue
+    }
+  }
   console.log(`\n${doc._id}:`, Object.keys(missing).length ? JSON.stringify(missing, null, 2) : 'niets te doen')
   if (!Object.keys(missing).length) continue
   changes++
-  // ifRevisionID: stopt als iemand het document intussen heeft aangepast
-  transaction.patch(doc._id, (patch) => patch.setIfMissing(missing).ifRevisionId(doc._rev))
+  // ifRevisionId: stopt als iemand het document intussen heeft aangepast
+  transaction.patch(doc._id, (patch) =>
+    patch.setIfMissing(parents).setIfMissing(missing).ifRevisionId(doc._rev),
+  )
 }
 
+if (!write && changes) {
+  // De API rekent de wijziging door zonder te schrijven
+  const results = await transaction.commit({dryRun: true, returnDocuments: true})
+  for (const {_id, organisation, footer, analytics, titleTemplate, allowAiTraining} of results as Record<string, any>[])
+    console.log('\nResultaat', _id, JSON.stringify({organisation, footer, analytics, titleTemplate, allowAiTraining}, null, 2))
+}
 if (!write) console.log('\nProefdraaien: er is niets geschreven. Schrijven: voeg "-- --write" toe.')
 else if (changes) {
   await transaction.commit()

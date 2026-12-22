@@ -17,6 +17,7 @@ web/                    Astro 7 (SSR op Netlify)
 web/sanity.config.ts    Sanity Studio 6, onderdeel van de site op /admin
 web/schema/             contentmodel (documents, objects, singletons)
 web/src/lib/sanity/     indeling van de Studio en koppeling met de routes
+web/scripts/sanity/     eenmalige scripts voor de dataset (proefdraaien is standaard)
 ```
 
 ## Lokaal draaien
