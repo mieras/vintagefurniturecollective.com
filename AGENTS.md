@@ -29,3 +29,5 @@ Lees eerst `README.md` voor context en `CHANGELOG.md` voor recente wijzigingen.
 - Monorepo: `web/` (front-end, Netlify-site `vintagefurniturecol` met base directory `web`) en `studio/` (Sanity Studio, deploy met `npm run deploy` in `studio/`). Een wijziging alleen in `studio/` start geen Netlify-build.
 - `sanity` loopt uiteen: `web/` gebruikt 5.x, `studio/` 3.x. Trek ze gelijk in een update-ronde (`~/Code/_standards/UPDATES.md`).
 - Private repo op het gratis GitHub-plan: geen branch protection op `staging`. Naar `staging` alleen via PR, op afspraak.
+- Visual Editing volgens `~/Code/_standards/SANITY.md` §3: haal content altijd op via `loadQuery()` in `web/src/utils/sanity.ts`. Gebruik `stegaClean()` voor waarden in de `<head>`, in URL's en in vergelijkingen.
+- De Studio staat los van de site (vfc.sanity.studio). Zet nieuwe routes ook in `studio/lib/resolve.ts` en in de sitemap-query in `web/astro.config.mjs`.
