@@ -8,9 +8,14 @@ const { settings, pageTitle, description, image, noindex = false } = Astro.props
 const metaTitle = pageTitle || settings.defaultPageTitle;
 const metaText = metaDescription(description, settings.defaultPageDescription);
 const canonical = canonicalUrl(Astro.url.pathname, Astro.site!);
-// Eigen beeld van de pagina (uitsnede volgens de hotspot), anders het beeld uit de site-instellingen
+// Eigen beeld van de pagina, anders het beeld uit de site-instellingen. De portretten zijn
+// staand: mik op het bovenste deel van de hotspot, anders valt het hoofd buiten de brede uitsnede.
+const hotspot = image?.hotspot;
+const shareSource = hotspot
+  ? { ...image, hotspot: { ...hotspot, y: hotspot.y - hotspot.height * 0.2 } }
+  : image;
 const shareImage = image?.asset
-  ? urlFor(image).width(1200).height(630).fit("crop").format("jpg").url()
+  ? urlFor(shareSource).width(1200).height(630).fit("crop").format("jpg").url()
   : settings.shareImage && urlFor(settings.shareImage).url();
 ---
 
