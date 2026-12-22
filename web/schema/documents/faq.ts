@@ -1,6 +1,6 @@
 import {defineField, defineType} from 'sanity'
-import {HelpCircleIcon} from '@sanity/icons'
-import {orderRankField, orderRankOrdering} from '@sanity/orderable-document-list'
+import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
+import {orderRankField} from '@sanity/orderable-document-list'
 
 export const faqType = defineType({
   name: 'faq',
@@ -34,7 +34,7 @@ export const faqType = defineType({
       },
       validation: (rule) => rule,
     }),
-    orderRankField({type: 'faq'}), // Voeg de orderRank field toe
+    orderRankField({type: 'faq'}),
   ],
   preview: {
     select: {

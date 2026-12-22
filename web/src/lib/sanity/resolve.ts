@@ -1,7 +1,7 @@
 import {defineDocuments, defineLocations} from 'sanity/presentation'
 import type {PresentationPluginOptions} from 'sanity/presentation'
 
-// Koppelt documenten aan routes in web/src/pages
+// Koppelt documenten aan routes in src/pages
 export const resolve: PresentationPluginOptions['resolve'] = {
   // Welk document hoort bij de geopende URL (opent het automatisch in de editor)
   mainDocuments: defineDocuments([
@@ -32,7 +32,7 @@ export const resolve: PresentationPluginOptions['resolve'] = {
       }),
     }),
     siteSettings: defineLocations({
-      message: 'Wordt op alle pagina’s gebruikt',
+      message: 'Used on every page',
       tone: 'positive',
     }),
   },

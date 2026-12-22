@@ -9,7 +9,7 @@ import icon from "astro-icon";
 import { createClient } from "@sanity/client";
 
 
-const { PUBLIC_SANITY_PROJECT_ID, PUBLIC_SANITY_DATASET, PUBLIC_SANITY_STUDIO_URL } = loadEnv(
+const { PUBLIC_SANITY_PROJECT_ID, PUBLIC_SANITY_DATASET } = loadEnv(
   process.env.NODE_ENV,
   process.cwd(),
   "",
@@ -45,6 +45,42 @@ export default defineConfig({
     build: {
       cssTarget: ["chrome111", "edge111", "firefox114", "safari16.4", "ios16.4"],
     },
+    ssr: {
+      noExternal: ["sanity-plugin-link-field", "styled-components"],
+    },
+    // Dev: alles wat de Studio (/admin) en de site laden vooraf bundelen. Anders ontdekt Vite ze pas
+    // onderweg en wordt de Studio wit ("504 Outdated Optimize Dep"). Nieuw icoon of nieuwe plugin: hier bij.
+    optimizeDeps: {
+      include: [
+        "sanity",
+        "sanity/structure",
+        "sanity/presentation",
+        "@sanity/orderable-document-list",
+        "sanity-plugin-link-field",
+        "@sanity/icons/Asterisk",
+        "@sanity/icons/Calendar",
+        "@sanity/icons/Cog",
+        "@sanity/icons/Document",
+        "@sanity/icons/HelpCircle",
+        "@sanity/icons/Tag",
+        "@sanity/icons/User",
+        "@sanity/visual-editing/react",
+        "styled-components",
+        "react",
+        "react-dom",
+        "react-dom/client",
+        "react-is",
+        "react-compiler-runtime",
+        "react/jsx-runtime",
+        "react/jsx-dev-runtime",
+        "add-to-calendar-button-react",
+        "gsap",
+        "gsap/ScrollTrigger",
+        "lenis",
+        "swiper",
+        "swiper/modules",
+      ],
+    },
   },
   useCdn: false,
   image: {
@@ -56,11 +92,8 @@ export default defineConfig({
     useCdn: false, // See note on using the CDN
     apiVersion: "2023-07-24", // insert the current date to access the latest version of the API
     // Stega staat uit; utils/sanity.ts zet het per request aan in de Presentation tool
-    stega: {
-      studioUrl: PUBLIC_SANITY_STUDIO_URL || "https://vfc.sanity.studio",
-    },
-    // studioBasePath: "/admin"
-    
+    stega: { studioUrl: "/admin" },
+    studioBasePath: "/admin",
   }), react(), icon(), sitemap({ customPages: sitemapPaths.map((path) => new URL(path, site).href) })],
   
   

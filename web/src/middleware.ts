@@ -6,6 +6,9 @@ import {
 } from "./utils/visual-editing";
 
 export const onRequest = defineMiddleware(async (context, next) => {
+  // Geprerenderde routes en de build: geen request-headers, geen preview.
+  if (context.isPrerendered) return next();
+
   // De ondertekende cookie is de beveiliging: alleen /api/preview zet hem, met
   // een geldig secret uit de Studio. Sec-Fetch-Dest beperkt het tot de iframe
   // van de Presentation tool: een gewone tab toont altijd de live site.
@@ -21,12 +24,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const response = await runWithVisualEditing(visualEditing, next);
 
   const isHtml = response.headers.get("content-type")?.includes("text/html");
+  const isStudio = /^\/admin(\/|$)/.test(context.url.pathname);
 
   if (hasPreviewCookie) {
     // Nooit cachen: de inhoud verschilt per iframe/tab.
     response.headers.set("Cache-Control", "private, no-store");
     response.headers.set("Vary", "Cookie, Sec-Fetch-Dest");
-  } else if (isHtml && response.status === 200) {
+  } else if (isHtml && !isStudio && response.status === 200) {
     // Bezoekers: 5 minuten uit de CDN, daarna op de achtergrond verversen.
     response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
     response.headers.set(

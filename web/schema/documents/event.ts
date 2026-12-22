@@ -1,5 +1,5 @@
 import {defineField, defineType} from 'sanity'
-import {CalendarIcon} from '@sanity/icons'
+import {CalendarIcon} from '@sanity/icons/Calendar'
 
 export const eventType = defineType({
   name: 'event',
@@ -22,7 +22,7 @@ export const eventType = defineType({
       type: 'datetime',
       validation: (Rule) =>
         Rule.custom((dateEnd, context) => {
-          const {dateStart} = context.document || {}
+          const dateStart = context.document?.dateStart as string | undefined
           if (dateEnd && dateStart && new Date(dateEnd) <= new Date(dateStart)) {
             return 'End date must be after start date'
           }
