@@ -4,7 +4,7 @@ Instructies voor AI-agents (Claude Code, Cursor, Codex) en ontwikkelaars die aan
 Lees eerst `README.md` voor context en `CHANGELOG.md` voor recente wijzigingen.
 
 ## Project
-- Klant: Vintage Furniture Collective · Bedrijf: All This · SLA: TODO
+- Klant: Vintage Furniture Collective · Bedrijf: MIERAS
 - Stack: Astro 6 (SSR, `@astrojs/netlify`) in `web/`, Sanity Studio in `studio/`, Node 22 (zie `web/.nvmrc`)
 
 ## Werkwijze
