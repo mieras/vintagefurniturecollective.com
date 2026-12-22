@@ -88,7 +88,8 @@ const SITE_SETTINGS_QUERY = groq`*[_id == "siteSettings"][0]{
   },
   "footer": {
     "text": coalesce(footer.text, description),
-    "note": select(defined(footer) => footer.note, "Visits are by appointment only.")
+    // Vaste tekst tot de migratie is gedraaid (die vult analytics.dienst). Daarna mag de redactie hem leegmaken.
+    "note": select(defined(analytics.dienst) => footer.note, "Visits are by appointment only.")
   },
   defaultPageTitle,
   "titleTemplate": coalesce(titleTemplate, "%s • " + title),
