@@ -1,4 +1,4 @@
-// Site-instellingen volgens _standards/SANITY.md §1. Geen menu: de site heeft drie pagina's.
+// Site-instellingen volgens _standards/SANITY.md §1.
 import {defineArrayMember, defineField, defineType, type StringRule} from 'sanity'
 import {CogIcon} from '@sanity/icons/Cog'
 import {ADS_ID, DOMAIN, GA_ID} from '../../src/lib/analytics'
@@ -23,6 +23,7 @@ export const siteSettingsType = defineType({
   icon: CogIcon,
   groups: [
     {name: 'general', title: 'General', default: true},
+    {name: 'header', title: 'Header'},
     {name: 'footer', title: 'Footer'},
     {name: 'analytics', title: 'Analytics'},
     {name: 'seo', title: 'SEO'},
@@ -114,6 +115,31 @@ export const siteSettingsType = defineType({
       ],
     }),
 
+    // Header
+    defineField({
+      name: 'headerLinks',
+      title: 'Links in the header',
+      type: 'array',
+      description:
+        'Pages to link to in the bar at the top. Drag to change the order. Empty = no links. A page that is not published is left out.',
+      group: 'header',
+      of: [
+        defineArrayMember({
+          type: 'reference',
+          to: [{type: 'page'}, {type: 'person'}],
+          // weak: een pagina in de lijst blijft gewoon te depubliceren
+          weak: true,
+          options: {
+            disableNew: true,
+            filter: '_type == "person" || pageType != "homepage"',
+          },
+        }),
+      ],
+      validation: (rule) => [
+        rule.unique(),
+        rule.max(3).warning('More than three links take up a lot of room on a phone.'),
+      ],
+    }),
     // Footer
     defineField({
       name: 'footer',

@@ -1,9 +1,10 @@
 ---
 import { stegaClean } from "@sanity/client/stega";
 import HeaderTicker from "./HeaderTicker.astro";
-import { getPages, getSiteSettings } from "../utils/sanity";
+import { getSiteSettings } from "../utils/sanity";
 
-const [siteSettings, pages] = await Promise.all([getSiteSettings(), getPages()]);
+const siteSettings = await getSiteSettings();
+const links = siteSettings.headerLinks;
 ---
 
 <header>
@@ -13,11 +14,11 @@ const [siteSettings, pages] = await Promise.all([getSiteSettings(), getPages()])
     <h1 class="title !text-sm"><a href="/">{siteSettings.title}</a></h1>
     <div class="links text-xs">
       {
-        pages.length > 0 && (
+        links.length > 0 && (
           <nav aria-label="Pages">
-            {pages.map((page) => (
-              <a class="underline" href={`/${stegaClean(page.slug)}/`}>
-                {page.title}
+            {links.map((link) => (
+              <a class="underline" href={stegaClean(link.path)}>
+                {link.title}
               </a>
             ))}
           </nav>

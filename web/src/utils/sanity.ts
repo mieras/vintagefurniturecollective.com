@@ -48,6 +48,8 @@ export interface SiteSettings {
     vat?: string;
     profiles?: string[];
   };
+  /** Gekozen pagina's en companies; leeg = geen links */
+  headerLinks: { title: string; path: string }[];
   footer: { text?: string; note?: string };
   defaultPageTitle?: string;
   titleTemplate: string;
@@ -94,6 +96,11 @@ const SITE_SETTINGS_QUERY = groq`*[_id == "siteSettings"][0]{
     "vat": organisation.vat,
     "profiles": organisation.profiles
   },
+  // Niet-gepubliceerde pagina's vallen weg
+  "headerLinks": coalesce(headerLinks[@->slug.current != null]->{
+    title,
+    "path": select(_type == "person" => "/company/", "/") + slug.current + "/"
+  }, []),
   "footer": {
     "text": coalesce(footer.text, description),
     // Vaste tekst tot de migratie is gedraaid (die vult analytics.dienst). Daarna mag de redactie hem leegmaken.
@@ -209,15 +216,6 @@ export async function getPage(slug: string): Promise<Page> {
   return await loadQuery(
     groq`*[_type == "page" && pageType != "homepage" && slug.current == $slug][0]`,
     { slug }
-  );
-}
-
-// Pagina's voor de links in de header. Verborgen voor zoekmachines = ook niet in de header.
-export async function getPages(): Promise<{ title: string; slug: string }[]> {
-  return await loadQuery(
-    groq`*[_type == "page" && pageType != "homepage" && defined(slug.current) && seo.noindex != true] | order(title asc){
-      title, "slug": slug.current
-    }`
   );
 }
 

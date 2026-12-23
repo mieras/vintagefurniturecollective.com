@@ -9,15 +9,18 @@ Eerdere wijzigingen (vóór oktober 2026) staan alleen in de git-geschiedenis.
 
 ## [Unreleased]
 
+## [2026-12-23]
+
 ### Toegevoegd
 - `/robots.txt` en `/llms.txt` (samenvatting, pagina's en veelgestelde vragen uit Sanity) volgens `_standards/SEO.md`.
-- Site Settings met tabbladen General, Footer, Analytics, SEO en AI. Nieuw te bewerken: bedrijfsgegevens, footertekst, titelpatroon, inleiding voor AI-assistenten en of AI-modellen op de inhoud mogen trainen.
+- Site Settings met tabbladen General, Header, Footer, Analytics, SEO en AI. Nieuw te bewerken: bedrijfsgegevens, footertekst, titelpatroon, inleiding voor AI-assistenten en of AI-modellen op de inhoud mogen trainen.
+- Site Settings → Header: zelf kiezen welke pagina's in de bovenbalk staan. Leeg = geen links.
 - SEO-tabblad op pagina's en companies: titel, beschrijving, deelafbeelding en verbergen voor zoekmachines.
 - Tabblad *Analytics* in de Studio en Umami op de site, zonder cookies. Staat uit tot het website-ID in Site Settings staat; telt alleen op het echte domein.
 - Site Settings → Analytics: naast Umami ook Plausible en Google Analytics, met optioneel Google Ads. Alleen Google zet de cookiebanner aan; Ads is apart te weigeren.
 - Studio: waarschuwing bij beelden boven 5 MB; boven 20 MB kun je niet publiceren.
 - Kliks op links tellen mee in de statistiek: waarop, waar op de pagina en waar naartoe. Zonder cookies en zonder e-mailadressen.
-- Tekstpagina's uit *Pages* (bv. `/rent`) met een groot beeld boven de tekst. Ze waren onleesbaar: zwarte tekst op de zwarte footer. De header linkt ernaartoe.
+- Tekstpagina's uit *Pages* (bv. `/rent`) met een groot beeld boven de tekst. Ze waren onleesbaar: zwarte tekst op de zwarte footer.
 - Tabblad *Manual* in de Studio: handleiding voor de redactie, in het Engels.
 - `web/scripts/sanity/site-settings-2026-12.ts`: zet de oude instellingen over naar de nieuwe velden.
 
