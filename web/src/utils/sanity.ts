@@ -54,8 +54,16 @@ export interface SiteSettings {
   defaultPageDescription?: string;
   shareImage?: Image;
   noindex?: boolean;
-  /** Cookieloze statistiek; de deellink is alleen voor de Studio */
-  analytics?: { dienst?: string; umamiId?: string; umamiScript?: string };
+  /** De Umami-deellink is alleen voor de Studio */
+  analytics?: {
+    dienst?: string;
+    umamiId?: string;
+    umamiScript?: string;
+    plausibleDomein?: string;
+    plausibleScript?: string;
+    googleId?: string;
+    googleAdsId?: string;
+  };
   llmsIntro?: string;
   allowAiTraining?: boolean;
 }
@@ -94,7 +102,7 @@ const SITE_SETTINGS_QUERY = groq`*[_id == "siteSettings"][0]{
   defaultPageTitle,
   "titleTemplate": coalesce(titleTemplate, "%s • " + title),
   defaultPageDescription, shareImage, noindex, llmsIntro, allowAiTraining,
-  analytics{dienst, umamiId, umamiScript}
+  analytics{dienst, umamiId, umamiScript, plausibleDomein, plausibleScript, googleId, googleAdsId}
 }`;
 
 export async function getSiteSettings(): Promise<SiteSettings> {

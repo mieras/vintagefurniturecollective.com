@@ -40,7 +40,7 @@
 
 ## Privacy
 
-- The site places no cookies for visitors, so it has no cookie banner. Do you want to add a video from YouTube or Vimeo, a map or a newsletter form? Ask Maarten first, because those often do place cookies.
+- The site only asks for cookie consent if Google Analytics is turned on. Do you want to add a video from YouTube or Vimeo, a map or a newsletter form? Ask Maarten first, because those often do place cookies.
 - Don't put other people's personal details on the site (names, photos of recognisable people) without their permission.
 
 ## Getting help

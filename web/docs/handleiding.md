@@ -60,7 +60,7 @@ An event disappears from the site by itself as soon as its start time has passed
 |---|---|
 | **General** | Name, tagline, description, address and other company details |
 | **Footer** | The text and the note below the address |
-| **Analytics** | The connection with Umami |
+| **Analytics** | Which service counts visitors |
 | **SEO** | Title of the homepage, default description and share image |
 | **AI** | The introduction for AI assistants, and whether AI models may use the content for training |
 | **Old fields** | From the previous version of the site. You can't edit these; they will be removed later |
@@ -69,4 +69,14 @@ Is the address changing? Change it under **General → Organisation**, including
 
 ## Analytics
 
-The **Analytics** tab shows how many people visit the site and which pages they view. It works with Umami, without cookies. Your own visits to the Visual Editor don't count.
+In **Site Settings → Analytics** you choose the service and enter the ID.
+
+| Service | Cookies | Good to know |
+|---|---|---|
+| **Umami** | No | With the share link filled in, the **Analytics** tab at the top of the Studio shows the figures |
+| **Plausible** | No | You view the figures on the Plausible website |
+| **Google Analytics** | Yes | Visitors get a cookie banner and are only counted after consent, so your figures are lower than the real number of visitors |
+
+Fill in the **Google Ads ID** only if you advertise. Visitors choose about ads separately, and everyone is asked again once. Google also expects a privacy policy on the site: ask Maarten before you turn it on.
+
+Your own visits to the Visual Editor don't count.
