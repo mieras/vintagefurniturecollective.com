@@ -34,6 +34,8 @@ Eerdere wijzigingen (vóór oktober 2026) staan alleen in de git-geschiedenis.
 - `@operationnation/sanity-plugin-schema-markup` (werkt niet met Sanity 6): vervangen door een eigen type met dezelfde velden.
 
 ### Onderhoud
+- `@types/node` staat vast in `package.json`. Het kwam mee via andere pakketten en viel weg in de PR's van Dependabot, waardoor hun previews niet bouwden.
+- Dependabot: `groq` gaat samen met de Sanity-pakketten; `@types/node` blijft op 22, net als Node.
 - `@astrojs/sitemap` verwijderd.
 - Astro 6 → 7, Sanity 5 (site) en 3 (Studio) → 6, React 19.3, Node 22.23.
 
