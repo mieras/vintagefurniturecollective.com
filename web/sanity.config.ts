@@ -7,6 +7,7 @@ import {statistiek} from './src/lib/sanity/statistiek/statistiek'
 import {handleiding} from './src/lib/sanity/handleiding/handleiding'
 import manual from './docs/handleiding.md?raw'
 import manualGeneral from './docs/handleiding-general.md?raw'
+import {metBestandsgrootte} from './src/lib/sanity/sanity-bestandsgrootte'
 import {schemaTypes} from './schema/index'
 import {resolve} from './src/lib/sanity/resolve'
 import {creatableTemplates, singletonActions, structure} from './src/lib/sanity/structure'
@@ -34,6 +35,6 @@ export default defineConfig({
     handleiding({inhoud: [manual, manualGeneral], taal: 'en'}),
     linkField({linkableSchemaTypes: ['page', 'person']}),
   ],
-  schema: {types: schemaTypes, templates: creatableTemplates},
+  schema: {types: metBestandsgrootte(schemaTypes, {taal: 'en'}), templates: creatableTemplates},
   document: {actions: singletonActions},
 })

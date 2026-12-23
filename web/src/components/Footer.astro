@@ -7,6 +7,12 @@ const companies = await getCompanies();
 const siteSettings = await getSiteSettings();
 import { stegaClean } from "@sanity/client/stega";
 import SectionBrands from "./SectionBrands.astro";
+
+interface Props {
+  /** Alleen bij Google Analytics: anders valt er niets te kiezen */
+  cookiePreferences?: boolean;
+}
+const { cookiePreferences } = Astro.props;
 ---
 
 <footer
@@ -54,6 +60,13 @@ import SectionBrands from "./SectionBrands.astro";
       &copy; {currentYear} —
       {siteSettings.title}
     </p>
+    {
+      cookiePreferences && (
+        <button type="button" data-cc="show-preferencesModal" class="cookie-preferences">
+          Cookie Preferences
+        </button>
+      )
+    }
     <p class="credits leading-none">
       website by <a href="https://mieras.xyz/">mieras.xyz</a>
     </p>
@@ -64,6 +77,23 @@ import SectionBrands from "./SectionBrands.astro";
   .footer_content {
     padding: var(--space-m);
     gap: var(--space-xl);
+  }
+
+  .cookie-preferences {
+    justify-self: start;
+    border: 0;
+    padding-inline: 0;
+    background: none;
+    /* Minstens 24px hoog om te raken (WCAG 2.5.8), zonder de regel hoger te maken */
+    padding-block: 0.5em;
+    margin-block: -0.5em;
+    line-height: 1;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .cookie-preferences:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 
   .footer_credits {

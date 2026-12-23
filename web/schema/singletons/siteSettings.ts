@@ -1,8 +1,16 @@
 // Site-instellingen volgens _standards/SANITY.md §1. Geen menu: de site heeft drie pagina's.
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType, type StringRule} from 'sanity'
 import {CogIcon} from '@sanity/icons/Cog'
+import {ADS_ID, DOMAIN, GA_ID} from '../../src/lib/analytics'
 
 const COORDINATE = /^-?\d{1,3}\.\d+$/
+
+// Verplicht zodra de bijbehorende dienst is gekozen
+const requiredFor = (service: string, pattern: RegExp, message: string) => (rule: StringRule) =>
+  rule.custom((value, {parent}) => {
+    if ((parent as {dienst?: string} | undefined)?.dienst !== service) return true
+    return pattern.test(value ?? '') || message
+  })
 
 // Vervangen door de velden hierboven, maar de vorige versie van de site leest ze nog.
 // Weghalen mag pas als die niet meer live staat en de data is opgeruimd (SANITY.md §5).
@@ -129,11 +137,12 @@ export const siteSettingsType = defineType({
       ],
     }),
 
-    // Analytics (_standards/CONSENT.md §2). Alleen cookieloos: de site heeft geen cookiebanner.
+    // Analytics (_standards/CONSENT.md §2), gelijk met Narwal
     defineField({
       name: 'analytics',
       type: 'object',
-      description: 'Works without cookies, so the site needs no cookie banner.',
+      description:
+        'Google Analytics turns on the cookie banner and only loads after consent. The other services work without cookies and need no banner.',
       group: 'analytics',
       fields: [
         defineField({
@@ -146,6 +155,8 @@ export const siteSettingsType = defineType({
             list: [
               {title: 'None', value: 'geen'},
               {title: 'Umami (no cookies)', value: 'umami'},
+              {title: 'Plausible (no cookies)', value: 'plausible'},
+              {title: 'Google Analytics (with consent)', value: 'google'},
             ],
           },
         }),
@@ -154,11 +165,7 @@ export const siteSettingsType = defineType({
           title: 'Umami website ID',
           type: 'string',
           hidden: ({parent}) => parent?.dienst !== 'umami',
-          validation: (rule) =>
-            rule.custom((id, {parent}) => {
-              if ((parent as {dienst?: string} | undefined)?.dienst !== 'umami') return true
-              return /^[0-9a-f-]{36}$/i.test(id ?? '') || 'Copy the website ID from Umami.'
-            }),
+          validation: requiredFor('umami', /^[0-9a-f-]{36}$/i, 'Copy the website ID from Umami.'),
         }),
         defineField({
           name: 'umamiScript',
@@ -176,6 +183,39 @@ export const siteSettingsType = defineType({
           hidden: ({parent}) => parent?.dienst !== 'umami',
           validation: (rule) =>
             rule.custom((url) => !url || url.includes('/share/') || 'Must contain /share/.'),
+        }),
+        defineField({
+          name: 'plausibleDomein',
+          title: 'Plausible domain',
+          type: 'string',
+          description: 'As entered in Plausible, for example vintagefurniturecollective.com.',
+          hidden: ({parent}) => parent?.dienst !== 'plausible',
+          validation: requiredFor('plausible', DOMAIN, 'Only the domain, without https://.'),
+        }),
+        defineField({
+          name: 'plausibleScript',
+          title: 'Plausible script',
+          type: 'url',
+          description: 'Empty = plausible.io.',
+          hidden: ({parent}) => parent?.dienst !== 'plausible',
+        }),
+        defineField({
+          name: 'googleId',
+          title: 'GA4 measurement ID (G-…)',
+          type: 'string',
+          description: 'In Google Analytics: Admin → Data streams.',
+          hidden: ({parent}) => parent?.dienst !== 'google',
+          validation: requiredFor('google', GA_ID, 'Must look like G-XXXXXXXXXX.'),
+        }),
+        defineField({
+          name: 'googleAdsId',
+          title: 'Google Ads ID (AW-…)',
+          type: 'string',
+          description:
+            'Optional, for conversions and remarketing. Adds a separate choice for advertising to the cookie banner, and asks all visitors again.',
+          hidden: ({parent}) => parent?.dienst !== 'google',
+          validation: (rule) =>
+            rule.custom((id) => !id || ADS_ID.test(id) || 'Must look like AW-123456789.'),
         }),
       ],
     }),

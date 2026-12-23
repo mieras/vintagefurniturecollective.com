@@ -8,6 +8,7 @@
 | **Bedrijf** | MIERAS |
 | **Live** | https://vintagefurniturecollective.com |
 | **Netlify** | team All This (wordt van MIERAS), site `vintagefurniturecol` (base directory `web`) |
+| **CMS** | Sanity-project `nl7tgkbc`, dataset `production`, Studio op `/admin` |
 | **Repo** | [github.com/mieras/vintagefurniturecollective.com](https://github.com/mieras/vintagefurniturecollective.com) (openbaar) |
 
 ## Structuur
@@ -45,7 +46,13 @@ De oude losse Studio op https://vfc.sanity.studio blijft bereikbaar tot `/admin`
 
 ## Statistiek
 
-Umami, zonder cookies en dus zonder cookiebanner. Aanzetten in de Studio: Site Settings → Analytics, met het website-ID uit Umami. De cijfers staan in de Studio op het tabblad *Analytics* zodra daar ook de deellink is ingevuld. Telt alleen op het echte domein, niet op staging of in previews.
+Te kiezen in de Studio: Site Settings → Analytics.
+
+| Dienst | Cookies | Wat gebeurt er |
+|---|---|---|
+| Umami | Nee | Script in de `<head>`, telt alleen op het echte domein. Met de deellink staan de cijfers op het tabblad *Analytics* |
+| Plausible | Nee | Script in de `<head>` |
+| Google Analytics, optioneel met Google Ads | Ja | Cookiebanner en *Cookie Preferences* in de footer. Google laadt pas na toestemming en alleen op het echte domein |
 
 ## Deploy
 

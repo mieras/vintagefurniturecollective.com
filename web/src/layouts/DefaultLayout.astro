@@ -8,9 +8,10 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { stegaClean } from "@sanity/client/stega";
 import VisualEditing from "../utils/VisualEditing";
-// import CookieConsent from "../components/CookieConsent.astro";
+import CookieConsent from "../components/CookieConsent.astro";
 
 import type { Image } from "@sanity/types";
+import { getAnalytics, type Analytics } from "../lib/analytics";
 import { pageTitle } from "../lib/seo";
 import { getSiteSettings, type Seo } from "../utils/sanity";
 
@@ -28,9 +29,12 @@ interface Props {
 }
 // Volgorde: SEO-tabblad van het document, dan de pagina zelf, dan de site-instellingen.
 const { title, description, image, seo, noindex } = stegaClean(Astro.props);
-const { analytics } = headSettings;
-// Umami telt alleen op het echte domein: staging en deploy previews laden het script, maar sturen niets.
+// Niet meten in dev en in de Visual Editor; dan is er ook geen cookiebanner.
 const siteHost = Astro.site!.hostname.replace(/^www\./, "");
+const { googleId, googleAdsId, cookieless }: Analytics =
+  import.meta.env.DEV || Astro.locals.visualEditing
+    ? {}
+    : getAnalytics(headSettings.analytics, siteHost);
 ---
 
 <html lang="en" dir="ltr">
@@ -49,27 +53,11 @@ const siteHost = Astro.site!.hostname.replace(/^www\./, "");
     <SiteSchema settings={headSettings} />
     <!-- favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- <link rel="stylesheet" href="css/iframemanager.css" /> -->
-    <!-- <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.css"
-    /> -->
     <link rel="sitemap" href="/sitemap.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     {
-      // Zonder cookies, dus zonder toestemming (_standards/CONSENT.md §2). Niet in dev en niet in de Studio.
-      !import.meta.env.DEV &&
-        !Astro.locals.visualEditing &&
-        analytics?.dienst === "umami" &&
-        analytics.umamiId && (
-          <script
-            is:inline
-            defer
-            src={analytics.umamiScript || "https://cloud.umami.is/script.js"}
-            data-website-id={analytics.umamiId}
-            data-domains={`${siteHost},www.${siteHost}`}
-          />
-        )
+      // Zonder cookies, dus zonder toestemming (_standards/CONSENT.md §2)
+      cookieless && <script is:inline defer src={cookieless.src} {...cookieless.attrs} />
     }
   </head>
   <body>
@@ -82,18 +70,14 @@ const siteHost = Astro.site!.hostname.replace(/^www\./, "");
       <slot />
     </main>
 
-    <Footer settings={siteSettings} />
+    <Footer cookiePreferences={!!googleId} />
+    {googleId && <CookieConsent config={{ googleId, googleAdsId, siteHost }} />}
     {Astro.locals.visualEditing && <VisualEditing client:only="react" />}
     <!-- 
-    <CookieConsent />
     <script src="https://www.youtube.com/iframe_api" defer></script>
     <script
       defer
       src="https://cdn.jsdelivr.net/gh/orestbida/iframemanager@1.2.5/dist/iframemanager.js"
-    ></script>
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.umd.js"
     ></script>
 
     <script src="../lib/embedPlayerManager.js"></script> -->
