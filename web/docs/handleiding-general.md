@@ -22,7 +22,7 @@
 
 ## Uploading and cropping images
 
-- **Uploading:** drag an image into the field, or click **Upload**. Use large, sharp images (preferably 2500 px wide or more). The site makes the smaller versions itself.
+- **Uploading:** drag an image into the field, or click **Upload**. Use large, sharp images (preferably 2500 px wide or more). The site makes the smaller versions itself. Above 5 MB you get a warning; above 20 MB you can't publish until you use a smaller file.
 - **Cropping:** click the crop icon on an image and put the circle (the *hotspot*) on the most important part. The site crops the image around that point on every screen size.
 - **Using the same image again:** choose **Select** instead of uploading. You then pick from the images that are already in the Studio.
 

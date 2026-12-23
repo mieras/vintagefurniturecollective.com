@@ -8,6 +8,7 @@
 | **Bedrijf** | MIERAS |
 | **Live** | https://vintagefurniturecollective.com |
 | **Netlify** | team All This (wordt van MIERAS), site `vintagefurniturecol` (base directory `web`) |
+| **CMS** | Sanity-project `nl7tgkbc`, dataset `production`, Studio op `/admin` |
 | **Repo** | [github.com/mieras/vintagefurniturecollective.com](https://github.com/mieras/vintagefurniturecollective.com) (openbaar) |
 
 ## Structuur

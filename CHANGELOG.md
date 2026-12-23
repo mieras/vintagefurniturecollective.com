@@ -15,6 +15,7 @@ Eerdere wijzigingen (vóór oktober 2026) staan alleen in de git-geschiedenis.
 - SEO-tabblad op pagina's en companies: titel, beschrijving, deelafbeelding en verbergen voor zoekmachines.
 - Tabblad *Analytics* in de Studio en Umami op de site, zonder cookies. Staat uit tot het website-ID in Site Settings staat; telt alleen op het echte domein.
 - Site Settings → Analytics: naast Umami ook Plausible en Google Analytics, met optioneel Google Ads. Alleen Google zet de cookiebanner aan; Ads is apart te weigeren.
+- Studio: waarschuwing bij beelden boven 5 MB; boven 20 MB kun je niet publiceren.
 - Tabblad *Manual* in de Studio: handleiding voor de redactie, in het Engels.
 - `web/scripts/sanity/site-settings-2026-12.ts`: zet de oude instellingen over naar de nieuwe velden.
 

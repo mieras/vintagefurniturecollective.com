@@ -21,7 +21,7 @@ Lees eerst `README.md` voor context en `CHANGELOG.md` voor recente wijzigingen.
 ## Conventies
 - Moderne CSS: custom properties, OKLCH-kleuren, logical properties, container queries waar zinvol.
 - Toegankelijkheid: WCAG 2.2 AA. Semantische HTML, focus-states, `prefers-reduced-motion` respecteren.
-- AVG: geen tracking of third-party embeds zonder consent.
+- AVG en consent volgens `~/Code/_standards/CONSENT.md`: statistiek via de site-instellingen, banner alleen bij Google Analytics, embeds pas na een klik.
 - Sanity: site-instellingen, SEO-velden en Visual Editing volgens `~/Code/_standards/SANITY.md`.
 - SEO en AI readiness (meta, JSON-LD, sitemap, robots, `llms.txt`) volgens `~/Code/_standards/SEO.md`.
 
@@ -35,5 +35,5 @@ Lees eerst `README.md` voor context en `CHANGELOG.md` voor recente wijzigingen.
 - Visual Editing volgens `~/Code/_standards/SANITY.md` §3: haal content altijd op via `loadQuery()` in `web/src/utils/sanity.ts`. Gebruik `stegaClean()` voor waarden in de `<head>`, in URL's en in vergelijkingen.
 - Zet nieuwe routes ook in `web/src/lib/sanity/resolve.ts`, in de sitemap-query (`getSitemapEntries` in `web/src/utils/sanity.ts`), in `web/src/pages/llms.txt.ts` en in `RESERVED_SLUGS` in `web/schema/documents/page.ts`.
 - Handleiding in de Studio: `web/docs/handleiding.md` (deze site) en `web/docs/handleiding-general.md` (Engelse versie van `algemeen.md` uit `_standards`, zelf bijwerken). Verander je het contentmodel, werk dan de handleiding bij. Een commit met alleen `*.md` start geen build: de tekst gaat mee met de volgende deploy.
-- `handleiding.tsx` en `statistiek.tsx` komen uit `_standards` (`add-handleiding.sh`, `add-statistiek.sh`): hier niet aanpassen.
+- `handleiding.tsx`, `statistiek.tsx` en `sanity-bestandsgrootte.ts` komen uit `_standards` (`add-handleiding.sh`, `add-statistiek.sh`, `IMAGES.md` §4): hier niet aanpassen.
 - Statistiek (`web/src/lib/analytics.ts`, `consent.ts`): Umami, Plausible of Google Analytics met optioneel Google Ads, gekozen in Site Settings. Gelijk met Narwal. Alleen Google zet de cookiebanner aan. Komt er een embed (video, kaart), regel dan eerst toestemming volgens `~/Code/_standards/CONSENT.md`.
