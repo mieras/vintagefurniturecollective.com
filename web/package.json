@@ -42,7 +42,7 @@
     "sanity": "^6.28.2",
     "sanity-plugin-link-field": "^3.0.0",
     "styled-components": "^6.7.0",
-    "swiper": "^11.2.10",
+    "swiper": "^14.5.0",
     "tailwindcss": "^4.2.2",
     "typescript": "^5.9.3",
     "utopia-core-scss": "^1.3.1",
