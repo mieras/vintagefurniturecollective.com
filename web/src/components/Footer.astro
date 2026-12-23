@@ -19,22 +19,26 @@ import SectionBrands from "./SectionBrands.astro";
         {siteSettings.title}
       </h5>
       <p class="">
-        {siteSettings.description}
+        {siteSettings.footer.text}
       </p>
       <ul class="info mt-[var(--space-xs)]">
         <li class="p-0 m-0">
-          {siteSettings.address}
+          {siteSettings.organisation.street}
           <a
             href={`https://www.google.com/maps/place/${encodeURIComponent(
-              stegaClean(siteSettings.address)
+              stegaClean(siteSettings.organisation.street ?? "")
             )}`}
             target="_blank">(Directions)</a
           >
         </li>
 
-        <li class="p-0 m-0 text-[length:var(--fs--2)]">
-          Visits are by appointment only.
-        </li>
+        {
+          siteSettings.footer.note && (
+            <li class="p-0 m-0 text-[length:var(--fs--2)]">
+              {siteSettings.footer.note}
+            </li>
+          )
+        }
       </ul>
     </div>
     {

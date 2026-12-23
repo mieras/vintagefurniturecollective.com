@@ -9,6 +9,7 @@ export const companyType = defineType({
   groups: [
     {name: 'details', title: 'Details'},
     {name: 'links', title: 'Links'},
+    {name: 'seo', title: 'SEO'},
   ],
   fields: [
     defineField({
@@ -72,6 +73,7 @@ export const companyType = defineType({
       type: 'url',
       group: 'links',
     }),
+    defineField({name: 'seo', title: 'SEO', type: 'seo', group: 'seo'}),
   ],
   preview: {
     select: {

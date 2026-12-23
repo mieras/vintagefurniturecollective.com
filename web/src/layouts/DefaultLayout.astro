@@ -10,14 +10,24 @@ import { stegaClean } from "@sanity/client/stega";
 import VisualEditing from "../utils/VisualEditing";
 // import CookieConsent from "../components/CookieConsent.astro";
 
-import { getSiteSettings } from "../utils/sanity";
+import type { Image } from "@sanity/types";
+import { pageTitle } from "../lib/seo";
+import { getSiteSettings, type Seo } from "../utils/sanity";
 
 const siteSettings = await getSiteSettings();
 // In de <head> geen stega-tekens (die zijn alleen voor de overlays in de Studio)
 const headSettings = stegaClean(siteSettings);
-// <DefaultLayout title="..." description="..." image={...} noindex />; leeg = site-instellingen
-const { title, description, image, noindex } = stegaClean(Astro.props);
-const layoutTitle = title || headSettings.defaultPageTitle;
+interface Props {
+  /** Titel van de pagina; leeg op de homepage */
+  title?: string;
+  /** Terugval als het SEO-tabblad leeg is */
+  description?: string;
+  image?: Image;
+  seo?: Seo;
+  noindex?: boolean;
+}
+// Volgorde: SEO-tabblad van het document, dan de pagina zelf, dan de site-instellingen.
+const { title, description, image, seo, noindex } = stegaClean(Astro.props);
 ---
 
 <html lang="en" dir="ltr">
@@ -28,10 +38,10 @@ const layoutTitle = title || headSettings.defaultPageTitle;
 
     <SiteMeta
       settings={headSettings}
-      pageTitle={layoutTitle}
-      description={description}
-      image={image}
-      noindex={noindex}
+      pageTitle={pageTitle(headSettings, title, seo?.title)}
+      description={seo?.description || description}
+      image={seo?.image?.asset ? seo.image : image}
+      noindex={noindex || seo?.noindex || headSettings.noindex}
     />
     <SiteSchema settings={headSettings} />
     <!-- favicon -->
@@ -41,7 +51,7 @@ const layoutTitle = title || headSettings.defaultPageTitle;
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.css"
     /> -->
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
   </head>
   <body>

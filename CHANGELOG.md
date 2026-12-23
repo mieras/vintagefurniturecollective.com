@@ -11,10 +11,16 @@ Eerdere wijzigingen (vóór oktober 2026) staan alleen in de git-geschiedenis.
 
 ### Toegevoegd
 - `/robots.txt` en `/llms.txt` (samenvatting, pagina's en veelgestelde vragen uit Sanity) volgens `_standards/SEO.md`.
+- Site Settings met tabbladen General, Footer, Analytics, SEO en AI. Nieuw te bewerken: bedrijfsgegevens, footertekst, titelpatroon, inleiding voor AI-assistenten en of AI-modellen op de inhoud mogen trainen.
+- SEO-tabblad op pagina's en companies: titel, beschrijving, deelafbeelding en verbergen voor zoekmachines.
+- `web/scripts/sanity/site-settings-2026-12.ts`: zet de oude instellingen over naar de nieuwe velden.
 
 ### Gewijzigd
 - De Studio is onderdeel van de site op `/admin` (was los, op vfc.sanity.studio). Nieuwe indeling: Companies, Pages, Events, FAQ, Brands, Ticker en Site Settings. Site Settings en de homepage kun je niet per ongeluk verwijderen of dupliceren.
 - Een pagina kan geen adres meer krijgen dat de site zelf gebruikt (`admin`, `api`, `company`, `404`).
+- `/sitemap.xml` komt direct uit Sanity in plaats van uit de build; de oude sitemap-adressen verwijzen door.
+- Gestructureerde data (JSON-LD) heeft nu ook een beschrijving, afbeelding en een `WebSite`-blok.
+- Oude velden in Site Settings staan alleen-lezen onder *Old fields*, tot de nieuwe versie live staat.
 
 ### Opgelost
 - Company-pagina's wezen met hun canonical naar de homepage, waardoor zoekmachines ze als kopie zagen. Elke pagina heeft nu een eigen canonical, beschrijving, deeltitel en deelafbeelding.
@@ -25,6 +31,7 @@ Eerdere wijzigingen (vóór oktober 2026) staan alleen in de git-geschiedenis.
 - `@operationnation/sanity-plugin-schema-markup` (werkt niet met Sanity 6): vervangen door een eigen type met dezelfde velden.
 
 ### Onderhoud
+- `@astrojs/sitemap` verwijderd.
 - Astro 6 → 7, Sanity 5 (site) en 3 (Studio) → 6, React 19.3, Node 22.23.
 
 ## [2026-12-22]

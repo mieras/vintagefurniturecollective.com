@@ -33,4 +33,4 @@ Lees eerst `README.md` voor context en `CHANGELOG.md` voor recente wijzigingen.
 - `overrides` in `package.json`: `@astrojs/language-server` op 2.16, want met 2.17 loopt `astro check` vast.
 - Openbare repo: geen persoonsgegevens, prijzen of klantafspraken in code, docs of PR's. `main` en `staging` zijn beschermd: wijzigingen alleen via een PR.
 - Visual Editing volgens `~/Code/_standards/SANITY.md` §3: haal content altijd op via `loadQuery()` in `web/src/utils/sanity.ts`. Gebruik `stegaClean()` voor waarden in de `<head>`, in URL's en in vergelijkingen.
-- Zet nieuwe routes ook in `web/src/lib/sanity/resolve.ts`, in de sitemap-query in `web/astro.config.mjs` en in `RESERVED_SLUGS` in `web/schema/documents/page.ts`.
+- Zet nieuwe routes ook in `web/src/lib/sanity/resolve.ts`, in de sitemap-query (`getSitemapEntries` in `web/src/utils/sanity.ts`), in `web/src/pages/llms.txt.ts` en in `RESERVED_SLUGS` in `web/schema/documents/page.ts`.

@@ -11,15 +11,21 @@ export const pageType = defineType({
   title: 'Pages',
   type: 'document',
   icon: DocumentIcon,
+  groups: [
+    {name: 'content', title: 'Content', default: true},
+    {name: 'seo', title: 'SEO'},
+  ],
   fields: [
     defineField({
       name: 'title',
+      group: 'content',
       title: 'Title',
       type: 'string',
       validation: (rule) => rule.required().error('A title is required'),
     }),
     defineField({
       name: 'slug',
+      group: 'content',
       title: 'Slug',
       type: 'slug',
       options: {
@@ -38,6 +44,7 @@ export const pageType = defineType({
     }),
     defineField({
       name: 'pageType',
+      group: 'content',
       title: 'Page Type',
       type: 'string',
       options: {
@@ -52,6 +59,7 @@ export const pageType = defineType({
     }),
     defineField({
       name: 'hero',
+      group: 'content',
       title: 'Hero',
       type: 'object',
       fields: [
@@ -102,11 +110,13 @@ export const pageType = defineType({
     }),
     defineField({
       name: 'richContent',
+      group: 'content',
       title: 'Rich Content Block',
       type: 'array',
       of: [{type: 'block'}],
       hidden: ({parent}) => parent?.pageType === 'homepage',
     }),
+    defineField({name: 'seo', title: 'SEO', type: 'seo', group: 'seo'}),
   ],
   preview: {
     select: {

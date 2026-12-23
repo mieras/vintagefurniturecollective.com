@@ -1,64 +1,17 @@
 ---
+import { businessJsonLd, websiteJsonLd } from "../lib/seo";
+import { urlFor } from "../utils/image";
+import type { SiteSettings } from "../utils/sanity";
+
+interface Props {
+  settings: SiteSettings;
+}
 // Zonder stega-tekens, zie DefaultLayout
-const { settings: siteSettings } = Astro.props;
-const schemaInput: any = siteSettings.schemaMarkup[0] || {};
-const address = schemaInput.address || {};
-const geo = schemaInput.geo || {};
-
-// Velden die niet horen in schema.org structured data
-const excludedKeys = ["_key", "_type", "type"];
-
-// Algemene functie om velden te filteren
-const cleanObject = (obj: Record<string, any>) =>
-  Object.fromEntries(
-    Object.entries(obj).filter(
-      ([key, value]) => !excludedKeys.includes(key) && value
-    ) // verwijder lege waarden en type
-  );
-
-// Schoon adres + country fix + verwijder "type"
-const cleanedAddress = Object.fromEntries(
-  Object.entries(address)
-    .filter(([key, value]) => value && key !== "type") // ✅ filter "type" eruit
-    .map(([key, value]) => [
-      key,
-      key === "addressCountry" && value === "Netherlands" ? "NL" : value, // fix landcode
-    ])
-);
-
-// Schoon geo alleen als lat/lng bestaan
-const cleanedGeo =
-  geo.latitude && geo.longitude
-    ? {
-        "@type": "GeoCoordinates",
-        latitude: geo.latitude,
-        longitude: geo.longitude,
-      }
-    : undefined;
-
-// Formatteer telefoonnummer naar +31
-const formattedTelephone = schemaInput.telephone?.startsWith("0")
-  ? `+31${schemaInput.telephone.substring(1)}`
-  : schemaInput.telephone;
-
-// Eindresultaat schema markup
-const schemaMarkup = {
-  "@context": "https://schema.org",
-  "@type": schemaInput.type || "LocalBusiness", // Fallback type
-  name: schemaInput.name || siteSettings.title,
-  url: schemaInput.url || siteSettings.websiteUrl,
-  telephone: formattedTelephone,
-  hasMap: schemaInput.hasMap, // enkel als dit ingevuld is
-  address: {
-    "@type": "PostalAddress",
-    ...cleanedAddress,
-  },
-  ...(cleanedGeo && { geo: cleanedGeo }), // enkel toevoegen als lat/lng bestaat
-};
+const { settings } = Astro.props;
+const image = settings.shareImage?.asset && urlFor(settings.shareImage).url();
+const data = [businessJsonLd(settings, Astro.site!, image || undefined), websiteJsonLd(settings, Astro.site!)];
+// "<" ontsnappen, zodat tekst uit Sanity het script niet kan afsluiten
+const json = data.map((item) => JSON.stringify(item).replace(/</g, "\\u003c"));
 ---
 
-<script
-  is:inline
-  type="application/ld+json"
-  set:html={JSON.stringify(schemaMarkup)}
-/>
+{json.map((item) => <script is:inline type="application/ld+json" set:html={item} />)}

@@ -1,5 +1,12 @@
-import {defineField, defineType} from 'sanity'
+// Site-instellingen volgens _standards/SANITY.md §1. Geen menu: de site heeft drie pagina's.
+import {defineArrayMember, defineField, defineType} from 'sanity'
 import {CogIcon} from '@sanity/icons/Cog'
+
+const COORDINATE = /^-?\d{1,3}\.\d+$/
+
+// Vervangen door de velden hierboven, maar de vorige versie van de site leest ze nog.
+// Weghalen mag pas als die niet meer live staat en de data is opgeruimd (SANITY.md §5).
+const old = (reason: string) => ({group: 'old', readOnly: true, deprecated: {reason}})
 
 export const siteSettingsType = defineType({
   name: 'siteSettings',
@@ -7,236 +14,260 @@ export const siteSettingsType = defineType({
   type: 'document',
   icon: CogIcon,
   groups: [
-    {name: 'website', title: 'Website'},
+    {name: 'general', title: 'General', default: true},
+    {name: 'footer', title: 'Footer'},
     {name: 'analytics', title: 'Analytics'},
-    {name: 'seo', title: 'SEO & HTML Schema Options'},
-    {name: 'social', title: 'Social'},
-    {name: 'contact', title: 'Contact'},
+    {name: 'seo', title: 'SEO'},
+    {name: 'ai', title: 'AI'},
+    {name: 'old', title: 'Old fields'},
   ],
   fields: [
-    // Website Group
+    // General
     defineField({
       name: 'title',
+      title: 'Name',
       type: 'string',
-      title: 'Title',
-      group: 'website',
+      description: 'Shown in the header, on the homepage, in the footer and in search engines.',
+      group: 'general',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'tagline',
       type: 'string',
-      title: 'Tagline',
-      group: 'website',
+      description: 'Shown below the name on the homepage.',
+      group: 'general',
     }),
     defineField({
       name: 'description',
       type: 'text',
-      title: 'Description',
       rows: 3,
-      description: 'A short description of your website',
-      group: 'website',
+      description: 'What the collective is, in one or two sentences. Shown in the footer.',
+      group: 'general',
     }),
-
+    defineField({name: 'favicon', type: 'image', group: 'general'}),
     defineField({
-      name: 'favicon',
-      type: 'image',
-      title: 'Favicon',
-      group: 'website',
-    }),
-    defineField({
-      name: 'language',
-      type: 'string',
-      title: 'Language',
-      group: 'website',
-      options: {
-        list: [
-          {title: 'English', value: 'en-EN'},
-          {title: 'Dutch', value: 'nl-NL'},
-          // Add more languages as needed
-        ],
-      },
-    }),
-
-    defineField({
-      name: 'timezone',
-      type: 'string',
-      title: 'Timezone',
-      group: 'website',
-      options: {
-        list: [
-          {title: 'UTC', value: 'UTC'},
-          {title: 'Europe/Amsterdam', value: 'Europe/Amsterdam'},
-          {title: 'America/New York', value: 'America/New_York'},
-          {title: 'America/Chicago', value: 'America/Chicago'},
-          {title: 'America/Denver', value: 'America/Denver'},
-          {title: 'America/Los Angeles', value: 'America/Los_Angeles'},
-          {title: 'America/Sao Paulo', value: 'America/Sao_Paulo'},
-          {
-            title: 'America/Argentina/Buenos Aires',
-            value: 'America/Argentina/Buenos_Aires',
+      name: 'organisation',
+      type: 'object',
+      description:
+        'The street is shown in the header and footer. Everything is passed on to search engines, so keep it the same as on Google. Empty fields are left out.',
+      group: 'general',
+      fields: [
+        defineField({
+          name: 'businessType',
+          title: 'Type of business',
+          type: 'string',
+          initialValue: 'FurnitureStore',
+          options: {
+            layout: 'radio',
+            list: [
+              {title: 'Furniture store', value: 'FurnitureStore'},
+              {title: 'Other local business', value: 'LocalBusiness'},
+            ],
           },
-          {title: 'Europe/London', value: 'Europe/London'},
-          {title: 'Europe/Berlin', value: 'Europe/Berlin'},
-          {title: 'Europe/Paris', value: 'Europe/Paris'},
-          {title: 'Europe/Moscow', value: 'Europe/Moscow'},
-          {title: 'Asia/Tokyo', value: 'Asia/Tokyo'},
-          {title: 'Asia/Shanghai', value: 'Asia/Shanghai'},
-          {title: 'Asia/Dubai', value: 'Asia/Dubai'},
-          {title: 'Asia/Singapore', value: 'Asia/Singapore'},
-          {title: 'Asia/Kolkata', value: 'Asia/Kolkata'},
-          {title: 'Australia/Sydney', value: 'Australia/Sydney'},
-          {title: 'Australia/Melbourne', value: 'Australia/Melbourne'},
-          {title: 'Pacific/Auckland', value: 'Pacific/Auckland'},
-          {title: 'Pacific/Honolulu', value: 'Pacific/Honolulu'},
-          {title: 'Africa/Johannesburg', value: 'Africa/Johannesburg'},
-          {title: 'Africa/Lagos', value: 'Africa/Lagos'},
-        ],
-      },
-    }),
-
-    defineField({
-      name: 'metaTags',
-      type: 'array',
-      title: 'Meta Tags',
-      group: 'website',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            {name: 'name', type: 'string', title: 'Name'},
-            {name: 'content', type: 'string', title: 'Content'},
-          ],
-        },
+        }),
+        defineField({name: 'street', title: 'Street and number', type: 'string'}),
+        defineField({name: 'postalCode', title: 'Postal code', type: 'string'}),
+        defineField({name: 'city', type: 'string'}),
+        defineField({name: 'region', title: 'Province', type: 'string'}),
+        defineField({
+          name: 'country',
+          title: 'Country code',
+          type: 'string',
+          description: 'Two letters, for example NL.',
+          validation: (rule) => rule.length(2).uppercase(),
+        }),
+        defineField({name: 'mapUrl', title: 'Google Maps link', type: 'url'}),
+        defineField({
+          name: 'latitude',
+          type: 'string',
+          validation: (rule) => rule.regex(COORDINATE, {name: 'coordinate'}),
+        }),
+        defineField({
+          name: 'longitude',
+          type: 'string',
+          validation: (rule) => rule.regex(COORDINATE, {name: 'coordinate'}),
+        }),
+        defineField({
+          name: 'phone',
+          type: 'string',
+          description: 'With country code, for example +31612345678. Not shown on the page.',
+        }),
+        defineField({name: 'email', type: 'string', validation: (rule) => rule.email()}),
+        defineField({name: 'kvk', title: 'Chamber of Commerce number (KvK)', type: 'string'}),
+        defineField({name: 'vat', title: 'VAT number', type: 'string'}),
+        defineField({
+          name: 'profiles',
+          title: 'Profiles',
+          type: 'array',
+          of: [defineArrayMember({type: 'url'})],
+          description:
+            'Instagram, LinkedIn and so on of the collective itself, not of one company. For search engines only, not shown on the page.',
+        }),
       ],
     }),
 
-    // Analytics Group
+    // Footer
     defineField({
-      name: 'googleAnalytics',
-      type: 'string',
-      title: 'Google Analytics',
-      description: 'Add your Google Analytics here (UA-12345678-1)',
-      initialValue: 'UA-12345678-1', // Example Google Analytics ID
-      group: 'analytics',
-    }),
-    defineField({
-      name: 'googleTagManager',
-      type: 'string',
-      title: 'Google Tag Manager',
-      description: 'Add your Google Tag Manager ID here (GTM-XXXXXXX)',
-      initialValue: 'GTM-XXXXXXX',
-      group: 'analytics',
-      readOnly: true, // Disable editing
-    }),
-    defineField({
-      name: 'facebookPixel',
-      type: 'string',
-      title: 'Facebook Pixel',
-      initialValue: 'XXXXXXXX',
-      group: 'analytics',
-      readOnly: true, // Disable editing
+      name: 'footer',
+      type: 'object',
+      description:
+        'The name and street come from the General tab. The two other columns come from Companies, the moving names from Brands.',
+      group: 'footer',
+      fields: [
+        defineField({
+          name: 'text',
+          type: 'text',
+          rows: 3,
+          description: 'Empty = the description from the General tab.',
+        }),
+        defineField({
+          name: 'note',
+          title: 'Note below the address',
+          type: 'string',
+          description: 'Empty = no note.',
+        }),
+      ],
     }),
 
-    // SEO & HTML Schema Options Group
-
+    // Analytics (_standards/CONSENT.md §2). Alleen cookieloos: de site heeft geen cookiebanner.
     defineField({
-      name: 'shareImage',
-      type: 'image',
-      title: 'Share Image',
-      group: 'seo',
+      name: 'analytics',
+      type: 'object',
+      description: 'Works without cookies, so the site needs no cookie banner.',
+      group: 'analytics',
+      fields: [
+        defineField({
+          name: 'dienst',
+          title: 'Service',
+          type: 'string',
+          initialValue: 'geen',
+          options: {
+            layout: 'radio',
+            list: [
+              {title: 'None', value: 'geen'},
+              {title: 'Umami (no cookies)', value: 'umami'},
+            ],
+          },
+        }),
+        defineField({
+          name: 'umamiId',
+          title: 'Umami website ID',
+          type: 'string',
+          hidden: ({parent}) => parent?.dienst !== 'umami',
+          validation: (rule) =>
+            rule.custom((id, {parent}) => {
+              if ((parent as {dienst?: string} | undefined)?.dienst !== 'umami') return true
+              return /^[0-9a-f-]{36}$/i.test(id ?? '') || 'Copy the website ID from Umami.'
+            }),
+        }),
+        defineField({
+          name: 'umamiScript',
+          title: 'Umami script',
+          type: 'url',
+          description: 'Empty = Umami Cloud.',
+          hidden: ({parent}) => parent?.dienst !== 'umami',
+        }),
+        defineField({
+          name: 'umamiDeelUrl',
+          title: 'Umami share link',
+          type: 'url',
+          description:
+            'Shows the figures in the Analytics tab of the Studio. Anyone with this link can see them.',
+          hidden: ({parent}) => parent?.dienst !== 'umami',
+          validation: (rule) =>
+            rule.custom((url) => !url || url.includes('/share/') || 'Must contain /share/.'),
+        }),
+      ],
     }),
 
+    // SEO
     defineField({
       name: 'defaultPageTitle',
+      title: 'Homepage title',
       type: 'string',
-      title: 'Default Page Title',
-      description: 'The default title (max 60 characters) of your website',
-      validation: (Rule) => Rule.max(60).warning('SEO-best practice: around 60 characters max'),
-
       group: 'seo',
+      validation: (rule) => rule.max(60).warning('Search engines show about 60 characters'),
+    }),
+    defineField({
+      name: 'titleTemplate',
+      title: 'Title pattern',
+      type: 'string',
+      description: 'For all other pages. %s becomes the title of the page.',
+      group: 'seo',
+      validation: (rule) =>
+        rule.custom((value) => !value || value.includes('%s') || 'Must contain %s.'),
     }),
     defineField({
       name: 'defaultPageDescription',
+      title: 'Default description',
       type: 'text',
-      title: 'Default Page Description',
-      description: 'A short description (max 160 characters) of your website',
-      validation: (Rule) => Rule.max(160).warning('SEO-best practice: around 160 characters max'),
-
-      rows: 2,
+      rows: 3,
+      description: 'For the homepage and pages without a description or intro of their own.',
+      group: 'seo',
+      validation: (rule) => rule.max(160).warning('Search engines show about 155 characters'),
+    }),
+    defineField({
+      name: 'shareImage',
+      title: 'Default share image',
+      type: 'image',
+      description: '1200 × 630 pixels. For pages without an image of their own.',
       group: 'seo',
     }),
     defineField({
-      name: 'websiteUrl',
-      type: 'url',
-      title: 'Website URL',
+      name: 'noindex',
+      title: 'Hide the whole site from search engines',
+      type: 'boolean',
+      initialValue: false,
       group: 'seo',
     }),
+
+    // AI (_standards/SEO.md §5 en §6)
+    defineField({
+      name: 'llmsIntro',
+      title: 'Introduction for AI assistants',
+      type: 'text',
+      rows: 4,
+      description:
+        'Two or three sentences: who, what, for whom, where. Shown at the top of /llms.txt. Empty = the description from the General tab.',
+      group: 'ai',
+    }),
+    defineField({
+      name: 'allowAiTraining',
+      title: 'AI models may use the content for training',
+      type: 'boolean',
+      initialValue: true,
+      description:
+        'Off = training crawlers (GPTBot, ClaudeBot, Google-Extended and others) are asked to stay away. AI search stays allowed. Not set counts as on.',
+      group: 'ai',
+    }),
+
+    // Old fields
+    defineField({name: 'address', type: 'string', ...old('Now under General → Organisation.')}),
     defineField({
       name: 'schemaMarkup',
       type: 'schemaMarkup',
-      title: 'Schema Markup',
-      group: 'seo',
-      description: 'Add your schema markup here.',
+      ...old('Now under General → Organisation.'),
     }),
-
-    // Social Group
     defineField({
       name: 'socialAccounts',
       type: 'array',
-      title: 'Social Accounts',
-      group: 'social',
       of: [
-        {
+        defineArrayMember({
           type: 'object',
           fields: [
-            {name: 'name', type: 'string', title: 'Name'},
-            {name: 'url', type: 'url', title: 'URL'},
+            defineField({name: 'name', type: 'string'}),
+            defineField({name: 'url', type: 'url'}),
           ],
-        },
+        }),
       ],
+      ...old('The site does not use this. Accounts of the collective go under General → Organisation → Profiles.'),
     }),
-
-    // Contact Group
-    defineField({
-      name: 'phone',
-      type: 'string',
-      title: 'Phone',
-      group: 'contact',
-    }),
-    defineField({
-      name: 'email',
-      type: 'email',
-      title: 'Email',
-      group: 'contact',
-    }),
-    defineField({
-      name: 'kvk',
-      type: 'string',
-      title: 'KVK',
-      group: 'contact',
-    }),
-    defineField({
-      name: 'btw',
-      type: 'string',
-      title: 'BTW',
-      group: 'contact',
-    }),
-    defineField({
-      name: 'address',
-      type: 'string',
-      title: 'Address',
-      group: 'contact',
-    }),
-    defineField({
-      name: 'termsAndConditions',
-      type: 'file',
-      title: 'Terms & Conditions',
-      group: 'contact',
-    }),
-    defineField({
-      name: 'privacyPolicy',
-      type: 'file',
-      title: 'Privacy Policy',
-      group: 'contact',
-    }),
+    defineField({name: 'websiteUrl', type: 'url', ...old('Set in the code of the site.')}),
+    defineField({name: 'language', type: 'string', ...old('The site does not use this.')}),
+    defineField({name: 'timezone', type: 'string', ...old('The site does not use this.')}),
+    defineField({name: 'googleAnalytics', type: 'string', ...old('The site does not use this.')}),
+    defineField({name: 'googleTagManager', type: 'string', ...old('The site does not use this.')}),
+    defineField({name: 'facebookPixel', type: 'string', ...old('The site does not use this.')}),
   ],
+  preview: {prepare: () => ({title: 'Site Settings'})},
 })

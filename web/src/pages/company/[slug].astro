@@ -14,7 +14,8 @@ if (!company) {
 ---
 
 <DefaultLayout
-  title={`${company.title} • Vintage Furniture Collective`}
+  title={company.title}
+  seo={company.seo}
   description={toPlainText(company.intro ?? [])}
   image={company.image}
 >
