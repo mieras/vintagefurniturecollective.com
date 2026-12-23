@@ -28,6 +28,9 @@ interface Props {
 }
 // Volgorde: SEO-tabblad van het document, dan de pagina zelf, dan de site-instellingen.
 const { title, description, image, seo, noindex } = stegaClean(Astro.props);
+const { analytics } = headSettings;
+// Umami telt alleen op het echte domein: staging en deploy previews laden het script, maar sturen niets.
+const siteHost = Astro.site!.hostname.replace(/^www\./, "");
 ---
 
 <html lang="en" dir="ltr">
@@ -53,6 +56,21 @@ const { title, description, image, seo, noindex } = stegaClean(Astro.props);
     /> -->
     <link rel="sitemap" href="/sitemap.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    {
+      // Zonder cookies, dus zonder toestemming (_standards/CONSENT.md §2). Niet in dev en niet in de Studio.
+      !import.meta.env.DEV &&
+        !Astro.locals.visualEditing &&
+        analytics?.dienst === "umami" &&
+        analytics.umamiId && (
+          <script
+            is:inline
+            defer
+            src={analytics.umamiScript || "https://cloud.umami.is/script.js"}
+            data-website-id={analytics.umamiId}
+            data-domains={`${siteHost},www.${siteHost}`}
+          />
+        )
+    }
   </head>
   <body>
     <Header />

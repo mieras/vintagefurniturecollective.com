@@ -53,6 +53,7 @@ export default defineConfig({
         "@sanity/icons/Document",
         "@sanity/icons/HelpCircle",
         "@sanity/icons/Search",
+        "marked",
         "@sanity/icons/Tag",
         "@sanity/icons/User",
         "@sanity/visual-editing/react",

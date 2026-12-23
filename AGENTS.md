@@ -34,3 +34,6 @@ Lees eerst `README.md` voor context en `CHANGELOG.md` voor recente wijzigingen.
 - Openbare repo: geen persoonsgegevens, prijzen of klantafspraken in code, docs of PR's. `main` en `staging` zijn beschermd: wijzigingen alleen via een PR.
 - Visual Editing volgens `~/Code/_standards/SANITY.md` §3: haal content altijd op via `loadQuery()` in `web/src/utils/sanity.ts`. Gebruik `stegaClean()` voor waarden in de `<head>`, in URL's en in vergelijkingen.
 - Zet nieuwe routes ook in `web/src/lib/sanity/resolve.ts`, in de sitemap-query (`getSitemapEntries` in `web/src/utils/sanity.ts`), in `web/src/pages/llms.txt.ts` en in `RESERVED_SLUGS` in `web/schema/documents/page.ts`.
+- Handleiding in de Studio: `web/docs/handleiding.md` (deze site) en `web/docs/handleiding-general.md` (Engelse versie van `algemeen.md` uit `_standards`, zelf bijwerken). Verander je het contentmodel, werk dan de handleiding bij. Een commit met alleen `*.md` start geen build: de tekst gaat mee met de volgende deploy.
+- `handleiding.tsx` en `statistiek.tsx` komen uit `_standards` (`add-handleiding.sh`, `add-statistiek.sh`): hier niet aanpassen.
+- Statistiek is alleen cookieloos (Umami). Een dienst of embed die cookies plaatst, vraagt eerst een cookiebanner volgens `~/Code/_standards/CONSENT.md`.

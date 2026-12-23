@@ -17,6 +17,7 @@ web/                    Astro 7 (SSR op Netlify)
 web/sanity.config.ts    Sanity Studio 6, onderdeel van de site op /admin
 web/schema/             contentmodel (documents, objects, singletons)
 web/src/lib/sanity/     indeling van de Studio en koppeling met de routes
+web/docs/               handleiding voor de redactie (tabblad Manual in de Studio)
 web/scripts/sanity/     eenmalige scripts voor de dataset (proefdraaien is standaard)
 ```
 
@@ -41,6 +42,10 @@ De Studio (https://vintagefurniturecollective.com/admin, tabblad *Visual Editor*
 Inloggen op `/admin` werkt alleen op adressen die in Sanity bij de CORS-origins staan, met *Allow credentials*: `http://localhost:4321`, `https://*--vintagefurniturecol.netlify.app` en het eigen domein.
 
 De oude losse Studio op https://vfc.sanity.studio blijft bereikbaar tot `/admin` live en getest is. De broncode daarvan staat in de git-geschiedenis (`studio/`).
+
+## Statistiek
+
+Umami, zonder cookies en dus zonder cookiebanner. Aanzetten in de Studio: Site Settings → Analytics, met het website-ID uit Umami. De cijfers staan in de Studio op het tabblad *Analytics* zodra daar ook de deellink is ingevuld. Telt alleen op het echte domein, niet op staging of in previews.
 
 ## Deploy
 
