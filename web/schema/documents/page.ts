@@ -72,14 +72,25 @@ export const pageType = defineType({
               name: 'image',
               title: 'Image',
               type: 'image',
+              description: 'Large image at the top. Put the hotspot on what must stay visible.',
               options: {
                 hotspot: true,
               },
+              fields: [
+                defineField({
+                  name: 'alt',
+                  title: 'Alternative text',
+                  type: 'string',
+                  description: 'What is in the image, for people who can’t see it.',
+                  hidden: ({document}) => document?.pageType === 'homepage',
+                }),
+              ],
             }),
             defineField({
               name: 'video',
               title: 'Video URL',
               type: 'url',
+              hidden: ({document}) => document?.pageType !== 'homepage',
             }),
           ],
         }),
@@ -87,6 +98,8 @@ export const pageType = defineType({
           name: 'intro',
           title: 'Intro',
           type: 'array',
+          // Alleen de homepage toont dit; andere pagina's gebruiken Rich Content
+          hidden: ({document}) => document?.pageType !== 'homepage',
           of: [
             defineArrayMember({
               type: 'block',
@@ -111,7 +124,8 @@ export const pageType = defineType({
     defineField({
       name: 'richContent',
       group: 'content',
-      title: 'Rich Content Block',
+      title: 'Text',
+      description: 'The text below the image.',
       type: 'array',
       of: [{type: 'block'}],
       hidden: ({parent}) => parent?.pageType === 'homepage',

@@ -34,6 +34,7 @@ const { cookiePreferences } = Astro.props;
             href={`https://www.google.com/maps/place/${encodeURIComponent(
               stegaClean(siteSettings.organisation.street ?? "")
             )}`}
+            data-click="Google Maps"
             target="_blank">(Directions)</a
           >
         </li>

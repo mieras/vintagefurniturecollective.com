@@ -199,7 +199,8 @@ export interface Page {
   _createdAt: string;
   title: string;
   slug: Slug;
-  richContent: PortableTextBlock[];
+  hero?: { media?: { image?: Image & { alt?: string } } };
+  richContent?: PortableTextBlock[];
   seo?: Seo;
 }
 
@@ -211,10 +212,12 @@ export async function getPage(slug: string): Promise<Page> {
   );
 }
 
-// Fetch all pages that are not of type "homepage"
-export async function getPages(): Promise<Page[]> {
+// Pagina's voor de links in de header. Verborgen voor zoekmachines = ook niet in de header.
+export async function getPages(): Promise<{ title: string; slug: string }[]> {
   return await loadQuery(
-    groq`*[_type == "page" && pageType != "homepage"]`
+    groq`*[_type == "page" && pageType != "homepage" && defined(slug.current) && seo.noindex != true] | order(title asc){
+      title, "slug": slug.current
+    }`
   );
 }
 

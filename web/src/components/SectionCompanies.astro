@@ -5,23 +5,32 @@ import CardCompany from "../components/CardCompany.astro";
 const companies = await getCompanies();
 ---
 
-<!-- <h2 class="my-4 mt-12 font-medium text-gray-500 text-sm">Companies</h2> --><!-- <div class="grid md:grid-cols-2 gap-8 md:gap-6 companies__wrapper horizontal"> -->
-<div class="wrapper">
-  <div
-    class="horizontal md:w-[200%] md:flex md:flex-nowrap md:items-center md:h-screen bg-[#111]"
-  >
-    {
-      companies.length ? (
-        companies.map((post) => <CardCompany post={post} />)
-      ) : (
-        <p>No companies found</p>
-      )
-    }
-  </div>
-</div>
+<section class="companies" aria-label="Companies">
+  {
+    companies.length ? (
+      companies.map((post) => <CardCompany post={post} />)
+    ) : (
+      <p>No companies found</p>
+    )
+  }
+</section>
 
 <style>
-  .wrapper {
-    overflow: hidden;
+  .companies {
+    display: grid;
+    gap: var(--space-2xl) var(--default-gap);
+    padding: var(--space-2xl) var(--default-gap);
+    background: #111;
+  }
+
+  /* Naast elkaar. De kaarten delen vier rijen (beeld, naam, tekst, knoppen), zodat alles op gelijke
+     hoogte staat, ook als de ene naam langer is dan de andere. */
+  @media (min-width: 768px) {
+    .companies {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(4, auto);
+      row-gap: 0;
+      padding-block: var(--space-3xl);
+    }
   }
 </style>

@@ -47,14 +47,14 @@ if (!company) {
       <div class="card__footer mt-6 flex flex-row gap-2">
         {
           company.instagram && (
-            <a href={company.instagram} class="button ">
+            <a href={company.instagram} data-click={`Instagram: ${company.title}`} class="button ">
               Instagram
             </a>
           )
         }
         {
           company.mail && (
-            <a href={`mailto:${company.mail}`} class="button">
+            <a href={`mailto:${company.mail}`} data-click={`Email: ${company.title}`} class="button">
               Email
             </a>
           )
