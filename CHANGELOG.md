@@ -16,10 +16,13 @@ Eerdere wijzigingen (vóór oktober 2026) staan alleen in de git-geschiedenis.
 - Tabblad *Analytics* in de Studio en Umami op de site, zonder cookies. Staat uit tot het website-ID in Site Settings staat; telt alleen op het echte domein.
 - Site Settings → Analytics: naast Umami ook Plausible en Google Analytics, met optioneel Google Ads. Alleen Google zet de cookiebanner aan; Ads is apart te weigeren.
 - Studio: waarschuwing bij beelden boven 5 MB; boven 20 MB kun je niet publiceren.
+- Kliks op links tellen mee in de statistiek: waarop, waar op de pagina en waar naartoe. Zonder cookies en zonder e-mailadressen.
+- Tekstpagina's uit *Pages* (bv. `/rent`) met een groot beeld boven de tekst. Ze waren onleesbaar: zwarte tekst op de zwarte footer. De header linkt ernaartoe.
 - Tabblad *Manual* in de Studio: handleiding voor de redactie, in het Engels.
 - `web/scripts/sanity/site-settings-2026-12.ts`: zet de oude instellingen over naar de nieuwe velden.
 
 ### Gewijzigd
+- Homepage: de twee companies staan naast elkaar, op mobiel onder elkaar. De horizontale scroll is weg.
 - De Studio is onderdeel van de site op `/admin` (was los, op vfc.sanity.studio). Nieuwe indeling: Companies, Pages, Events, FAQ, Brands, Ticker en Site Settings. Site Settings en de homepage kun je niet per ongeluk verwijderen of dupliceren.
 - Een pagina kan geen adres meer krijgen dat de site zelf gebruikt (`admin`, `api`, `company`, `404`).
 - `/sitemap.xml` komt direct uit Sanity in plaats van uit de build; de oude sitemap-adressen verwijzen door.

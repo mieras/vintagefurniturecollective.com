@@ -32,6 +32,14 @@ Open **Pages** and choose the homepage. You can edit it, but not delete it.
 - **Intro**: the text next to the events.
 - The name and tagline over the image come from **Site Settings**.
 
+## Other pages, such as Rent
+
+A page has an image at the top, then the title and the text.
+
+- **Hero → Image**: a wide image works best. Put the hotspot on what must stay visible, and describe the image under **Alternative text**.
+- **Text**: the content of the page.
+- The address is `/<slug>`. A published page is online straight away and gets a link in the bar at the top. Turn on hiding for search engines in the **SEO** tab to leave that link out.
+
 ## Companies
 
 - **Title** is the name of the company, **Name** the person behind it.
@@ -78,5 +86,7 @@ In **Site Settings → Analytics** you choose the service and enter the ID.
 | **Google Analytics** | Yes | Visitors get a cookie banner and are only counted after consent, so your figures are lower than the real number of visitors |
 
 Fill in the **Google Ads ID** only if you advertise. Visitors choose about ads separately, and everyone is asked again once. Google also expects a privacy policy on the site: ask Maarten before you turn it on.
+
+The site also counts clicks on links: which button or link, where on the page, and where it leads. In Umami you find them under **Events**, with names such as *Instagram: Meijken Vintage*. Plausible only shows them after you add these names as goals there.
 
 Your own visits to the Visual Editor don't count.

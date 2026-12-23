@@ -13,150 +13,154 @@ interface Props {
 const { post } = Astro.props;
 ---
 
-<div
-  class="card panel grid gap-[var(--space-2xl)] md:grid grid-rows grid-cols-auto md:grid-flow-col md:grid-rows-1 md:grid-cols-2 items-center"
->
-  <div
-    class="image-container self-stretch md:self-center md:place-self-center h-auto md:order-1 overflow-hidden md:max-h-[80%] md:w-auto md:aspect-square md:h-full rounded-full"
-  >
+<article class="card">
+  <div class="image-container">
     {
       post.image ? (
         <Image
-          class="feature__image h-full w-full  object-cover"
-          src={urlFor(post.image).width(1920).height(1920).url()}
-          widths={[240, 540, 720, 1080, 1920]}
-          sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1080px) 720px, (max-width: 1920px) 1080px, 1920px`}
+          class="feature__image h-full w-full object-cover"
+          src={urlFor(post.image).width(1200).height(1200).url()}
+          widths={[320, 480, 720, 960, 1200]}
+          sizes="(max-width: 767px) 90vw, (max-width: 1200px) 45vw, 384px"
           inferSize
           alt={post.title}
-          transition:name=""
         />
       ) : (
         <div class="feature__image--none" />
       )
     }
   </div>
-  <div
-    class="card__content w-full order-2 self-stretch md:self-auto grid md:content-center md:justify-center md:h-full"
-  >
-    <div class="content content-stretch" transition:name="company-info">
-      <div class="header flex flex-col items-start gap-2">
-        <h2 class="header__name leading-[100%] tracking-[-0.015ch]">
-          {post.name}
-        </h2>
-        <h3 class="header__title">
-          {post.title}
-        </h3>
-      </div>
-      <div class="description mt-[var(--space-xs)] text-neutral-400">
-        <PortableTextInternal value={post.intro} />
-      </div>
-      <div
-        class="card__footer mt-6 flex flex-wrap flex-row gap-[var(--space-xs)]"
-      >
-        {
-          post.instagram && (
-            <a href={post.instagram} target="_blank" class="button ">
-              Instagram
-            </a>
-          )
-        }
-        {
-          post.mail && (
-            <a href={`mailto:${post.mail}`} class="button">
-              Email
-            </a>
-          )
-        }
-        {
-          post.slug && (
-            <a
-              href={`/company/${post.slug.current}`}
-              class="button type-secondary"
-            >
-              Learn more
-              <span class="sr-only">about {post.name}</span>
-            </a>
-          )
-        }
-      </div>
-    </div>
+  <div class="header flex flex-col items-start gap-2">
+    <h2 class="header__name leading-[100%] tracking-[-0.015ch]">
+      {post.name}
+    </h2>
+    <h3 class="header__title">
+      {post.title}
+    </h3>
   </div>
+  <div class="description mt-[var(--space-xs)] text-neutral-400">
+    <PortableTextInternal value={post.intro} />
+  </div>
+  <div
+    class="card__footer flex flex-wrap flex-row gap-[var(--space-xs)]"
+  >
+    {
+      post.instagram && (
+        <a href={post.instagram} data-click={`Instagram: ${post.title}`} target="_blank" class="button ">
+          Instagram
+        </a>
+      )
+    }
+    {
+      post.mail && (
+        <a href={`mailto:${post.mail}`} data-click={`Email: ${post.title}`} class="button">
+          Email
+        </a>
+      )
+    }
+    {
+      post.slug && (
+        <a
+          href={`/company/${post.slug.current}`}
+          data-click={`Learn more: ${post.title}`}
+          class="button type-secondary"
+        >
+          Learn more
+          <span class="sr-only">about {post.name}</span>
+        </a>
+      )
+    }
+  </div>
+</article>
 
-  <style>
+<style>
+  .card {
+    color: #fff;
+  }
+
+  .image-container {
+    width: min(100%, 24rem);
+    aspect-ratio: 1;
+    margin-bottom: var(--space-l);
+    overflow: hidden;
+    border-radius: 100vw;
+  }
+
+  .card__footer {
+    margin-top: var(--space-m);
+  }
+
+  @media (min-width: 768px) {
     .card {
-      flex: 1;
-      padding: var(--space-3xl) var(--space-xl);
-      gap: var(--space-2xl);
-      color: #fff;
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      justify-items: start;
+      align-items: start;
     }
+  }
 
-    .header__title {
-      font-size: calc(var(--fs-6) * 1.25);
-      font-family: var(--font-family-special);
-      line-height: 90%;
-      letter-spacing: -0.025ch;
-      max-width: 10ch;
-      text-wrap: balance;
+  .header__title {
+    font-size: calc(var(--fs-6) * 1.25);
+    font-family: var(--font-family-special);
+    line-height: 90%;
+    letter-spacing: -0.025ch;
+    max-width: 10ch;
+    text-wrap: balance;
+  }
+
+  .header__name {
+    font-size: var(--fs--1);
+    font-family: var(----font-family-default);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+
+    transform: translateX(calc(var(--space-xs) * -1));
+
+    &::before {
+      content: "";
+      display: block;
+      width: 0.5em;
+      height: 0.5em;
+      border-radius: 100vw;
+      aspect-ratio: 1 / 1;
+
+      background-color: hsl(from var(--primary) h s 75);
+      animation: pulsate 2s infinite;
     }
+  }
 
-    .header__name {
-      font-size: var(--fs--1);
-      font-family: var(----font-family-default);
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: var(--space-2xs);
-
-      transform: translateX(calc(var(--space-xs) * -1));
-
-      &::before {
-        content: "";
-        display: block;
-        width: 0.5em;
-        height: 0.5em;
-        border-radius: 100vw;
-        aspect-ratio: 1 / 1;
-
-        background-color: hsl(from var(--primary) h s 75);
-        animation: pulsate 2s infinite;
-      }
+  @keyframes pulsate {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
     }
-
-    @keyframes pulsate {
-      0%,
-      100% {
-        transform: scale(1);
-        opacity: 1;
-      }
-      50% {
-        transform: scale(1.25);
-        opacity: 0.65;
-      }
+    50% {
+      transform: scale(1.25);
+      opacity: 0.65;
     }
+  }
+  .description,
+  .description p {
+    font-size: var(--fs--1);
+    line-height: 150%;
+    text-wrap: pretty;
+    max-width: 55ch;
+  }
+
+  @media (max-width: 768px) {
     .description,
     .description p {
-      font-size: var(--fs--1);
-      line-height: 150%;
-      text-wrap: pretty;
-      max-width: 55ch;
+      font-size: var(--fs--2);
     }
+  }
 
-    @media (max-width: 768px) {
-      .card {
-        padding: var(--space-m);
-        gap: var(--space-m);
-      }
-
-      .description,
-      .description p {
-        font-size: var(--fs--2);
-      }
+  @media (min-width: 768px) {
+    .header__title {
+      font-size: var(--fs-5);
     }
-
-    @media (min-width: 768px) {
-      .header__title {
-        font-size: var(--fs-6);
-      }
-    }
-  </style>
-</div>
+  }
+</style>

@@ -72,6 +72,14 @@ const { googleId, googleAdsId, cookieless }: Analytics =
 
     <Footer cookiePreferences={!!googleId} />
     {googleId && <CookieConsent config={{ googleId, googleAdsId, siteHost }} />}
+    {
+      (cookieless || googleId) && (
+        <script>
+          import { initClicks } from "../lib/clicks";
+          initClicks();
+        </script>
+      )
+    }
     {Astro.locals.visualEditing && <VisualEditing client:only="react" />}
     <!-- 
     <script src="https://www.youtube.com/iframe_api" defer></script>

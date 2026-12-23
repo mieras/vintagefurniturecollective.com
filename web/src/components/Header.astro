@@ -1,9 +1,9 @@
 ---
 import { stegaClean } from "@sanity/client/stega";
 import HeaderTicker from "./HeaderTicker.astro";
-import { getSiteSettings } from "../utils/sanity"; // Adjust the path as needed
+import { getPages, getSiteSettings } from "../utils/sanity";
 
-const siteSettings = await getSiteSettings();
+const [siteSettings, pages] = await Promise.all([getSiteSettings(), getPages()]);
 ---
 
 <header>
@@ -11,13 +11,27 @@ const siteSettings = await getSiteSettings();
 
   <div class="site-info p-4 px-6 flex items-baseline justify-between">
     <h1 class="title !text-sm"><a href="/">{siteSettings.title}</a></h1>
-    <p class="address text-xs">
+    <div class="links text-xs">
+      {
+        pages.length > 0 && (
+          <nav aria-label="Pages">
+            {pages.map((page) => (
+              <a class="underline" href={`/${stegaClean(page.slug)}/`}>
+                {page.title}
+              </a>
+            ))}
+          </nav>
+        )
+      }
+      <p class="address">
       <a
         class="underline"
         href={stegaClean(siteSettings.organisation.mapUrl)}
+        data-click="Google Maps"
         target="_blank">{siteSettings.organisation.street}</a
       >
-    </p>
+      </p>
+    </div>
   </div>
 </header>
 
@@ -29,14 +43,22 @@ const siteSettings = await getSiteSettings();
   }
 
   .site-info {
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-s);
     background: var(--secondary);
     padding: var(--space-2xs);
   }
 
+  .links,
+  .links nav {
+    display: flex;
+    gap: var(--space-s);
+  }
+
   .title,
   .title a,
-  .address,
-  .address a {
+  .links a,
+  .address {
     line-height: 1;
     color: var(--white);
   }
