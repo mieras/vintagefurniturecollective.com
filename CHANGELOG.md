@@ -9,6 +9,8 @@ Eerdere wijzigingen (vóór oktober 2026) staan alleen in de git-geschiedenis.
 
 ## [Unreleased]
 
+## [2026-12-23]
+
 ### Toegevoegd
 - `/robots.txt` en `/llms.txt` (samenvatting, pagina's en veelgestelde vragen uit Sanity) volgens `_standards/SEO.md`.
 - Site Settings met tabbladen General, Footer, Analytics, SEO en AI. Nieuw te bewerken: bedrijfsgegevens, footertekst, titelpatroon, inleiding voor AI-assistenten en of AI-modellen op de inhoud mogen trainen.
