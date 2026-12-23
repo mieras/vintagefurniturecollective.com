@@ -38,7 +38,7 @@ A page has an image at the top, then the title and the text.
 
 - **Hero → Image**: a wide image works best. Put the hotspot on what must stay visible, and describe the image under **Alternative text**.
 - **Text**: the content of the page.
-- The address is `/<slug>`. A published page is online straight away and gets a link in the bar at the top. Turn on hiding for search engines in the **SEO** tab to leave that link out.
+- The address is `/<slug>`. A published page is online straight away, but nothing links to it yet. Add it under **Site Settings → Header** to show a link in the bar at the top.
 
 ## Companies
 
@@ -67,6 +67,7 @@ An event disappears from the site by itself as soon as its start time has passed
 | Tab | What it is for |
 |---|---|
 | **General** | Name, tagline, description, address and other company details |
+| **Header** | The links in the bar at the top. Empty = no links |
 | **Footer** | The text and the note below the address |
 | **Analytics** | Which service counts visitors |
 | **SEO** | Title of the homepage, default description and share image |
