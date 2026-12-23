@@ -1,6 +1,6 @@
 ---
 import { getCompany } from "../../utils/sanity";
-import { PortableText as PortableTextInternal } from "astro-portabletext";
+import { PortableText as PortableTextInternal, toPlainText } from "astro-portabletext";
 import { urlFor } from "../../utils/image";
 import Image from "astro/components/Image.astro";
 import DefaultLayout from "../../layouts/DefaultLayout.astro";
@@ -13,7 +13,12 @@ if (!company) {
 }
 ---
 
-<DefaultLayout title={`${company.title} • Vintage Furniture Collective`}>
+<DefaultLayout
+  title={company.title}
+  seo={company.seo}
+  description={toPlainText(company.intro ?? [])}
+  image={company.image}
+>
   <div class="wrapper grid md:grid-cols-2 relative">
     <div class="visual h-full">
       {
@@ -42,14 +47,14 @@ if (!company) {
       <div class="card__footer mt-6 flex flex-row gap-2">
         {
           company.instagram && (
-            <a href={company.instagram} class="button ">
+            <a href={company.instagram} data-click={`Instagram: ${company.title}`} class="button ">
               Instagram
             </a>
           )
         }
         {
           company.mail && (
-            <a href={`mailto:${company.mail}`} class="button">
+            <a href={`mailto:${company.mail}`} data-click={`Email: ${company.title}`} class="button">
               Email
             </a>
           )

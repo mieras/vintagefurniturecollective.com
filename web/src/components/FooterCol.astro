@@ -14,7 +14,7 @@ const { post } = Astro.props;
     {
       post.instagram && (
         <li>
-          <a class="button " href={post.instagram} target="_blank">
+          <a class="button " href={post.instagram} data-click={`Instagram: ${post.title}`} target="_blank">
             Instagram
           </a>
         </li>
@@ -23,7 +23,7 @@ const { post } = Astro.props;
     {
       post.mail && (
         <li>
-          <a class="button" href={`mailto:${post.mail}`}>
+          <a class="button" href={`mailto:${post.mail}`} data-click={`Email: ${post.title}`}>
             Email
           </a>
         </li>

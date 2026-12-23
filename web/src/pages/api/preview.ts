@@ -29,8 +29,8 @@ export const GET: APIRoute = async ({ request, cookies, redirect }) => {
     maxAge: PREVIEW_MAX_AGE,
     httpOnly: true,
     secure: import.meta.env.PROD,
-    // De Studio draait op een ander domein (vfc.sanity.studio): SameSite=None is
-    // nodig, en Partitioned voor browsers die third-party cookies blokkeren.
+    // De Studio op /admin heeft dit niet nodig, de oude op vfc.sanity.studio wel: SameSite=None,
+    // en Partitioned voor browsers die third-party cookies blokkeren.
     sameSite: import.meta.env.PROD ? "none" : "lax",
     partitioned: import.meta.env.PROD,
   });

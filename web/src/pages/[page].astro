@@ -1,29 +1,94 @@
 ---
-// Importeer de benodigde functies en componenten
+// Tekstpagina uit Pages in de Studio, bv. /rent: beeld boven, daaronder titel en tekst.
 import DefaultLayout from "../layouts/DefaultLayout.astro";
 import { getPage } from "../utils/sanity";
-import { PortableText as PortableTextInternal } from "astro-portabletext";
+import { urlFor } from "../utils/image";
+import { PortableText as PortableTextInternal, toPlainText } from "astro-portabletext";
+import { Image } from "astro:assets";
 
-// Haal de slug op uit de URL-parameters
 const { page } = Astro.params;
-
-// Haal de pagina op uit Sanity
 const pageData = page ? await getPage(page) : null;
 
 if (!pageData) {
   return Astro.rewrite("/404");
 }
+
+const image = pageData.hero?.media?.image;
+const hasImage = !!image?.asset;
+// Het hotspot uit de Studio blijft in beeld, ook als de uitsnede op mobiel anders is
+const { x = 0.5, y = 0.5 } = image?.hotspot ?? {};
+const description = toPlainText(pageData.richContent ?? []).replace(/\s+/g, " ").slice(0, 160);
 ---
 
-<DefaultLayout title={pageData.title}>
-  <div class="content">
-    <h1>{pageData.title}</h1>
-    <PortableTextInternal value={pageData.richContent} />
-  </div>
+<DefaultLayout
+  title={pageData.title}
+  description={description}
+  image={hasImage ? image : undefined}
+  seo={pageData.seo}
+>
+  <article class="page">
+    {
+      hasImage && (
+        <Image
+          class="page__image"
+          src={urlFor(image).width(2400).url()}
+          widths={[480, 960, 1440, 1920, 2400]}
+          sizes="100vw"
+          inferSize
+          alt={image.alt ?? ""}
+          loading="eager"
+          fetchpriority="high"
+          style={`object-position: ${x * 100}% ${y * 100}%`}
+        />
+      )
+    }
+    <div class="page__content">
+      <h1>{pageData.title}</h1>
+      <div class="page__text">
+        <PortableTextInternal value={pageData.richContent ?? []} />
+      </div>
+    </div>
+  </article>
 </DefaultLayout>
 
 <style>
-  .content {
-    padding: var(--space-xl);
+  .page {
+    min-height: 60svh;
+    background: var(--bg);
+  }
+
+  .page__image {
+    width: 100%;
+    height: clamp(16rem, 60svh, 45rem);
+    object-fit: cover;
+  }
+
+  .page__content {
+    display: grid;
+    gap: var(--space-l) var(--default-gap);
+    padding: var(--space-2xl) var(--default-gap);
+  }
+
+  h1 {
+    font-size: var(--fs-6);
+    line-height: 90%;
+    letter-spacing: -0.025ch;
+    text-wrap: balance;
+  }
+
+  .page__text {
+    max-width: 60ch;
+    font-size: var(--fs-0);
+    line-height: 150%;
+  }
+
+  .page__text :global(p + p) {
+    margin-top: var(--space-s);
+  }
+
+  @media (min-width: 768px) {
+    .page__content {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>

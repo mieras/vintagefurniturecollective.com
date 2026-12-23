@@ -2,17 +2,21 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directories: ["/web", "/studio"]
+    directory: /web
     target-branch: staging
     schedule:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    ignore:
+      # Zelfde major als Node op Netlify (22)
+      - dependency-name: "@types/node"
+        versions: [">=23"]
     groups:
       astro:
         patterns: ["astro", "@astrojs/*"]
       sanity:
-        patterns: ["sanity", "@sanity/*"]
+        patterns: ["sanity", "@sanity/*", "groq"]
       minor-and-patch:
         update-types: ["minor", "patch"]
   - package-ecosystem: github-actions

@@ -14,7 +14,7 @@ const siteSettings = await getSiteSettings();
 // console.log("siteSettings", siteSettings);
 ---
 
-<DefaultLayout>
+<DefaultLayout seo={homepage?.seo}>
   {
     homepage && (
       <Hero
@@ -30,9 +30,3 @@ const siteSettings = await getSiteSettings();
 
   <SectionFaq />
 </DefaultLayout>
-<script>
-  // @ts-nocheck
-
-  import { initHorizontalScroll } from "../lib/GsapStuff";
-  initHorizontalScroll();
-</script>

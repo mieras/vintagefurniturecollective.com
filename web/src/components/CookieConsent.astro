@@ -1,25 +1,32 @@
 ---
+// Cookiebanner; de logica staat in src/lib/consent.ts. DefaultLayout toont dit component alleen
+// als Google Analytics is gekozen. De CSS is daarom een losse <link>: een gewone import zou hem
+// op elke pagina laden, ook zonder banner.
+import cookieConsentCss from "vanilla-cookieconsent/dist/cookieconsent.css?url";
+import type { ConsentConfig } from "../lib/consent";
 
+interface Props {
+  config: ConsentConfig;
+}
+const { config } = Astro.props;
 ---
 
+<link rel="stylesheet" href={cookieConsentCss} />
+<cookie-consent data-config={JSON.stringify(config)}></cookie-consent>
+
 <script>
-  import { cookieConsentConfig } from "../lib/CookieConsentConfig";
-  import { iframeManagerConfig } from "../lib/IframeManagerConfig";
+  import { initConsent } from "../lib/consent";
 
-  declare global {
-    interface Window {
-      CookieConsent: any;
-      iframemanager: any;
-    }
+  const element = document.querySelector<HTMLElement>("cookie-consent");
+  if (element?.dataset.config) {
+    initConsent(JSON.parse(element.dataset.config)).catch((error) =>
+      console.error("Consent:", error),
+    );
   }
-
-  window.addEventListener("load", () => {
-    const im = window.iframemanager();
-    im.run(iframeManagerConfig);
-    window.CookieConsent.run(cookieConsentConfig);
-  });
 </script>
 
-<button data-cc="show-preferencesModal" type="button">
-  Show preferences modal
-</button>
+<style is:inline>
+  #cc-main {
+    --cc-font-family: var(--font-family-default);
+  }
+</style>

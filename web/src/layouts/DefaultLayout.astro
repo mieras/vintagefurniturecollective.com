@@ -8,14 +8,33 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { stegaClean } from "@sanity/client/stega";
 import VisualEditing from "../utils/VisualEditing";
-// import CookieConsent from "../components/CookieConsent.astro";
+import CookieConsent from "../components/CookieConsent.astro";
 
-import { getSiteSettings } from "../utils/sanity";
+import type { Image } from "@sanity/types";
+import { getAnalytics, type Analytics } from "../lib/analytics";
+import { pageTitle } from "../lib/seo";
+import { getSiteSettings, type Seo } from "../utils/sanity";
 
 const siteSettings = await getSiteSettings();
 // In de <head> geen stega-tekens (die zijn alleen voor de overlays in de Studio)
 const headSettings = stegaClean(siteSettings);
-const layoutTitle = stegaClean(Astro.props.title) || headSettings.defaultPageTitle; // pass in via <DefaultLayout title="..." />
+interface Props {
+  /** Titel van de pagina; leeg op de homepage */
+  title?: string;
+  /** Terugval als het SEO-tabblad leeg is */
+  description?: string;
+  image?: Image;
+  seo?: Seo;
+  noindex?: boolean;
+}
+// Volgorde: SEO-tabblad van het document, dan de pagina zelf, dan de site-instellingen.
+const { title, description, image, seo, noindex } = stegaClean(Astro.props);
+// Niet meten in dev en in de Visual Editor; dan is er ook geen cookiebanner.
+const siteHost = Astro.site!.hostname.replace(/^www\./, "");
+const { googleId, googleAdsId, cookieless }: Analytics =
+  import.meta.env.DEV || Astro.locals.visualEditing
+    ? {}
+    : getAnalytics(headSettings.analytics, siteHost);
 ---
 
 <html lang="en" dir="ltr">
@@ -24,16 +43,22 @@ const layoutTitle = stegaClean(Astro.props.title) || headSettings.defaultPageTit
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
-    <SiteMeta settings={headSettings} pageTitle={layoutTitle} />
+    <SiteMeta
+      settings={headSettings}
+      pageTitle={pageTitle(headSettings, title, seo?.title)}
+      description={seo?.description || description}
+      image={seo?.image?.asset ? seo.image : image}
+      noindex={noindex || seo?.noindex || headSettings.noindex}
+    />
     <SiteSchema settings={headSettings} />
     <!-- favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- <link rel="stylesheet" href="css/iframemanager.css" /> -->
-    <!-- <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.css"
-    /> -->
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    {
+      // Zonder cookies, dus zonder toestemming (_standards/CONSENT.md §2)
+      cookieless && <script is:inline defer src={cookieless.src} {...cookieless.attrs} />
+    }
   </head>
   <body>
     <Header />
@@ -45,18 +70,22 @@ const layoutTitle = stegaClean(Astro.props.title) || headSettings.defaultPageTit
       <slot />
     </main>
 
-    <Footer settings={siteSettings} />
+    <Footer cookiePreferences={!!googleId} />
+    {googleId && <CookieConsent config={{ googleId, googleAdsId, siteHost }} />}
+    {
+      (cookieless || googleId) && (
+        <script>
+          import { initClicks } from "../lib/clicks";
+          initClicks();
+        </script>
+      )
+    }
     {Astro.locals.visualEditing && <VisualEditing client:only="react" />}
     <!-- 
-    <CookieConsent />
     <script src="https://www.youtube.com/iframe_api" defer></script>
     <script
       defer
       src="https://cdn.jsdelivr.net/gh/orestbida/iframemanager@1.2.5/dist/iframemanager.js"
-    ></script>
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.umd.js"
     ></script>
 
     <script src="../lib/embedPlayerManager.js"></script> -->
