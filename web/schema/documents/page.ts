@@ -1,7 +1,10 @@
 import {defineField, defineType, defineArrayMember} from 'sanity'
 import {requiredLinkField} from 'sanity-plugin-link-field'
 
-import {DocumentIcon} from '@sanity/icons'
+import {DocumentIcon} from '@sanity/icons/Document'
+
+/** Vaste routes in src/pages en de Studio: een pagina met zo'n slug is onbereikbaar. */
+const RESERVED_SLUGS = ['admin', 'api', 'company', '404']
 
 export const pageType = defineType({
   name: 'page',
@@ -23,7 +26,15 @@ export const pageType = defineType({
         source: 'title',
         maxLength: 96,
       },
-      validation: (rule) => rule.required().error('A slug is required'),
+      validation: (rule) =>
+        rule
+          .required()
+          .error('A slug is required')
+          .custom((slug) =>
+            slug?.current && RESERVED_SLUGS.includes(slug.current)
+              ? 'This address is already in use by the site.'
+              : true,
+          ),
     }),
     defineField({
       name: 'pageType',

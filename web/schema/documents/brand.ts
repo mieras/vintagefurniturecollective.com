@@ -1,6 +1,6 @@
 import {defineField, defineType} from 'sanity'
-import {TagIcon} from '@sanity/icons'
-import {orderRankField, orderRankOrdering} from '@sanity/orderable-document-list'
+import {TagIcon} from '@sanity/icons/Tag'
+import {orderRankField} from '@sanity/orderable-document-list'
 
 export const brandsType = defineType({
   name: 'brands',
@@ -36,7 +36,7 @@ export const brandsType = defineType({
       },
     }),
 
-    orderRankField({type: 'brands'}), // Voeg de orderRank field toe
+    orderRankField({type: 'brands'}),
   ],
   preview: {
     select: {

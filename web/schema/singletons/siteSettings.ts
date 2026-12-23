@@ -1,10 +1,11 @@
-// src/sanity/schemaTypes/siteSettings.ts
 import {defineField, defineType} from 'sanity'
+import {CogIcon} from '@sanity/icons/Cog'
 
 export const siteSettingsType = defineType({
   name: 'siteSettings',
   title: 'Site Settings',
   type: 'document',
+  icon: CogIcon,
   groups: [
     {name: 'website', title: 'Website'},
     {name: 'analytics', title: 'Analytics'},
@@ -34,34 +35,6 @@ export const siteSettingsType = defineType({
       description: 'A short description of your website',
       group: 'website',
     }),
-
-    // defineField({
-    //   name: 'logoVideo',
-    //   type: 'file',
-    //   title: 'Logo Video (Chrome)',
-    //   description: 'Please upload your .webm (VP9 with alpha) here.',
-    //   group: 'website',
-    //   options: {
-    //     accept: 'video/webm',
-    //   },
-    // }),
-    // defineField({
-    //   name: 'logoVideoSafari',
-    //   type: 'file',
-    //   title: 'Logo Video (Safari)',
-    //   description: 'Please upload a .mov (HEVC with alpha) here.',
-    //   group: 'website',
-    //   options: {
-    //     accept: 'video/quicktime,video/mp4',
-    //   },
-    // }),
-    // defineField({
-    //   name: 'logoFallback',
-    //   type: 'image',
-    //   title: 'Logo Image',
-    //   description: 'Add your logo fallback image here.',
-    //   group: 'website',
-    // }),
 
     defineField({
       name: 'favicon',
@@ -175,9 +148,6 @@ export const siteSettingsType = defineType({
     defineField({
       name: 'defaultPageTitle',
       type: 'string',
-      // components: {
-      //   input: CustomStringInput, // Custom input component
-      // },
       title: 'Default Page Title',
       description: 'The default title (max 60 characters) of your website',
       validation: (Rule) => Rule.max(60).warning('SEO-best practice: around 60 characters max'),
@@ -187,9 +157,6 @@ export const siteSettingsType = defineType({
     defineField({
       name: 'defaultPageDescription',
       type: 'text',
-      // components: {
-      //   input: CustomStringInput,
-      // },
       title: 'Default Page Description',
       description: 'A short description (max 160 characters) of your website',
       validation: (Rule) => Rule.max(160).warning('SEO-best practice: around 160 characters max'),

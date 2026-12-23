@@ -13,11 +13,19 @@ Eerdere wijzigingen (vóór oktober 2026) staan alleen in de git-geschiedenis.
 - `/robots.txt` en `/llms.txt` (samenvatting, pagina's en veelgestelde vragen uit Sanity) volgens `_standards/SEO.md`.
 
 ### Gewijzigd
-- `studio/sanity.cli.ts`: `studioHost` staat vast op `vfc`, zodat `npm run deploy` niet om een adres vraagt.
+- De Studio is onderdeel van de site op `/admin` (was los, op vfc.sanity.studio). Nieuwe indeling: Companies, Pages, Events, FAQ, Brands, Ticker en Site Settings. Site Settings en de homepage kun je niet per ongeluk verwijderen of dupliceren.
+- Een pagina kan geen adres meer krijgen dat de site zelf gebruikt (`admin`, `api`, `company`, `404`).
 
 ### Opgelost
 - Company-pagina's wezen met hun canonical naar de homepage, waardoor zoekmachines ze als kopie zagen. Elke pagina heeft nu een eigen canonical, beschrijving, deeltitel en deelafbeelding.
 - De 404-pagina staat op `noindex`.
+
+### Verwijderd
+- Map `studio/` en de variabelen `SANITY_STUDIO_PREVIEW_URL` en `PUBLIC_SANITY_STUDIO_URL`.
+- `@operationnation/sanity-plugin-schema-markup` (werkt niet met Sanity 6): vervangen door een eigen type met dezelfde velden.
+
+### Onderhoud
+- Astro 6 → 7, Sanity 5 (site) en 3 (Studio) → 6, React 19.3, Node 22.23.
 
 ## [2026-12-22]
 
