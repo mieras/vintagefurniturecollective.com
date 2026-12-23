@@ -13,9 +13,11 @@ const MAX_NAME = 50;
 
 function describe(link: HTMLAnchorElement): { name: string; data: Data } {
   const url = new URL(link.href, location.href);
-  const text = (link.dataset.click || link.textContent || "").replace(/\s+/g, " ").trim();
   const place = link.closest("footer") ? "footer" : link.closest("header") ? "header" : "content";
-  const to = /^https?:$/.test(url.protocol)
+  const isWeb = /^https?:$/.test(url.protocol);
+  // Bij mailto: en tel: is de linktekst vaak het adres of nummer zelf: dan alleen het soort link
+  const text = (link.dataset.click || (isWeb && link.textContent) || "").replace(/\s+/g, " ").trim();
+  const to = isWeb
     ? url.origin === location.origin
       ? url.pathname
       : url.hostname.replace(/^www\./, "") + url.pathname

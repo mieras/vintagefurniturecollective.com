@@ -53,7 +53,8 @@ function syncGoogle({ googleId, googleAdsId, siteHost }: ConsentConfig) {
     ad_personalization: state(ads),
   });
   if (first) gtag("js", new Date());
-  w.gtag = gtag; // voor clicks.ts
+  // Voor clicks.ts: kliks horen bij Analytics, niet bij alleen Google Ads
+  if (analytics) w.gtag = gtag;
   for (const id of added) {
     loadedIds.add(id);
     gtag("config", id);
